@@ -267,15 +267,28 @@ fn seq_canvas(project: &Project, seq: &Sequence, t: Tick, opts: RenderOptions, s
         if only.is_some_and(|o| o != ti) || (!track.enabled && only.is_none()) {
             continue;
         }
+        let adjustment_env = |item| vfx::ItemEnv {
+            project,
+            seq,
+            item,
+            t,
+            opts,
+            sources,
+            want: opts.scale,
+            layer_size: (w, h),
+            layer_to_output: Affine::IDENTITY,
+            tc: &tc,
+            below: Some(ti),
+        };
         // transition covering t?
         if let Some(tr) = track.transitions.iter().find(|tr| tr.range().contains(t)) {
             let a = tr.from.and_then(|id| track.item(id)).filter(|i| i.enabled);
             let b = tr.to.and_then(|id| track.item(id)).filter(|i| i.enabled);
             // An adjustment layer has no picture of its own: in a transition it is the frame below
             // with its effects, so a dissolve fades the effects in or out.
-            let layer = |i: &TrackItem, below: &Image| -> Option<(Image, Blend)> {
+            let layer = |i, below: &Image| -> Option<(Image, Blend)> {
                 if is_adjustment(project, i) {
-                    return opts.effects.then(|| adjustment_layer(project, seq, i, t, opts, sources, &tc, below, ti));
+                    return opts.effects.then(|| adjustment_layer(&adjustment_env(i), below));
                 }
                 item_layer(project, seq, i, t, opts, sources, &tc).map(|(img, op, bl)| (with_opacity(img, op), bl))
             };
@@ -303,7 +316,7 @@ fn seq_canvas(project: &Project, seq: &Sequence, t: Tick, opts: RenderOptions, s
                 continue;
             }
             let below = canvas.snapshot();
-            let (adj, bl) = adjustment_layer(project, seq, item, t, opts, sources, &tc, &below, ti);
+            let (adj, bl) = adjustment_layer(&adjustment_env(item), &below);
             if bl == Blend::Normal {
                 // The adjusted picture already replaces the original (see `adjustment_layer`).
                 canvas.set(adj);
@@ -360,20 +373,10 @@ fn is_adjustment(project: &Project, item: &TrackItem) -> bool {
 /// with the layer's effects, faded by its opacity and opacity masks and limited to its
 /// (Motion-transformed) frame, and the blend mode it mixes with.
 ///
-/// `ti` is the layer's track: the effects that read other frames ([`vfx::reads_below`]) get those
-/// of the tracks under it.
-#[allow(clippy::too_many_arguments)]
-fn adjustment_layer(
-    project: &Project,
-    seq: &Sequence,
-    item: &TrackItem,
-    t: Tick,
-    opts: RenderOptions,
-    sources: &dyn SourceProvider,
-    tc: &str,
-    below: &Image,
-    ti: usize,
-) -> (Image, Blend) {
+/// `env.below` is the layer's track: the effects that read other frames ([`vfx::reads_below`]) get
+/// those of the tracks under it.
+fn adjustment_layer(env: &vfx::ItemEnv, below: &Image) -> (Image, Blend) {
+    let vfx::ItemEnv { project, seq, item, t, opts, tc, .. } = *env;
     let (w, h) = (below.w, below.h);
     let mt = item.effect_time_at(t);
     let mut adj = below.clone();
@@ -389,12 +392,10 @@ fn adjustment_layer(
         frame_rate: seq.settings.frame_rate.as_f64(),
         working: seq.settings.color.working,
     };
-    let env =
-        vfx::ItemEnv { project, seq, item, t, opts, sources, want: opts.scale, layer_size: (w, h), layer_to_output: Affine::IDENTITY, tc, below: Some(ti) };
     let ss = &seq.settings;
     for e in item.effects.iter().filter(|e| e.def().is_some_and(|d| !d.intrinsic)) {
         if vfx::reads_below(&e.effect) {
-            mask::apply_effect(&mut adj, e, &effects::FxCtx { env: Some(&env), ..cx });
+            mask::apply_effect(&mut adj, e, &effects::FxCtx { env: Some(env), ..cx });
             continue;
         }
         // no `env` here: a burn-in's Feet + Frames / Frames format comes as the sequence time in

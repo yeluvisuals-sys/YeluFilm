@@ -723,7 +723,7 @@ mod tests {
         assert_eq!(label_of("effects.presetFolder.Presets/Export").as_deref(), Some("Export"));
         assert_eq!(label_of("effects.preset.Blur In").as_deref(), Some("Entrée floue"));
 
-        let preset_rows = crate::panels::presets::preset_rows(&app, "");
+        let preset_rows = crate::panels::presets::preset_rows(&app, "", false);
         let imported = preset_rows.iter().find(|r| r.kind == RowKind::Preset("Client ▸ Export".into())).unwrap();
         assert!(!imported.translate, "imported preset row must not translate its leaf or tooltip");
         let builtin = preset_rows.iter().find(|r| r.kind == RowKind::Preset("Blur In".into())).unwrap();
