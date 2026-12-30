@@ -15,6 +15,8 @@ stijl, maar is een eigen programma met een eigen repository.
 - **Montage**: bron- en programmamonitor, meerdere sporen, alle trimgereedschappen, multicam, titels en ondertitels.
 - **Kleur**: eenvoudige nodes achter elkaar, kleurwielen, curven, scopes, log naar Rec. 709 door je camera te kiezen,
   en je eigen LUT's bewaren (sleep een `.cube` in het venster of maak er een van je kleuren).
+- **Tekst**: 491 lettertypefamilies en 84 tekststijlen (chroom, goud, neon, 3D, papier, glitch en meer) uit YeluStudio.
+  De tekst blijft te bewerken en elke stijl kan bewegen.
 - **Geluid**: mixer, effecten en luidheidsmeters.
 - **Hulp (F1)**: stel je vraag in gewone woorden. Je krijgt de stappen te zien, met de knop of het menu waar je moet
   zijn, en een YouTube-zoekopdracht die erbij past. Met een eigen API-sleutel kan Claude ook vrije vragen beantwoorden;

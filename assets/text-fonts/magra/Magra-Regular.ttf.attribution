@@ -1,0 +1,8 @@
+asset:        Magra-Regular.ttf
+title:        Magra (weight 400, normal)
+author:       Copyright (c) 2011, FontFuror (info@fontfuror), with Reserved Names "Magra" "Magra Pro"
+source:       https://github.com/google/fonts/tree/main/ofl/magra
+license:      OFL-1.1
+license-file: assets/text-fonts/magra/OFL.txt
+added:        2026-12-30 by Claude (agent) for Yelu Visuals
+notes:        Unmodified, copied from YeluStudio's font library; shipped beside the program and read at run time (crates/text/src/library.rs).

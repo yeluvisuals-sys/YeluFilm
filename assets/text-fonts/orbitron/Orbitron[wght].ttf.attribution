@@ -1,0 +1,8 @@
+asset:        Orbitron[wght].ttf
+title:        Orbitron (variable, weight 400 900, normal)
+author:       Copyright 2018 The Orbitron Project Authors (https://github.com/theleagueof/orbitron), with Reserved Font Name: "Orbitron".
+source:       https://github.com/google/fonts/tree/main/ofl/orbitron
+license:      OFL-1.1
+license-file: assets/text-fonts/orbitron/OFL.txt
+added:        2026-12-30 by Claude (agent) for Yelu Visuals
+notes:        Unmodified, copied from YeluStudio's font library; shipped beside the program and read at run time (crates/text/src/library.rs).

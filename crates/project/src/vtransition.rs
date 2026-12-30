@@ -18,8 +18,16 @@ pub fn effect_folder_label(key: &str) -> &str {
 }
 
 /// Top-level Effects panel keys, in their established order.
-pub const EFFECT_TOP_FOLDERS: &[&str] =
-    &["Presets", COLOR_PRESETS_FOLDER_KEY, "Audio Effects", "Audio Transitions", "Video Effects", "Video Transitions", "Legacy"];
+pub const EFFECT_TOP_FOLDERS: &[&str] = &[
+    "Presets",
+    COLOR_PRESETS_FOLDER_KEY,
+    "Audio Effects",
+    "Audio Transitions",
+    crate::effect::text_styles::TEXT_STYLES,
+    "Video Effects",
+    "Video Transitions",
+    "Legacy",
+];
 
 /// The ten `Video Transitions` sub-folders, in panel order.
 pub const VIDEO_TRANSITION_FOLDERS: &[&str] =

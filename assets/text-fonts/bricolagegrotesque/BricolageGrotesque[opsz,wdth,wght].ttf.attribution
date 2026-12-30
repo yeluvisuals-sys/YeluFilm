@@ -1,0 +1,8 @@
+asset:        BricolageGrotesque[opsz,wdth,wght].ttf
+title:        Bricolage Grotesque (variable, weight 200 800, normal)
+author:       Copyright 2022 The Bricolage Grotesque Project Authors (https://github.com/ateliertriay/bricolage)
+source:       https://github.com/google/fonts/tree/main/ofl/bricolagegrotesque
+license:      OFL-1.1
+license-file: assets/text-fonts/bricolagegrotesque/OFL.txt
+added:        2026-12-30 by Claude (agent) for Yelu Visuals
+notes:        Unmodified, copied from YeluStudio's font library; shipped beside the program and read at run time (crates/text/src/library.rs).

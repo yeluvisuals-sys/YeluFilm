@@ -1,0 +1,8 @@
+asset:        Nunito-Italic[wght].ttf
+title:        Nunito (variable, weight 200 1000, italic)
+author:       Copyright 2014 The Nunito Project Authors (https://github.com/googlefonts/nunito)
+source:       https://github.com/google/fonts/tree/main/ofl/nunito
+license:      OFL-1.1
+license-file: assets/text-fonts/nunito/OFL.txt
+added:        2026-12-30 by Claude (agent) for Yelu Visuals
+notes:        Unmodified, copied from YeluStudio's font library; shipped beside the program and read at run time (crates/text/src/library.rs).

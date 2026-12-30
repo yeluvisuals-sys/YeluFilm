@@ -1,0 +1,8 @@
+asset:        OleoScriptSwashCaps-Bold.ttf
+title:        Oleo Script Swash Caps (weight 700, normal)
+author:       Copyright (c) 2012, Soytutype (contact@soytutype.com.ar/soytutype@gmail.com), with reserved fontname 'Oleo'
+source:       https://github.com/google/fonts/tree/main/ofl/oleoscriptswashcaps
+license:      OFL-1.1
+license-file: assets/text-fonts/oleoscriptswashcaps/OFL.txt
+added:        2026-12-30 by Claude (agent) for Yelu Visuals
+notes:        Unmodified, copied from YeluStudio's font library; shipped beside the program and read at run time (crates/text/src/library.rs).

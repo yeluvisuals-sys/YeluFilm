@@ -1,0 +1,8 @@
+asset:        Economica-BoldItalic.ttf
+title:        Economica (weight 700, italic)
+author:       Copyright (c) 2012, Vicente Lamonaca (produccion.taller@gmail.com www.tipografia-montevideo.info www.tipotype.com)
+source:       https://github.com/google/fonts/tree/main/ofl/economica
+license:      OFL-1.1
+license-file: assets/text-fonts/economica/OFL.txt
+added:        2026-12-30 by Claude (agent) for Yelu Visuals
+notes:        Unmodified, copied from YeluStudio's font library; shipped beside the program and read at run time (crates/text/src/library.rs).

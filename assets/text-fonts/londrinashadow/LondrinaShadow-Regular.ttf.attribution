@@ -1,0 +1,8 @@
+asset:        LondrinaShadow-Regular.ttf
+title:        Londrina Shadow (weight 400, normal)
+author:       Copyright 2011 The Londrina Shadow Authors (https://github.com/marcelommp/Londrina-Typeface), with Reserved Font Name "Londrina Shadow"
+source:       https://github.com/google/fonts/tree/main/ofl/londrinashadow
+license:      OFL-1.1
+license-file: assets/text-fonts/londrinashadow/OFL.txt
+added:        2026-12-30 by Claude (agent) for Yelu Visuals
+notes:        Unmodified, copied from YeluStudio's font library; shipped beside the program and read at run time (crates/text/src/library.rs).

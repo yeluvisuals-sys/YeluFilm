@@ -1,0 +1,8 @@
+asset:        SpaceMono-BoldItalic.ttf
+title:        Space Mono (weight 700, italic)
+author:       Copyright 2016 The Space Mono Project Authors (https://github.com/googlefonts/spacemono)
+source:       https://github.com/google/fonts/tree/main/ofl/spacemono
+license:      OFL-1.1
+license-file: assets/text-fonts/spacemono/OFL.txt
+added:        2026-12-30 by Claude (agent) for Yelu Visuals
+notes:        Unmodified, copied from YeluStudio's font library; shipped beside the program and read at run time (crates/text/src/library.rs).

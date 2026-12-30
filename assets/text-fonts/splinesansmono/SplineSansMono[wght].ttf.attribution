@@ -1,0 +1,8 @@
+asset:        SplineSansMono[wght].ttf
+title:        Spline Sans Mono (variable, weight 300 700, normal)
+author:       Copyright 2022 The Spline Sans Mono Project Authors (https://github.com/SorkinType/SplineSansMono)
+source:       https://github.com/google/fonts/tree/main/ofl/splinesansmono
+license:      OFL-1.1
+license-file: assets/text-fonts/splinesansmono/OFL.txt
+added:        2026-12-30 by Claude (agent) for Yelu Visuals
+notes:        Unmodified, copied from YeluStudio's font library; shipped beside the program and read at run time (crates/text/src/library.rs).

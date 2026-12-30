@@ -1,0 +1,8 @@
+asset:        Jost-Italic[wght].ttf
+title:        Jost (variable, weight 100 900, italic)
+author:       Copyright 2020 The Jost Project Authors (https://github.com/indestructible-type/Jost)
+source:       https://github.com/google/fonts/tree/main/ofl/jost
+license:      OFL-1.1
+license-file: assets/text-fonts/jost/OFL.txt
+added:        2026-12-30 by Claude (agent) for Yelu Visuals
+notes:        Unmodified, copied from YeluStudio's font library; shipped beside the program and read at run time (crates/text/src/library.rs).

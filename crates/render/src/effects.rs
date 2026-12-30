@@ -123,7 +123,7 @@ pub fn apply(img: &mut Image, e: &EffectInstance, cx: &FxCtx) {
         crate::plugins::apply(img, e, cx);
         return;
     }
-    if crate::vfx::apply(img, e, cx) {
+    if crate::vfx::apply(img, e, cx) || crate::text_styles::apply(img, e, cx) {
         return;
     }
     // effects with a GPU implementation: evaluated parameters + CPU reference (`gpufx`)

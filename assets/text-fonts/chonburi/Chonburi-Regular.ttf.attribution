@@ -1,0 +1,8 @@
+asset:        Chonburi-Regular.ttf
+title:        Chonburi (weight 400, normal)
+author:       Copyright (c) 2015, Cadson Demak (info@cadsondemak.com)
+source:       https://github.com/google/fonts/tree/main/ofl/chonburi
+license:      OFL-1.1
+license-file: assets/text-fonts/chonburi/OFL.txt
+added:        2026-12-30 by Claude (agent) for Yelu Visuals
+notes:        Unmodified, copied from YeluStudio's font library; shipped beside the program and read at run time (crates/text/src/library.rs).
