@@ -1,0 +1,8 @@
+asset:        EBGaramond[wght].ttf
+title:        EB Garamond (variable, weight 400 800, normal)
+author:       Copyright 2017 The EB Garamond Project Authors (https://github.com/octaviopardo/EBGaramond12)
+source:       https://github.com/google/fonts/tree/main/ofl/ebgaramond
+license:      OFL-1.1
+license-file: assets/text-fonts/ebgaramond/OFL.txt
+added:        2026-12-30 by Claude (agent) for Yelu Visuals
+notes:        Unmodified, copied from YeluStudio's font library; shipped beside the program and read at run time (crates/text/src/library.rs).

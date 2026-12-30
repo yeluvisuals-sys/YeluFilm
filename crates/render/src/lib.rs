@@ -34,6 +34,7 @@ pub mod preview;
 pub mod remix;
 pub mod scene;
 mod stretch;
+pub mod text_styles;
 pub mod track;
 pub mod transitions;
 pub mod vfx;

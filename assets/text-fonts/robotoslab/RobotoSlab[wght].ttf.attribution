@@ -1,0 +1,8 @@
+asset:        RobotoSlab[wght].ttf
+title:        Roboto Slab (variable, weight 100 900, normal)
+author:       Copyright 2018 The Roboto Slab Project Authors (https://github.com/googlefonts/robotoslab)
+source:       https://github.com/google/fonts/tree/main/apache/robotoslab
+license:      Apache-2.0
+license-file: assets/text-fonts/robotoslab/LICENSE.txt
+added:        2026-12-30 by Claude (agent) for Yelu Visuals
+notes:        Unmodified, copied from YeluStudio's font library; shipped beside the program and read at run time (crates/text/src/library.rs).

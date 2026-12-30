@@ -1,0 +1,8 @@
+asset:        LeagueGothic[wdth].ttf
+title:        League Gothic (weight 400, normal)
+author:       Copyright 2020 The League Gothic Project Authors (https://github.com/theleagueof/league-gothic)
+source:       https://github.com/google/fonts/tree/main/ofl/leaguegothic
+license:      OFL-1.1
+license-file: assets/text-fonts/leaguegothic/OFL.txt
+added:        2026-12-30 by Claude (agent) for Yelu Visuals
+notes:        Unmodified, copied from YeluStudio's font library; shipped beside the program and read at run time (crates/text/src/library.rs).

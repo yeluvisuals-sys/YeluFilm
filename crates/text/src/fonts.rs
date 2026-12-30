@@ -6,12 +6,13 @@
 //! [`resolve`] maps a family + style name (as stored in projects) to a face and the synthetic
 //! bold/italic needed when the family lacks that style. Unknown families fall back to Inter.
 
+use std::collections::{HashMap, HashSet};
 use std::ffi::OsStr;
 use std::path::PathBuf;
-use std::sync::{Arc, OnceLock, PoisonError, RwLock};
+use std::sync::{Arc, Mutex, OnceLock, PoisonError, RwLock, Weak};
 
-use skrifa::instance::{LocationRef, Size};
-use skrifa::{FontRef, MetadataProvider};
+use skrifa::instance::{Location, LocationRef, Size};
+use skrifa::{FontRef, MetadataProvider, Tag};
 
 use crate::sfnt::{FaceNames, read_faces, read_faces_bytes};
 
@@ -126,6 +127,8 @@ pub struct FaceInfo {
     pub data: FaceData,
     /// "bundled", "system", …
     pub origin: &'static str,
+    /// The settings of a variable font's axes (tag, value) this face draws with; empty for the font as its file is.
+    pub axes: Vec<([u8; 4], f32)>,
 }
 
 /// Something that can list fonts (system folders, a web font picker, a project's font folder…).
@@ -249,7 +252,7 @@ impl FontSource for DirectorySource {
 }
 
 fn info_from(n: FaceNames, data: FaceData, origin: &'static str) -> FaceInfo {
-    FaceInfo { family: n.family, style: n.style, weight: n.weight, italic: n.italic, index: n.index, data, origin }
+    FaceInfo { family: n.family, style: n.style, weight: n.weight, italic: n.italic, index: n.index, data, origin, axes: Vec::new() }
 }
 
 /// A loaded (or loadable) face.
@@ -258,6 +261,9 @@ pub struct Face {
     pub info: FaceInfo,
     bytes: OnceLock<Option<FaceBytes>>,
     shaper: OnceLock<harfrust::ShaperData>,
+    /// [`FaceInfo::axes`] as the font's own coordinates.
+    location: OnceLock<Location>,
+    instance: OnceLock<Option<harfrust::ShaperInstance>>,
 }
 
 #[derive(Clone)]
@@ -290,13 +296,28 @@ pub struct VMetrics {
     pub strikethrough_thickness: f32,
 }
 
+/// A font file's bytes, shared by the faces (a variable font's weights) that are drawn from it now.
+fn read_shared(path: &std::path::Path) -> Option<Arc<Vec<u8>>> {
+    static OPEN: OnceLock<Mutex<HashMap<PathBuf, Weak<Vec<u8>>>>> = OnceLock::new();
+    let mut open = OPEN.get_or_init(Default::default).lock().unwrap_or_else(PoisonError::into_inner);
+    if let Some(bytes) = open.get(path).and_then(Weak::upgrade) {
+        return Some(bytes);
+    }
+    let bytes = Arc::new(std::fs::read(path).ok()?);
+    open.insert(path.to_path_buf(), Arc::downgrade(&bytes));
+    Some(bytes)
+}
+
 impl Face {
+    fn new(id: FaceId, info: FaceInfo) -> Self {
+        Self { id, info, bytes: OnceLock::new(), shaper: OnceLock::new(), location: OnceLock::new(), instance: OnceLock::new() }
+    }
     fn bytes(&self) -> Option<&[u8]> {
         self.bytes
             .get_or_init(|| match &self.info.data {
                 FaceData::Static(b) => Some(FaceBytes::Static(b)),
                 FaceData::Shared(b) => Some(FaceBytes::Shared(b.clone())),
-                FaceData::File(p) => std::fs::read(p).ok().map(|v| FaceBytes::Shared(Arc::new(v))),
+                FaceData::File(p) => read_shared(p).map(FaceBytes::Shared),
             })
             .as_ref()
             .map(FaceBytes::get)
@@ -312,6 +333,24 @@ impl Face {
     pub(crate) fn shaper_data(&self) -> Option<&harfrust::ShaperData> {
         let f = self.font()?;
         Some(self.shaper.get_or_init(|| harfrust::ShaperData::new(&f)))
+    }
+    /// Where on its axes a variable font draws this face.
+    pub(crate) fn location(&self) -> LocationRef<'_> {
+        if self.info.axes.is_empty() {
+            return LocationRef::default();
+        }
+        let Some(font) = self.font() else { return LocationRef::default() };
+        self.location.get_or_init(|| font.axes().location(self.info.axes.iter().map(|(tag, value)| (Tag::new(tag), *value)))).into()
+    }
+    /// [`Face::location`] for the shaper; `None` for a font as its file is.
+    pub(crate) fn shaper_instance(&self) -> Option<&harfrust::ShaperInstance> {
+        if self.info.axes.is_empty() {
+            return None;
+        }
+        let font = self.font()?;
+        self.instance
+            .get_or_init(|| Some(harfrust::ShaperInstance::from_variations(&font, self.info.axes.iter().map(|(tag, value)| (harfrust::Tag::new(tag), *value)))))
+            .as_ref()
     }
     pub fn units_per_em(&self) -> f32 {
         self.font().map(|f| f.metrics(Size::unscaled(), LocationRef::default()).units_per_em as f32).filter(|u| *u > 0.0).unwrap_or(1000.0)
@@ -344,7 +383,7 @@ impl Face {
         let units = match font.vorg() {
             Ok(table) => f32::from(table.vertical_origin_y(glyph)),
             Err(_) => {
-                let bounds = font.glyph_metrics(Size::unscaled(), LocationRef::default()).bounds(glyph)?;
+                let bounds = font.glyph_metrics(Size::unscaled(), self.location()).bounds(glyph)?;
                 bounds.y_max + f32::from(font.vmtx().ok()?.side_bearing(glyph)?)
             }
         };
@@ -366,7 +405,7 @@ impl Face {
                 ..Default::default()
             };
         };
-        let m = f.metrics(Size::new(px), LocationRef::default());
+        let m = f.metrics(Size::new(px), self.location());
         let x_height = m.x_height.unwrap_or(m.ascent * 0.5);
         // OS/2 strikeout: offset of the stroke's top above the baseline. Fonts that leave it zero
         // (or put it below the baseline) get a stroke centred on half the x-height.
@@ -412,8 +451,9 @@ fn db() -> &'static RwLock<Db> {
             index: 0,
             data: FaceData::Static(INTER_REGULAR),
             origin: "bundled",
+            axes: Vec::new(),
         };
-        let fallback = Arc::new(Face { id: 0, info, bytes: OnceLock::new(), shaper: OnceLock::new() });
+        let fallback = Arc::new(Face::new(0, info));
         let mut db = Db { faces: Vec::new(), fallback, scanned: false };
         for b in [INTER_REGULAR, INTER_MEDIUM, INTER_SEMIBOLD, INTER_BOLD, INTER_ITALIC, JETBRAINS_MONO_REGULAR, NOTO_SERIF_REGULAR] {
             for n in read_faces_bytes(b) {
@@ -427,13 +467,28 @@ fn db() -> &'static RwLock<Db> {
                 push(&mut db, info_from(n, FaceData::Static(f.bytes), CRAFT_ORIGIN));
             }
         }
+        // then the library beside the program, whose files are read when text first uses them
+        push_new(&mut db, crate::library::faces());
         RwLock::new(db)
     })
 }
 
+/// [`push`] the faces whose family and style the database lacks. Returns how many those were.
+fn push_new(db: &mut Db, faces: Vec<FaceInfo>) -> usize {
+    let key = |f: &FaceInfo| (f.family.to_ascii_lowercase(), f.style.to_ascii_lowercase());
+    let mut present: HashSet<(String, String)> = db.faces.iter().map(|f| key(&f.info)).collect();
+    let before = db.faces.len();
+    for f in faces {
+        if present.insert(key(&f)) {
+            push(db, f);
+        }
+    }
+    db.faces.len() - before
+}
+
 fn push(db: &mut Db, info: FaceInfo) -> FaceId {
     let id = db.faces.len();
-    db.faces.push(Arc::new(Face { id, info, bytes: OnceLock::new(), shaper: OnceLock::new() }));
+    db.faces.push(Arc::new(Face::new(id, info)));
     id
 }
 
@@ -537,14 +592,7 @@ pub fn bytes_cover_text(bytes: &[u8], text: &str) -> bool {
 pub fn add_source(src: &dyn FontSource) -> usize {
     let faces = src.faces();
     let mut d = db().write().unwrap_or_else(PoisonError::into_inner);
-    let mut n = 0;
-    for f in faces {
-        let dup = d.faces.iter().any(|g| g.info.family.eq_ignore_ascii_case(&f.family) && g.info.style.eq_ignore_ascii_case(&f.style));
-        if !dup {
-            push(&mut d, f);
-            n += 1;
-        }
-    }
+    let n = push_new(&mut d, faces);
     if n > 0 {
         GENERATION.fetch_add(1, std::sync::atomic::Ordering::Release);
     }
@@ -777,9 +825,10 @@ mod tests {
         let s = resolve("Noto Serif", "Bold Italic");
         assert_eq!(face(s.face).info.family, "Noto Serif");
         assert!(s.synth_bold && s.synth_italic);
-        // Inter Bold Italic: nearest is Italic (400) → synth bold
+        // Inter Bold Italic: bundled Inter lacks it, the text font library has it
         let bi = resolve("Inter", "Bold Italic");
-        assert!(face(bi.face).info.italic && bi.synth_bold && !bi.synth_italic);
+        assert_eq!((face(bi.face).info.italic, face(bi.face).info.weight), (true, 700));
+        assert!(!bi.synth_bold && !bi.synth_italic);
     }
 
     #[test]
@@ -900,8 +949,9 @@ mod tests {
             index: 0,
             data: FaceData::File(path.clone()),
             origin: "system",
+            axes: Vec::new(),
         };
-        let f = Face { id: 0, info, bytes: OnceLock::new(), shaper: OnceLock::new() };
+        let f = Face::new(0, info);
         assert!(f.covers_text("A\u{416}"));
         assert!(!f.covers_text("A\u{5d0}"));
         assert!(f.bytes.get().is_none(), "probing coverage must not cache the file");
@@ -963,6 +1013,7 @@ mod tests {
                     index: 0,
                     data: FaceData::Static(INTER_REGULAR),
                     origin: "test",
+                    axes: Vec::new(),
                 }]
             }
         }

@@ -1,0 +1,1981 @@
+# Written by `cargo run -p filmcraft-text --example font_manifest`: family | style | weight | slope | file | axes
+Abel | Regular | 400 | upright | abel/Abel-Regular.ttf | 
+Abril Fatface | Regular | 400 | upright | abrilfatface/AbrilFatface-Regular.ttf | 
+Aclonica | Regular | 400 | upright | aclonica/Aclonica-Regular.ttf | 
+Actor | Regular | 400 | upright | actor/Actor-Regular.ttf | 
+Afacad | Bold Italic | 700 | italic | afacad/Afacad-Italic[wght].ttf | wght=700
+Afacad | Bold | 700 | upright | afacad/Afacad[wght].ttf | wght=700
+Afacad | Italic | 400 | italic | afacad/Afacad-Italic[wght].ttf | 
+Afacad | Medium Italic | 500 | italic | afacad/Afacad-Italic[wght].ttf | wght=500
+Afacad | Medium | 500 | upright | afacad/Afacad[wght].ttf | wght=500
+Afacad | Regular | 400 | upright | afacad/Afacad[wght].ttf | 
+Afacad | SemiBold Italic | 600 | italic | afacad/Afacad-Italic[wght].ttf | wght=600
+Afacad | SemiBold | 600 | upright | afacad/Afacad[wght].ttf | wght=600
+Akronim | Regular | 400 | upright | akronim/Akronim-Regular.ttf | 
+Albert Sans | Black Italic | 900 | italic | albertsans/AlbertSans-Italic[wght].ttf | wght=900
+Albert Sans | Black | 900 | upright | albertsans/AlbertSans[wght].ttf | wght=900
+Albert Sans | Bold Italic | 700 | italic | albertsans/AlbertSans-Italic[wght].ttf | wght=700
+Albert Sans | Bold | 700 | upright | albertsans/AlbertSans[wght].ttf | wght=700
+Albert Sans | ExtraBold Italic | 800 | italic | albertsans/AlbertSans-Italic[wght].ttf | wght=800
+Albert Sans | ExtraBold | 800 | upright | albertsans/AlbertSans[wght].ttf | wght=800
+Albert Sans | ExtraLight Italic | 200 | italic | albertsans/AlbertSans-Italic[wght].ttf | wght=200
+Albert Sans | ExtraLight | 200 | upright | albertsans/AlbertSans[wght].ttf | wght=200
+Albert Sans | Italic | 400 | italic | albertsans/AlbertSans-Italic[wght].ttf | 
+Albert Sans | Light Italic | 300 | italic | albertsans/AlbertSans-Italic[wght].ttf | wght=300
+Albert Sans | Light | 300 | upright | albertsans/AlbertSans[wght].ttf | wght=300
+Albert Sans | Medium Italic | 500 | italic | albertsans/AlbertSans-Italic[wght].ttf | wght=500
+Albert Sans | Medium | 500 | upright | albertsans/AlbertSans[wght].ttf | wght=500
+Albert Sans | Regular | 400 | upright | albertsans/AlbertSans[wght].ttf | 
+Albert Sans | SemiBold Italic | 600 | italic | albertsans/AlbertSans-Italic[wght].ttf | wght=600
+Albert Sans | SemiBold | 600 | upright | albertsans/AlbertSans[wght].ttf | wght=600
+Albert Sans | Thin Italic | 100 | italic | albertsans/AlbertSans-Italic[wght].ttf | wght=100
+Albert Sans | Thin | 100 | upright | albertsans/AlbertSans[wght].ttf | wght=100
+Aldrich | Regular | 400 | upright | aldrich/Aldrich-Regular.ttf | 
+Alegreya | Black Italic | 900 | italic | alegreya/Alegreya-Italic[wght].ttf | wght=900
+Alegreya | Black | 900 | upright | alegreya/Alegreya[wght].ttf | wght=900
+Alegreya | Bold Italic | 700 | italic | alegreya/Alegreya-Italic[wght].ttf | wght=700
+Alegreya | Bold | 700 | upright | alegreya/Alegreya[wght].ttf | wght=700
+Alegreya | ExtraBold Italic | 800 | italic | alegreya/Alegreya-Italic[wght].ttf | wght=800
+Alegreya | ExtraBold | 800 | upright | alegreya/Alegreya[wght].ttf | wght=800
+Alegreya | Italic | 400 | italic | alegreya/Alegreya-Italic[wght].ttf | 
+Alegreya | Medium Italic | 500 | italic | alegreya/Alegreya-Italic[wght].ttf | wght=500
+Alegreya | Medium | 500 | upright | alegreya/Alegreya[wght].ttf | wght=500
+Alegreya | Regular | 400 | upright | alegreya/Alegreya[wght].ttf | 
+Alex Brush | Regular | 400 | upright | alexbrush/AlexBrush-Regular.ttf | 
+Alfa Slab One | Regular | 400 | upright | alfaslabone/AlfaSlabOne-Regular.ttf | 
+Alice | Regular | 400 | upright | alice/Alice-Regular.ttf | 
+Allerta Stencil | Regular | 400 | upright | allertastencil/AllertaStencil-Regular.ttf | 
+Allerta | Regular | 400 | upright | allerta/Allerta-Regular.ttf | 
+Allura | Regular | 400 | upright | allura/Allura-Regular.ttf | 
+Almarai | Bold | 700 | upright | almarai/Almarai-Bold.ttf | 
+Almarai | Regular | 400 | upright | almarai/Almarai-Regular.ttf | 
+Almendra | Bold Italic | 700 | italic | almendra/Almendra-BoldItalic.ttf | 
+Almendra | Bold | 700 | upright | almendra/Almendra-Bold.ttf | 
+Almendra | Italic | 400 | italic | almendra/Almendra-Italic.ttf | 
+Almendra | Regular | 400 | upright | almendra/Almendra-Regular.ttf | 
+Amatic SC | Bold | 700 | upright | amaticsc/AmaticSC-Bold.ttf | 
+Amatic SC | Regular | 400 | upright | amaticsc/AmaticSC-Regular.ttf | 
+Antic Didone | Regular | 400 | upright | anticdidone/AnticDidone-Regular.ttf | 
+Antic Slab | Regular | 400 | upright | anticslab/AnticSlab-Regular.ttf | 
+Antic | Regular | 400 | upright | antic/Antic-Regular.ttf | 
+Anton | Regular | 400 | upright | anton/Anton-Regular.ttf | 
+Antonio | Bold | 700 | upright | antonio/Antonio[wght].ttf | wght=700
+Antonio | Light | 300 | upright | antonio/Antonio[wght].ttf | wght=300
+Antonio | Regular | 400 | upright | antonio/Antonio[wght].ttf | 
+Antonio | SemiBold | 600 | upright | antonio/Antonio[wght].ttf | wght=600
+Antonio | Thin | 100 | upright | antonio/Antonio[wght].ttf | wght=100
+Arapey | Italic | 400 | italic | arapey/Arapey-Italic.ttf | 
+Arapey | Regular | 400 | upright | arapey/Arapey-Regular.ttf | 
+Architects Daughter | Regular | 400 | upright | architectsdaughter/ArchitectsDaughter-Regular.ttf | 
+Archivo Black | Regular | 400 | upright | archivoblack/ArchivoBlack-Regular.ttf | 
+Archivo Narrow | Bold Italic | 700 | italic | archivonarrow/ArchivoNarrow-Italic[wght].ttf | wght=700
+Archivo Narrow | Bold | 700 | upright | archivonarrow/ArchivoNarrow[wght].ttf | wght=700
+Archivo Narrow | Italic | 400 | italic | archivonarrow/ArchivoNarrow-Italic[wght].ttf | 
+Archivo Narrow | Medium Italic | 500 | italic | archivonarrow/ArchivoNarrow-Italic[wght].ttf | wght=500
+Archivo Narrow | Medium | 500 | upright | archivonarrow/ArchivoNarrow[wght].ttf | wght=500
+Archivo Narrow | Regular | 400 | upright | archivonarrow/ArchivoNarrow[wght].ttf | 
+Archivo Narrow | SemiBold Italic | 600 | italic | archivonarrow/ArchivoNarrow-Italic[wght].ttf | wght=600
+Archivo Narrow | SemiBold | 600 | upright | archivonarrow/ArchivoNarrow[wght].ttf | wght=600
+Archivo | Black Italic | 900 | italic | archivo/Archivo-Italic[wdth,wght].ttf | wght=900,wdth=100
+Archivo | Black | 900 | upright | archivo/Archivo[wdth,wght].ttf | wght=900,wdth=100
+Archivo | Bold Italic | 700 | italic | archivo/Archivo-Italic[wdth,wght].ttf | wght=700,wdth=100
+Archivo | Bold | 700 | upright | archivo/Archivo[wdth,wght].ttf | wght=700,wdth=100
+Archivo | ExtraBold Italic | 800 | italic | archivo/Archivo-Italic[wdth,wght].ttf | wght=800,wdth=100
+Archivo | ExtraBold | 800 | upright | archivo/Archivo[wdth,wght].ttf | wght=800,wdth=100
+Archivo | ExtraLight Italic | 200 | italic | archivo/Archivo-Italic[wdth,wght].ttf | wght=200,wdth=100
+Archivo | ExtraLight | 200 | upright | archivo/Archivo[wdth,wght].ttf | wght=200,wdth=100
+Archivo | Italic | 400 | italic | archivo/Archivo-Italic[wdth,wght].ttf | wght=400,wdth=100
+Archivo | Light Italic | 300 | italic | archivo/Archivo-Italic[wdth,wght].ttf | wght=300,wdth=100
+Archivo | Light | 300 | upright | archivo/Archivo[wdth,wght].ttf | wght=300,wdth=100
+Archivo | Medium Italic | 500 | italic | archivo/Archivo-Italic[wdth,wght].ttf | wght=500,wdth=100
+Archivo | Medium | 500 | upright | archivo/Archivo[wdth,wght].ttf | wght=500,wdth=100
+Archivo | Regular | 400 | upright | archivo/Archivo[wdth,wght].ttf | wght=400,wdth=100
+Archivo | SemiBold Italic | 600 | italic | archivo/Archivo-Italic[wdth,wght].ttf | 
+Archivo | SemiBold | 600 | upright | archivo/Archivo[wdth,wght].ttf | 
+Archivo | Thin Italic | 100 | italic | archivo/Archivo-Italic[wdth,wght].ttf | wght=100,wdth=100
+Archivo | Thin | 100 | upright | archivo/Archivo[wdth,wght].ttf | wght=100,wdth=100
+Arimo | Bold Italic | 700 | italic | arimo/Arimo-Italic[wght].ttf | wght=700
+Arimo | Bold | 700 | upright | arimo/Arimo[wght].ttf | wght=700
+Arimo | Italic | 400 | italic | arimo/Arimo-Italic[wght].ttf | 
+Arimo | Medium Italic | 500 | italic | arimo/Arimo-Italic[wght].ttf | wght=500
+Arimo | Medium | 500 | upright | arimo/Arimo[wght].ttf | wght=500
+Arimo | Regular | 400 | upright | arimo/Arimo[wght].ttf | 
+Arimo | SemiBold Italic | 600 | italic | arimo/Arimo-Italic[wght].ttf | wght=600
+Arimo | SemiBold | 600 | upright | arimo/Arimo[wght].ttf | wght=600
+Arizonia | Regular | 400 | upright | arizonia/Arizonia-Regular.ttf | 
+Armata | Regular | 400 | upright | armata/Armata-Regular.ttf | 
+Arvo | Bold Italic | 700 | italic | arvo/Arvo-BoldItalic.ttf | 
+Arvo | Bold | 700 | upright | arvo/Arvo-Bold.ttf | 
+Arvo | Italic | 400 | italic | arvo/Arvo-Italic.ttf | 
+Arvo | Regular | 400 | upright | arvo/Arvo-Regular.ttf | 
+Assistant | Bold | 700 | upright | assistant/Assistant[wght].ttf | wght=700
+Assistant | ExtraBold | 800 | upright | assistant/Assistant[wght].ttf | wght=800
+Assistant | ExtraLight | 200 | upright | assistant/Assistant[wght].ttf | 
+Assistant | Light | 300 | upright | assistant/Assistant[wght].ttf | wght=300
+Assistant | Regular | 400 | upright | assistant/Assistant[wght].ttf | wght=400
+Assistant | SemiBold | 600 | upright | assistant/Assistant[wght].ttf | wght=600
+Atkinson Hyperlegible | Bold Italic | 700 | italic | atkinsonhyperlegible/AtkinsonHyperlegible-BoldItalic.ttf | 
+Atkinson Hyperlegible | Bold | 700 | upright | atkinsonhyperlegible/AtkinsonHyperlegible-Bold.ttf | 
+Atkinson Hyperlegible | Italic | 400 | italic | atkinsonhyperlegible/AtkinsonHyperlegible-Italic.ttf | 
+Atkinson Hyperlegible | Regular | 400 | upright | atkinsonhyperlegible/AtkinsonHyperlegible-Regular.ttf | 
+Atomic Age | Regular | 400 | upright | atomicage/AtomicAge-Regular.ttf | 
+Audiowide | Regular | 400 | upright | audiowide/Audiowide-Regular.ttf | 
+Average Sans | Regular | 400 | upright | averagesans/AverageSans-Regular.ttf | 
+Average | Regular | 400 | upright | average/Average-Regular.ttf | 
+Azeret Mono | Black Italic | 900 | italic | azeretmono/AzeretMono-Italic[wght].ttf | wght=900
+Azeret Mono | Black | 900 | upright | azeretmono/AzeretMono[wght].ttf | wght=900
+Azeret Mono | Bold Italic | 700 | italic | azeretmono/AzeretMono-Italic[wght].ttf | wght=700
+Azeret Mono | Bold | 700 | upright | azeretmono/AzeretMono[wght].ttf | wght=700
+Azeret Mono | ExtraBold Italic | 800 | italic | azeretmono/AzeretMono-Italic[wght].ttf | wght=800
+Azeret Mono | ExtraBold | 800 | upright | azeretmono/AzeretMono[wght].ttf | wght=800
+Azeret Mono | ExtraLight Italic | 200 | italic | azeretmono/AzeretMono-Italic[wght].ttf | wght=200
+Azeret Mono | ExtraLight | 200 | upright | azeretmono/AzeretMono[wght].ttf | wght=200
+Azeret Mono | Italic | 400 | italic | azeretmono/AzeretMono-Italic[wght].ttf | wght=400
+Azeret Mono | Light Italic | 300 | italic | azeretmono/AzeretMono-Italic[wght].ttf | wght=300
+Azeret Mono | Light | 300 | upright | azeretmono/AzeretMono[wght].ttf | wght=300
+Azeret Mono | Medium Italic | 500 | italic | azeretmono/AzeretMono-Italic[wght].ttf | wght=500
+Azeret Mono | Medium | 500 | upright | azeretmono/AzeretMono[wght].ttf | wght=500
+Azeret Mono | Regular | 400 | upright | azeretmono/AzeretMono[wght].ttf | wght=400
+Azeret Mono | SemiBold Italic | 600 | italic | azeretmono/AzeretMono-Italic[wght].ttf | wght=600
+Azeret Mono | SemiBold | 600 | upright | azeretmono/AzeretMono[wght].ttf | wght=600
+Azeret Mono | Thin Italic | 100 | italic | azeretmono/AzeretMono-Italic[wght].ttf | 
+Azeret Mono | Thin | 100 | upright | azeretmono/AzeretMono[wght].ttf | 
+Bad Script | Regular | 400 | upright | badscript/BadScript-Regular.ttf | 
+Bahiana | Regular | 400 | upright | bahiana/Bahiana-Regular.ttf | 
+Bahianita | Regular | 400 | upright | bahianita/Bahianita-Regular.ttf | 
+Ballet | Regular | 400 | upright | ballet/Ballet[opsz].ttf | 
+Bangers | Regular | 400 | upright | bangers/Bangers-Regular.ttf | 
+Barlow Condensed | Bold Italic | 700 | italic | barlowcondensed/BarlowCondensed-BoldItalic.ttf | 
+Barlow Condensed | Bold | 700 | upright | barlowcondensed/BarlowCondensed-Bold.ttf | 
+Barlow Condensed | Italic | 400 | italic | barlowcondensed/BarlowCondensed-Italic.ttf | 
+Barlow Condensed | Regular | 400 | upright | barlowcondensed/BarlowCondensed-Regular.ttf | 
+Barlow | Bold Italic | 700 | italic | barlow/Barlow-BoldItalic.ttf | 
+Barlow | Bold | 700 | upright | barlow/Barlow-Bold.ttf | 
+Barlow | Italic | 400 | italic | barlow/Barlow-Italic.ttf | 
+Barlow | Regular | 400 | upright | barlow/Barlow-Regular.ttf | 
+Basic | Regular | 400 | upright | basic/Basic-Regular.ttf | 
+Baskervville | Bold Italic | 700 | italic | baskervville/Baskervville-Italic[wght].ttf | wght=700
+Baskervville | Bold | 700 | upright | baskervville/Baskervville[wght].ttf | wght=700
+Baskervville | Italic | 400 | italic | baskervville/Baskervville-Italic[wght].ttf | 
+Baskervville | Medium Italic | 500 | italic | baskervville/Baskervville-Italic[wght].ttf | wght=500
+Baskervville | Medium | 500 | upright | baskervville/Baskervville[wght].ttf | wght=500
+Baskervville | Regular | 400 | upright | baskervville/Baskervville[wght].ttf | 
+Baskervville | SemiBold Italic | 600 | italic | baskervville/Baskervville-Italic[wght].ttf | wght=600
+Baskervville | SemiBold | 600 | upright | baskervville/Baskervville[wght].ttf | wght=600
+Baumans | Regular | 400 | upright | baumans/Baumans-Regular.ttf | 
+Be Vietnam Pro | Bold Italic | 700 | italic | bevietnampro/BeVietnamPro-BoldItalic.ttf | 
+Be Vietnam Pro | Bold | 700 | upright | bevietnampro/BeVietnamPro-Bold.ttf | 
+Be Vietnam Pro | Italic | 400 | italic | bevietnampro/BeVietnamPro-Italic.ttf | 
+Be Vietnam Pro | Regular | 400 | upright | bevietnampro/BeVietnamPro-Regular.ttf | 
+Bebas Neue | Regular | 400 | upright | bebasneue/BebasNeue-Regular.ttf | 
+Bellefair | Regular | 400 | upright | bellefair/Bellefair-Regular.ttf | 
+Belleza | Regular | 400 | upright | belleza/Belleza-Regular.ttf | 
+Berkshire Swash | Regular | 400 | upright | berkshireswash/BerkshireSwash-Regular.ttf | 
+Big Shoulders Display | Black | 900 | upright | bigshouldersdisplay/BigShouldersDisplay[wght].ttf | wght=900
+Big Shoulders Display | Bold | 700 | upright | bigshouldersdisplay/BigShouldersDisplay[wght].ttf | wght=700
+Big Shoulders Display | ExtraBold | 800 | upright | bigshouldersdisplay/BigShouldersDisplay[wght].ttf | wght=800
+Big Shoulders Display | ExtraLight | 200 | upright | bigshouldersdisplay/BigShouldersDisplay[wght].ttf | wght=200
+Big Shoulders Display | Light | 300 | upright | bigshouldersdisplay/BigShouldersDisplay[wght].ttf | wght=300
+Big Shoulders Display | Medium | 500 | upright | bigshouldersdisplay/BigShouldersDisplay[wght].ttf | wght=500
+Big Shoulders Display | Regular | 400 | upright | bigshouldersdisplay/BigShouldersDisplay[wght].ttf | wght=400
+Big Shoulders Display | SemiBold | 600 | upright | bigshouldersdisplay/BigShouldersDisplay[wght].ttf | wght=600
+Big Shoulders Display | Thin | 100 | upright | bigshouldersdisplay/BigShouldersDisplay[wght].ttf | 
+Bigshot One | Regular | 400 | upright | bigshotone/BigshotOne-Regular.ttf | 
+Bitter | Black Italic | 900 | italic | bitter/Bitter-Italic[wght].ttf | wght=900
+Bitter | Black | 900 | upright | bitter/Bitter[wght].ttf | wght=900
+Bitter | Bold Italic | 700 | italic | bitter/Bitter-Italic[wght].ttf | wght=700
+Bitter | Bold | 700 | upright | bitter/Bitter[wght].ttf | wght=700
+Bitter | ExtraBold Italic | 800 | italic | bitter/Bitter-Italic[wght].ttf | wght=800
+Bitter | ExtraBold | 800 | upright | bitter/Bitter[wght].ttf | wght=800
+Bitter | ExtraLight Italic | 200 | italic | bitter/Bitter-Italic[wght].ttf | wght=200
+Bitter | ExtraLight | 200 | upright | bitter/Bitter[wght].ttf | wght=200
+Bitter | Italic | 400 | italic | bitter/Bitter-Italic[wght].ttf | wght=400
+Bitter | Light Italic | 300 | italic | bitter/Bitter-Italic[wght].ttf | wght=300
+Bitter | Light | 300 | upright | bitter/Bitter[wght].ttf | wght=300
+Bitter | Medium Italic | 500 | italic | bitter/Bitter-Italic[wght].ttf | wght=500
+Bitter | Medium | 500 | upright | bitter/Bitter[wght].ttf | wght=500
+Bitter | Regular | 400 | upright | bitter/Bitter[wght].ttf | wght=400
+Bitter | SemiBold Italic | 600 | italic | bitter/Bitter-Italic[wght].ttf | wght=600
+Bitter | SemiBold | 600 | upright | bitter/Bitter[wght].ttf | wght=600
+Bitter | Thin Italic | 100 | italic | bitter/Bitter-Italic[wght].ttf | 
+Bitter | Thin | 100 | upright | bitter/Bitter[wght].ttf | 
+Black Ops One | Regular | 400 | upright | blackopsone/BlackOpsOne-Regular.ttf | 
+Blinker | Bold | 700 | upright | blinker/Blinker-Bold.ttf | 
+Blinker | Regular | 400 | upright | blinker/Blinker-Regular.ttf | 
+Bodoni Moda | Black Italic | 900 | italic | bodonimoda/BodoniModa-Italic[opsz,wght].ttf | wght=900,opsz=11
+Bodoni Moda | Black | 900 | upright | bodonimoda/BodoniModa[opsz,wght].ttf | wght=900,opsz=11
+Bodoni Moda | Bold Italic | 700 | italic | bodonimoda/BodoniModa-Italic[opsz,wght].ttf | wght=700,opsz=11
+Bodoni Moda | Bold | 700 | upright | bodonimoda/BodoniModa[opsz,wght].ttf | wght=700,opsz=11
+Bodoni Moda | ExtraBold Italic | 800 | italic | bodonimoda/BodoniModa-Italic[opsz,wght].ttf | wght=800,opsz=11
+Bodoni Moda | ExtraBold | 800 | upright | bodonimoda/BodoniModa[opsz,wght].ttf | wght=800,opsz=11
+Bodoni Moda | Italic | 400 | italic | bodonimoda/BodoniModa-Italic[opsz,wght].ttf | 
+Bodoni Moda | Medium Italic | 500 | italic | bodonimoda/BodoniModa-Italic[opsz,wght].ttf | wght=500,opsz=11
+Bodoni Moda | Medium | 500 | upright | bodonimoda/BodoniModa[opsz,wght].ttf | wght=500,opsz=11
+Bodoni Moda | Regular | 400 | upright | bodonimoda/BodoniModa[opsz,wght].ttf | 
+Bodoni Moda | SemiBold Italic | 600 | italic | bodonimoda/BodoniModa-Italic[opsz,wght].ttf | wght=600,opsz=11
+Bodoni Moda | SemiBold | 600 | upright | bodonimoda/BodoniModa[opsz,wght].ttf | wght=600,opsz=11
+Boogaloo | Regular | 400 | upright | boogaloo/Boogaloo-Regular.ttf | 
+Bowlby One SC | Regular | 400 | upright | bowlbyonesc/BowlbyOneSC-Regular.ttf | 
+Bowlby One | Regular | 400 | upright | bowlbyone/BowlbyOne-Regular.ttf | 
+Bree Serif | Regular | 400 | upright | breeserif/BreeSerif-Regular.ttf | 
+Bricolage Grotesque | 96pt ExtraBold | 800 | upright | bricolagegrotesque/BricolageGrotesque[opsz,wdth,wght].ttf | 
+Bricolage Grotesque | Bold | 700 | upright | bricolagegrotesque/BricolageGrotesque[opsz,wdth,wght].ttf | opsz=14,wght=700,wdth=100
+Bricolage Grotesque | ExtraBold | 800 | upright | bricolagegrotesque/BricolageGrotesque[opsz,wdth,wght].ttf | opsz=14,wght=800,wdth=100
+Bricolage Grotesque | ExtraLight | 200 | upright | bricolagegrotesque/BricolageGrotesque[opsz,wdth,wght].ttf | opsz=14,wght=200,wdth=100
+Bricolage Grotesque | Light | 300 | upright | bricolagegrotesque/BricolageGrotesque[opsz,wdth,wght].ttf | opsz=14,wght=300,wdth=100
+Bricolage Grotesque | Medium | 500 | upright | bricolagegrotesque/BricolageGrotesque[opsz,wdth,wght].ttf | opsz=14,wght=500,wdth=100
+Bricolage Grotesque | Regular | 400 | upright | bricolagegrotesque/BricolageGrotesque[opsz,wdth,wght].ttf | opsz=14,wght=400,wdth=100
+Bricolage Grotesque | SemiBold | 600 | upright | bricolagegrotesque/BricolageGrotesque[opsz,wdth,wght].ttf | opsz=14,wght=600,wdth=100
+Buenard | Bold | 700 | upright | buenard/Buenard[wght].ttf | wght=700
+Buenard | Medium | 500 | upright | buenard/Buenard[wght].ttf | wght=500
+Buenard | Regular | 400 | upright | buenard/Buenard[wght].ttf | 
+Buenard | SemiBold | 600 | upright | buenard/Buenard[wght].ttf | wght=600
+Bungee Inline | Regular | 400 | upright | bungeeinline/BungeeInline-Regular.ttf | 
+Bungee Outline | Regular | 400 | upright | bungeeoutline/BungeeOutline-Regular.ttf | 
+Bungee | Regular | 400 | upright | bungee/Bungee-Regular.ttf | 
+Butcherman | Regular | 400 | upright | butcherman/Butcherman-Regular.ttf | 
+Cabin Condensed | Bold | 700 | upright | cabincondensed/CabinCondensed-Bold.ttf | 
+Cabin Condensed | Regular | 400 | upright | cabincondensed/CabinCondensed-Regular.ttf | 
+Cabin | Bold Italic | 700 | italic | cabin/Cabin-Italic[wdth,wght].ttf | wght=700,wdth=100
+Cabin | Bold | 700 | upright | cabin/Cabin[wdth,wght].ttf | wght=700,wdth=100
+Cabin | Italic | 400 | italic | cabin/Cabin-Italic[wdth,wght].ttf | 
+Cabin | Medium Italic | 500 | italic | cabin/Cabin-Italic[wdth,wght].ttf | wght=500,wdth=100
+Cabin | Medium | 500 | upright | cabin/Cabin[wdth,wght].ttf | wght=500,wdth=100
+Cabin | Regular | 400 | upright | cabin/Cabin[wdth,wght].ttf | 
+Cabin | SemiBold Italic | 600 | italic | cabin/Cabin-Italic[wdth,wght].ttf | wght=600,wdth=100
+Cabin | SemiBold | 600 | upright | cabin/Cabin[wdth,wght].ttf | wght=600,wdth=100
+Calligraffitti | Regular | 400 | upright | calligraffitti/Calligraffitti-Regular.ttf | 
+Cambo | Regular | 400 | upright | cambo/Cambo-Regular.ttf | 
+Carattere | Regular | 400 | upright | carattere/Carattere-Regular.ttf | 
+Carme | Regular | 400 | upright | carme/Carme-Regular.ttf | 
+Carrois Gothic | Regular | 400 | upright | carroisgothic/CarroisGothic-Regular.ttf | 
+Carter One | Regular | 400 | upright | carterone/CarterOne.ttf | 
+Catamaran | Black | 900 | upright | catamaran/Catamaran[wght].ttf | wght=900
+Catamaran | Bold | 700 | upright | catamaran/Catamaran[wght].ttf | wght=700
+Catamaran | ExtraBold | 800 | upright | catamaran/Catamaran[wght].ttf | wght=800
+Catamaran | ExtraLight | 200 | upright | catamaran/Catamaran[wght].ttf | wght=200
+Catamaran | Light | 300 | upright | catamaran/Catamaran[wght].ttf | wght=300
+Catamaran | Medium | 500 | upright | catamaran/Catamaran[wght].ttf | wght=500
+Catamaran | Regular | 400 | upright | catamaran/Catamaran[wght].ttf | wght=400
+Catamaran | SemiBold | 600 | upright | catamaran/Catamaran[wght].ttf | wght=600
+Catamaran | Thin | 100 | upright | catamaran/Catamaran[wght].ttf | 
+Caveat | Bold | 700 | upright | caveat/Caveat[wght].ttf | wght=700
+Caveat | Regular | 400 | upright | caveat/Caveat[wght].ttf | 
+Cedarville Cursive | Regular | 400 | upright | cedarvillecursive/Cedarville-Cursive.ttf | 
+Ceviche One | Regular | 400 | upright | cevicheone/CevicheOne-Regular.ttf | 
+Changa One | Italic | 400 | italic | changaone/ChangaOne-Italic.ttf | 
+Changa One | Regular | 400 | upright | changaone/ChangaOne-Regular.ttf | 
+Changa | Bold | 700 | upright | changa/Changa[wght].ttf | wght=700
+Changa | ExtraBold | 800 | upright | changa/Changa[wght].ttf | wght=800
+Changa | ExtraLight | 200 | upright | changa/Changa[wght].ttf | wght=200
+Changa | Light | 300 | upright | changa/Changa[wght].ttf | wght=300
+Changa | Medium | 500 | upright | changa/Changa[wght].ttf | wght=500
+Changa | Regular | 400 | upright | changa/Changa[wght].ttf | 
+Changa | SemiBold | 600 | upright | changa/Changa[wght].ttf | wght=600
+Chango | Regular | 400 | upright | chango/Chango-Regular.ttf | 
+Chewy | Regular | 400 | upright | chewy/Chewy-Regular.ttf | 
+Chicle | Regular | 400 | upright | chicle/Chicle-Regular.ttf | 
+Chonburi | Regular | 400 | upright | chonburi/Chonburi-Regular.ttf | 
+Cinzel Decorative | Bold | 700 | upright | cinzeldecorative/CinzelDecorative-Bold.ttf | 
+Cinzel Decorative | Regular | 400 | upright | cinzeldecorative/CinzelDecorative-Regular.ttf | 
+Cinzel | Black | 900 | upright | cinzel/Cinzel[wght].ttf | wght=900
+Cinzel | Bold | 700 | upright | cinzel/Cinzel[wght].ttf | wght=700
+Cinzel | Regular | 400 | upright | cinzel/Cinzel[wght].ttf | 
+Clicker Script | Regular | 400 | upright | clickerscript/ClickerScript-Regular.ttf | 
+Coda | Regular | 400 | upright | coda/Coda-Regular.ttf | 
+Codystar | Regular | 400 | upright | codystar/Codystar-Regular.ttf | 
+Comfortaa | Bold | 700 | upright | comfortaa/Comfortaa[wght].ttf | wght=700
+Comfortaa | Light | 300 | upright | comfortaa/Comfortaa[wght].ttf | wght=300
+Comfortaa | Medium | 500 | upright | comfortaa/Comfortaa[wght].ttf | wght=500
+Comfortaa | Regular | 400 | upright | comfortaa/Comfortaa[wght].ttf | 
+Comfortaa | SemiBold | 600 | upright | comfortaa/Comfortaa[wght].ttf | wght=600
+Coming Soon | Regular | 400 | upright | comingsoon/ComingSoon-Regular.ttf | 
+Concert One | Regular | 400 | upright | concertone/ConcertOne-Regular.ttf | 
+Convergence | Regular | 400 | upright | convergence/Convergence-Regular.ttf | 
+Cookie | Regular | 400 | upright | cookie/Cookie-Regular.ttf | 
+Cormorant Garamond | Bold Italic | 700 | italic | cormorantgaramond/CormorantGaramond-Italic[wght].ttf | wght=700
+Cormorant Garamond | Bold | 700 | upright | cormorantgaramond/CormorantGaramond[wght].ttf | wght=700
+Cormorant Garamond | Italic | 400 | italic | cormorantgaramond/CormorantGaramond-Italic[wght].ttf | wght=400
+Cormorant Garamond | Light Italic | 300 | italic | cormorantgaramond/CormorantGaramond-Italic[wght].ttf | 
+Cormorant Garamond | Light | 300 | upright | cormorantgaramond/CormorantGaramond[wght].ttf | 
+Cormorant Garamond | Medium Italic | 500 | italic | cormorantgaramond/CormorantGaramond-Italic[wght].ttf | wght=500
+Cormorant Garamond | Medium | 500 | upright | cormorantgaramond/CormorantGaramond[wght].ttf | wght=500
+Cormorant Garamond | Regular | 400 | upright | cormorantgaramond/CormorantGaramond[wght].ttf | wght=400
+Cormorant Garamond | SemiBold Italic | 600 | italic | cormorantgaramond/CormorantGaramond-Italic[wght].ttf | wght=600
+Cormorant Garamond | SemiBold | 600 | upright | cormorantgaramond/CormorantGaramond[wght].ttf | wght=600
+Courgette | Regular | 400 | upright | courgette/Courgette-Regular.ttf | 
+Coustard | Regular | 400 | upright | coustard/Coustard-Regular.ttf | 
+Covered By Your Grace | Regular | 400 | upright | coveredbyyourgrace/CoveredByYourGrace.ttf | 
+Crafty Girls | Regular | 400 | upright | craftygirls/CraftyGirls-Regular.ttf | 
+Creepster | Regular | 400 | upright | creepster/Creepster-Regular.ttf | 
+Crete Round | Italic | 400 | italic | creteround/CreteRound-Italic.ttf | 
+Crete Round | Regular | 400 | upright | creteround/CreteRound-Regular.ttf | 
+Crimson Pro | Black Italic | 900 | italic | crimsonpro/CrimsonPro-Italic[wght].ttf | wght=900
+Crimson Pro | Black | 900 | upright | crimsonpro/CrimsonPro[wght].ttf | wght=900
+Crimson Pro | Bold Italic | 700 | italic | crimsonpro/CrimsonPro-Italic[wght].ttf | wght=700
+Crimson Pro | Bold | 700 | upright | crimsonpro/CrimsonPro[wght].ttf | wght=700
+Crimson Pro | ExtraBold Italic | 800 | italic | crimsonpro/CrimsonPro-Italic[wght].ttf | wght=800
+Crimson Pro | ExtraBold | 800 | upright | crimsonpro/CrimsonPro[wght].ttf | wght=800
+Crimson Pro | ExtraLight Italic | 200 | italic | crimsonpro/CrimsonPro-Italic[wght].ttf | wght=200
+Crimson Pro | ExtraLight | 200 | upright | crimsonpro/CrimsonPro[wght].ttf | wght=200
+Crimson Pro | Italic | 400 | italic | crimsonpro/CrimsonPro-Italic[wght].ttf | 
+Crimson Pro | Light Italic | 300 | italic | crimsonpro/CrimsonPro-Italic[wght].ttf | wght=300
+Crimson Pro | Light | 300 | upright | crimsonpro/CrimsonPro[wght].ttf | wght=300
+Crimson Pro | Medium Italic | 500 | italic | crimsonpro/CrimsonPro-Italic[wght].ttf | wght=500
+Crimson Pro | Medium | 500 | upright | crimsonpro/CrimsonPro[wght].ttf | wght=500
+Crimson Pro | Regular | 400 | upright | crimsonpro/CrimsonPro[wght].ttf | 
+Crimson Pro | SemiBold Italic | 600 | italic | crimsonpro/CrimsonPro-Italic[wght].ttf | wght=600
+Crimson Pro | SemiBold | 600 | upright | crimsonpro/CrimsonPro[wght].ttf | wght=600
+Crimson Text | Bold Italic | 700 | italic | crimsontext/CrimsonText-BoldItalic.ttf | 
+Crimson Text | Bold | 700 | upright | crimsontext/CrimsonText-Bold.ttf | 
+Crimson Text | Italic | 400 | italic | crimsontext/CrimsonText-Italic.ttf | 
+Crimson Text | Regular | 400 | upright | crimsontext/CrimsonText-Regular.ttf | 
+Cutive Mono | Regular | 400 | upright | cutivemono/CutiveMono-Regular.ttf | 
+DM Mono | Italic | 400 | italic | dmmono/DMMono-Italic.ttf | 
+DM Mono | Regular | 400 | upright | dmmono/DMMono-Regular.ttf | 
+DM Sans | 9pt Italic | 400 | italic | dmsans/DMSans-Italic[opsz,wght].ttf | 
+DM Sans | 9pt Regular | 400 | upright | dmsans/DMSans[opsz,wght].ttf | 
+DM Sans | Black Italic | 900 | italic | dmsans/DMSans-Italic[opsz,wght].ttf | opsz=14,wght=900
+DM Sans | Black | 900 | upright | dmsans/DMSans[opsz,wght].ttf | opsz=14,wght=900
+DM Sans | Bold Italic | 700 | italic | dmsans/DMSans-Italic[opsz,wght].ttf | opsz=14,wght=700
+DM Sans | Bold | 700 | upright | dmsans/DMSans[opsz,wght].ttf | opsz=14,wght=700
+DM Sans | ExtraBold Italic | 800 | italic | dmsans/DMSans-Italic[opsz,wght].ttf | opsz=14,wght=800
+DM Sans | ExtraBold | 800 | upright | dmsans/DMSans[opsz,wght].ttf | opsz=14,wght=800
+DM Sans | ExtraLight Italic | 200 | italic | dmsans/DMSans-Italic[opsz,wght].ttf | opsz=14,wght=200
+DM Sans | ExtraLight | 200 | upright | dmsans/DMSans[opsz,wght].ttf | opsz=14,wght=200
+DM Sans | Italic | 400 | italic | dmsans/DMSans-Italic[opsz,wght].ttf | opsz=14,wght=400
+DM Sans | Light Italic | 300 | italic | dmsans/DMSans-Italic[opsz,wght].ttf | opsz=14,wght=300
+DM Sans | Light | 300 | upright | dmsans/DMSans[opsz,wght].ttf | opsz=14,wght=300
+DM Sans | Medium Italic | 500 | italic | dmsans/DMSans-Italic[opsz,wght].ttf | opsz=14,wght=500
+DM Sans | Medium | 500 | upright | dmsans/DMSans[opsz,wght].ttf | opsz=14,wght=500
+DM Sans | Regular | 400 | upright | dmsans/DMSans[opsz,wght].ttf | opsz=14,wght=400
+DM Sans | SemiBold Italic | 600 | italic | dmsans/DMSans-Italic[opsz,wght].ttf | opsz=14,wght=600
+DM Sans | SemiBold | 600 | upright | dmsans/DMSans[opsz,wght].ttf | opsz=14,wght=600
+DM Sans | Thin Italic | 100 | italic | dmsans/DMSans-Italic[opsz,wght].ttf | opsz=14,wght=100
+DM Sans | Thin | 100 | upright | dmsans/DMSans[opsz,wght].ttf | opsz=14,wght=100
+DM Serif Display | Italic | 400 | italic | dmserifdisplay/DMSerifDisplay-Italic.ttf | 
+DM Serif Display | Regular | 400 | upright | dmserifdisplay/DMSerifDisplay-Regular.ttf | 
+DM Serif Text | Italic | 400 | italic | dmseriftext/DMSerifText-Italic.ttf | 
+DM Serif Text | Regular | 400 | upright | dmseriftext/DMSerifText-Regular.ttf | 
+Damion | Regular | 400 | upright | damion/Damion-Regular.ttf | 
+Dancing Script | Bold | 700 | upright | dancingscript/DancingScript[wght].ttf | wght=700
+Dancing Script | Medium | 500 | upright | dancingscript/DancingScript[wght].ttf | wght=500
+Dancing Script | Regular | 400 | upright | dancingscript/DancingScript[wght].ttf | 
+Dancing Script | SemiBold | 600 | upright | dancingscript/DancingScript[wght].ttf | wght=600
+Darker Grotesque | Black | 900 | upright | darkergrotesque/DarkerGrotesque[wght].ttf | wght=900
+Darker Grotesque | Bold | 700 | upright | darkergrotesque/DarkerGrotesque[wght].ttf | wght=700
+Darker Grotesque | ExtraBold | 800 | upright | darkergrotesque/DarkerGrotesque[wght].ttf | wght=800
+Darker Grotesque | Light | 300 | upright | darkergrotesque/DarkerGrotesque[wght].ttf | 
+Darker Grotesque | Medium | 500 | upright | darkergrotesque/DarkerGrotesque[wght].ttf | wght=500
+Darker Grotesque | Regular | 400 | upright | darkergrotesque/DarkerGrotesque[wght].ttf | wght=400
+Darker Grotesque | SemiBold | 600 | upright | darkergrotesque/DarkerGrotesque[wght].ttf | wght=600
+Dawning of a New Day | Regular | 400 | upright | dawningofanewday/DawningofaNewDay.ttf | 
+Delius | Regular | 400 | upright | delius/Delius-Regular.ttf | 
+Didact Gothic | Regular | 400 | upright | didactgothic/DidactGothic-Regular.ttf | 
+Domine | Bold | 700 | upright | domine/Domine[wght].ttf | wght=700
+Domine | Regular | 400 | upright | domine/Domine[wght].ttf | 
+Dosis | Bold | 700 | upright | dosis/Dosis[wght].ttf | wght=700
+Dosis | ExtraBold | 800 | upright | dosis/Dosis[wght].ttf | wght=800
+Dosis | ExtraLight | 200 | upright | dosis/Dosis[wght].ttf | 
+Dosis | Light | 300 | upright | dosis/Dosis[wght].ttf | wght=300
+Dosis | Medium | 500 | upright | dosis/Dosis[wght].ttf | wght=500
+Dosis | Regular | 400 | upright | dosis/Dosis[wght].ttf | wght=400
+Dosis | SemiBold | 600 | upright | dosis/Dosis[wght].ttf | wght=600
+Duru Sans | Regular | 400 | upright | durusans/DuruSans-Regular.ttf | 
+EB Garamond | Bold Italic | 700 | italic | ebgaramond/EBGaramond-Italic[wght].ttf | wght=700
+EB Garamond | Bold | 700 | upright | ebgaramond/EBGaramond[wght].ttf | wght=700
+EB Garamond | ExtraBold Italic | 800 | italic | ebgaramond/EBGaramond-Italic[wght].ttf | wght=800
+EB Garamond | ExtraBold | 800 | upright | ebgaramond/EBGaramond[wght].ttf | wght=800
+EB Garamond | Italic | 400 | italic | ebgaramond/EBGaramond-Italic[wght].ttf | 
+EB Garamond | Medium Italic | 500 | italic | ebgaramond/EBGaramond-Italic[wght].ttf | wght=500
+EB Garamond | Medium | 500 | upright | ebgaramond/EBGaramond[wght].ttf | wght=500
+EB Garamond | Regular | 400 | upright | ebgaramond/EBGaramond[wght].ttf | 
+EB Garamond | SemiBold Italic | 600 | italic | ebgaramond/EBGaramond-Italic[wght].ttf | wght=600
+EB Garamond | SemiBold | 600 | upright | ebgaramond/EBGaramond[wght].ttf | wght=600
+Eater | Regular | 400 | upright | eater/Eater-Regular.ttf | 
+Economica | Bold Italic | 700 | italic | economica/Economica-BoldItalic.ttf | 
+Economica | Bold | 700 | upright | economica/Economica-Bold.ttf | 
+Economica | Italic | 400 | italic | economica/Economica-Italic.ttf | 
+Economica | Regular | 400 | upright | economica/Economica-Regular.ttf | 
+Electrolize | Regular | 400 | upright | electrolize/Electrolize-Regular.ttf | 
+Emblema One | Regular | 400 | upright | emblemaone/EmblemaOne-Regular.ttf | 
+Emilys Candy | Regular | 400 | upright | emilyscandy/EmilysCandy-Regular.ttf | 
+Enriqueta | Bold | 700 | upright | enriqueta/Enriqueta-Bold.ttf | 
+Enriqueta | Regular | 400 | upright | enriqueta/Enriqueta-Regular.ttf | 
+Ephesis | Regular | 400 | upright | ephesis/Ephesis-Regular.ttf | 
+Euphoria Script | Regular | 400 | upright | euphoriascript/EuphoriaScript-Regular.ttf | 
+Ewert | Regular | 400 | upright | ewert/Ewert-Regular.ttf | 
+Exo 2 | Black Italic | 900 | italic | exo2/Exo2-Italic[wght].ttf | wght=900
+Exo 2 | Black | 900 | upright | exo2/Exo2[wght].ttf | wght=900
+Exo 2 | Bold Italic | 700 | italic | exo2/Exo2-Italic[wght].ttf | wght=700
+Exo 2 | Bold | 700 | upright | exo2/Exo2[wght].ttf | wght=700
+Exo 2 | ExtraBold Italic | 800 | italic | exo2/Exo2-Italic[wght].ttf | wght=800
+Exo 2 | ExtraBold | 800 | upright | exo2/Exo2[wght].ttf | wght=800
+Exo 2 | ExtraLight Italic | 200 | italic | exo2/Exo2-Italic[wght].ttf | wght=200
+Exo 2 | ExtraLight | 200 | upright | exo2/Exo2[wght].ttf | wght=200
+Exo 2 | Italic | 400 | italic | exo2/Exo2-Italic[wght].ttf | 
+Exo 2 | Light Italic | 300 | italic | exo2/Exo2-Italic[wght].ttf | wght=300
+Exo 2 | Light | 300 | upright | exo2/Exo2[wght].ttf | wght=300
+Exo 2 | Medium Italic | 500 | italic | exo2/Exo2-Italic[wght].ttf | wght=500
+Exo 2 | Medium | 500 | upright | exo2/Exo2[wght].ttf | wght=500
+Exo 2 | Regular | 400 | upright | exo2/Exo2[wght].ttf | 
+Exo 2 | SemiBold Italic | 600 | italic | exo2/Exo2-Italic[wght].ttf | wght=600
+Exo 2 | SemiBold | 600 | upright | exo2/Exo2[wght].ttf | wght=600
+Exo 2 | Thin Italic | 100 | italic | exo2/Exo2-Italic[wght].ttf | wght=100
+Exo 2 | Thin | 100 | upright | exo2/Exo2[wght].ttf | wght=100
+Explora | Regular | 400 | upright | explora/Explora-Regular.ttf | 
+Familjen Grotesk | Bold Italic | 700 | italic | familjengrotesk/FamiljenGrotesk-Italic[wght].ttf | wght=700
+Familjen Grotesk | Bold | 700 | upright | familjengrotesk/FamiljenGrotesk[wght].ttf | wght=700
+Familjen Grotesk | Italic | 400 | italic | familjengrotesk/FamiljenGrotesk-Italic[wght].ttf | 
+Familjen Grotesk | Medium Italic | 500 | italic | familjengrotesk/FamiljenGrotesk-Italic[wght].ttf | wght=500
+Familjen Grotesk | Medium | 500 | upright | familjengrotesk/FamiljenGrotesk[wght].ttf | wght=500
+Familjen Grotesk | Regular | 400 | upright | familjengrotesk/FamiljenGrotesk[wght].ttf | 
+Familjen Grotesk | SemiBold Italic | 600 | italic | familjengrotesk/FamiljenGrotesk-Italic[wght].ttf | wght=600
+Familjen Grotesk | SemiBold | 600 | upright | familjengrotesk/FamiljenGrotesk[wght].ttf | wght=600
+Fanwood Text | Italic | 400 | italic | fanwoodtext/FanwoodText-Italic.ttf | 
+Fanwood Text | Regular | 400 | upright | fanwoodtext/FanwoodText-Regular.ttf | 
+Fascinate | Regular | 900 | upright | fascinate/Fascinate-Regular.ttf | 
+Fauna One | Regular | 400 | upright | faunaone/FaunaOne-Regular.ttf | 
+Federo | Regular | 400 | upright | federo/Federo-Regular.ttf | 
+Figtree | Black Italic | 900 | italic | figtree/Figtree-Italic[wght].ttf | wght=900
+Figtree | Black | 900 | upright | figtree/Figtree[wght].ttf | wght=900
+Figtree | Bold Italic | 700 | italic | figtree/Figtree-Italic[wght].ttf | wght=700
+Figtree | Bold | 700 | upright | figtree/Figtree[wght].ttf | wght=700
+Figtree | ExtraBold Italic | 800 | italic | figtree/Figtree-Italic[wght].ttf | wght=800
+Figtree | ExtraBold | 800 | upright | figtree/Figtree[wght].ttf | wght=800
+Figtree | Italic | 400 | italic | figtree/Figtree-Italic[wght].ttf | wght=400
+Figtree | Light Italic | 300 | italic | figtree/Figtree-Italic[wght].ttf | 
+Figtree | Light | 300 | upright | figtree/Figtree[wght].ttf | 
+Figtree | Medium Italic | 500 | italic | figtree/Figtree-Italic[wght].ttf | wght=500
+Figtree | Medium | 500 | upright | figtree/Figtree[wght].ttf | wght=500
+Figtree | Regular | 400 | upright | figtree/Figtree[wght].ttf | wght=400
+Figtree | SemiBold Italic | 600 | italic | figtree/Figtree-Italic[wght].ttf | wght=600
+Figtree | SemiBold | 600 | upright | figtree/Figtree[wght].ttf | wght=600
+Fira Code | Bold | 700 | upright | firacode/FiraCode[wght].ttf | wght=700
+Fira Code | Light | 300 | upright | firacode/FiraCode[wght].ttf | 
+Fira Code | Medium | 500 | upright | firacode/FiraCode[wght].ttf | wght=500
+Fira Code | Regular | 400 | upright | firacode/FiraCode[wght].ttf | wght=400
+Fira Code | Retina | 450 | upright | firacode/FiraCode[wght].ttf | wght=450
+Fira Code | SemiBold | 600 | upright | firacode/FiraCode[wght].ttf | wght=600
+Fjalla One | Regular | 400 | upright | fjallaone/FjallaOne-Regular.ttf | 
+Fjord | One | 400 | upright | fjordone/FjordOne-Regular.ttf | 
+Fleur De Leah | Regular | 400 | upright | fleurdeleah/FleurDeLeah-Regular.ttf | 
+Francois One | Regular | 400 | upright | francoisone/FrancoisOne-Regular.ttf | 
+Frank Ruhl Libre | Black | 900 | upright | frankruhllibre/FrankRuhlLibre[wght].ttf | wght=900
+Frank Ruhl Libre | Bold | 700 | upright | frankruhllibre/FrankRuhlLibre[wght].ttf | wght=700
+Frank Ruhl Libre | ExtraBold | 800 | upright | frankruhllibre/FrankRuhlLibre[wght].ttf | wght=800
+Frank Ruhl Libre | Light | 300 | upright | frankruhllibre/FrankRuhlLibre[wght].ttf | wght=300
+Frank Ruhl Libre | Medium | 500 | upright | frankruhllibre/FrankRuhlLibre[wght].ttf | wght=500
+Frank Ruhl Libre | Regular | 400 | upright | frankruhllibre/FrankRuhlLibre[wght].ttf | 
+Frank Ruhl Libre | SemiBold | 600 | upright | frankruhllibre/FrankRuhlLibre[wght].ttf | wght=600
+Fraunces | Black Italic | 900 | italic | fraunces/Fraunces-Italic[SOFT,WONK,opsz,wght].ttf | 
+Fraunces | Black | 900 | upright | fraunces/Fraunces[SOFT,WONK,opsz,wght].ttf | 
+Fraunces | Bold Italic | 700 | italic | fraunces/Fraunces-Italic[SOFT,WONK,opsz,wght].ttf | opsz=9,wght=700,SOFT=0,WONK=1
+Fraunces | Bold | 700 | upright | fraunces/Fraunces[SOFT,WONK,opsz,wght].ttf | opsz=9,wght=700,SOFT=0,WONK=1
+Fraunces | Italic | 400 | italic | fraunces/Fraunces-Italic[SOFT,WONK,opsz,wght].ttf | opsz=9,wght=400,SOFT=0,WONK=1
+Fraunces | Light Italic | 300 | italic | fraunces/Fraunces-Italic[SOFT,WONK,opsz,wght].ttf | opsz=9,wght=300,SOFT=0,WONK=1
+Fraunces | Light | 300 | upright | fraunces/Fraunces[SOFT,WONK,opsz,wght].ttf | opsz=9,wght=300,SOFT=0,WONK=1
+Fraunces | Regular | 400 | upright | fraunces/Fraunces[SOFT,WONK,opsz,wght].ttf | opsz=9,wght=400,SOFT=0,WONK=1
+Fraunces | SemiBold Italic | 600 | italic | fraunces/Fraunces-Italic[SOFT,WONK,opsz,wght].ttf | opsz=9,wght=600,SOFT=0,WONK=1
+Fraunces | SemiBold | 600 | upright | fraunces/Fraunces[SOFT,WONK,opsz,wght].ttf | opsz=9,wght=600,SOFT=0,WONK=1
+Fraunces | Thin Italic | 100 | italic | fraunces/Fraunces-Italic[SOFT,WONK,opsz,wght].ttf | opsz=9,wght=100,SOFT=100,WONK=1
+Fraunces | Thin | 100 | upright | fraunces/Fraunces[SOFT,WONK,opsz,wght].ttf | opsz=9,wght=100,SOFT=0,WONK=1
+Fredoka | Bold | 700 | upright | fredoka/Fredoka[wdth,wght].ttf | wght=700,wdth=100
+Fredoka | Light | 300 | upright | fredoka/Fredoka[wdth,wght].ttf | 
+Fredoka | Medium | 500 | upright | fredoka/Fredoka[wdth,wght].ttf | wght=500,wdth=100
+Fredoka | Regular | 400 | upright | fredoka/Fredoka[wdth,wght].ttf | wght=400,wdth=100
+Fredoka | SemiBold | 600 | upright | fredoka/Fredoka[wdth,wght].ttf | wght=600,wdth=100
+Frijole | Regular | 400 | upright | frijole/Frijole-Regular.ttf | 
+Fugaz One | Regular | 400 | upright | fugazone/FugazOne-Regular.ttf | 
+Funnel Display | Bold | 700 | upright | funneldisplay/FunnelDisplay[wght].ttf | wght=700
+Funnel Display | ExtraBold | 800 | upright | funneldisplay/FunnelDisplay[wght].ttf | wght=800
+Funnel Display | Light | 300 | upright | funneldisplay/FunnelDisplay[wght].ttf | 
+Funnel Display | Medium | 500 | upright | funneldisplay/FunnelDisplay[wght].ttf | wght=500
+Funnel Display | Regular | 400 | upright | funneldisplay/FunnelDisplay[wght].ttf | wght=400
+Funnel Display | SemiBold | 600 | upright | funneldisplay/FunnelDisplay[wght].ttf | wght=600
+Funnel Sans | Bold Italic | 700 | italic | funnelsans/FunnelSans-Italic[wght].ttf | wght=700
+Funnel Sans | Bold | 700 | upright | funnelsans/FunnelSans[wght].ttf | wght=700
+Funnel Sans | ExtraBold Italic | 800 | italic | funnelsans/FunnelSans-Italic[wght].ttf | wght=800
+Funnel Sans | ExtraBold | 800 | upright | funnelsans/FunnelSans[wght].ttf | wght=800
+Funnel Sans | Italic | 400 | italic | funnelsans/FunnelSans-Italic[wght].ttf | wght=400
+Funnel Sans | Light Italic | 300 | italic | funnelsans/FunnelSans-Italic[wght].ttf | 
+Funnel Sans | Light | 300 | upright | funnelsans/FunnelSans[wght].ttf | 
+Funnel Sans | Medium Italic | 500 | italic | funnelsans/FunnelSans-Italic[wght].ttf | wght=500
+Funnel Sans | Medium | 500 | upright | funnelsans/FunnelSans[wght].ttf | wght=500
+Funnel Sans | Regular | 400 | upright | funnelsans/FunnelSans[wght].ttf | wght=400
+Funnel Sans | SemiBold Italic | 600 | italic | funnelsans/FunnelSans-Italic[wght].ttf | wght=600
+Funnel Sans | SemiBold | 600 | upright | funnelsans/FunnelSans[wght].ttf | wght=600
+GFS Didot | Regular | 400 | upright | gfsdidot/GFSDidot-Regular.ttf | 
+Gabarito | Black | 900 | upright | gabarito/Gabarito[wght].ttf | wght=900
+Gabarito | Bold | 700 | upright | gabarito/Gabarito[wght].ttf | wght=700
+Gabarito | ExtraBold | 800 | upright | gabarito/Gabarito[wght].ttf | wght=800
+Gabarito | Medium | 500 | upright | gabarito/Gabarito[wght].ttf | wght=500
+Gabarito | Regular | 400 | upright | gabarito/Gabarito[wght].ttf | 
+Gabarito | SemiBold | 600 | upright | gabarito/Gabarito[wght].ttf | wght=600
+Gafata | Regular | 400 | upright | gafata/Gafata-Regular.ttf | 
+Galindo | Regular | 400 | upright | galindo/Galindo-Regular.ttf | 
+Gantari | Black Italic | 900 | italic | gantari/Gantari-Italic[wght].ttf | wght=900
+Gantari | Black | 900 | upright | gantari/Gantari[wght].ttf | wght=900
+Gantari | Bold Italic | 700 | italic | gantari/Gantari-Italic[wght].ttf | wght=700
+Gantari | Bold | 700 | upright | gantari/Gantari[wght].ttf | wght=700
+Gantari | ExtraBold Italic | 800 | italic | gantari/Gantari-Italic[wght].ttf | wght=800
+Gantari | ExtraBold | 800 | upright | gantari/Gantari[wght].ttf | wght=800
+Gantari | ExtraLight Italic | 200 | italic | gantari/Gantari-Italic[wght].ttf | wght=200
+Gantari | ExtraLight | 200 | upright | gantari/Gantari[wght].ttf | wght=200
+Gantari | Italic | 400 | italic | gantari/Gantari-Italic[wght].ttf | 
+Gantari | Light Italic | 300 | italic | gantari/Gantari-Italic[wght].ttf | wght=300
+Gantari | Light | 300 | upright | gantari/Gantari[wght].ttf | wght=300
+Gantari | Medium Italic | 500 | italic | gantari/Gantari-Italic[wght].ttf | wght=500
+Gantari | Medium | 500 | upright | gantari/Gantari[wght].ttf | wght=500
+Gantari | Regular | 400 | upright | gantari/Gantari[wght].ttf | 
+Gantari | SemiBold Italic | 600 | italic | gantari/Gantari-Italic[wght].ttf | wght=600
+Gantari | SemiBold | 600 | upright | gantari/Gantari[wght].ttf | wght=600
+Gantari | Thin Italic | 100 | italic | gantari/Gantari-Italic[wght].ttf | wght=100
+Gantari | Thin | 100 | upright | gantari/Gantari[wght].ttf | wght=100
+Geist | Black Italic | 900 | italic | geist/Geist-Italic[wght].ttf | wght=900
+Geist | Black | 900 | upright | geist/Geist[wght].ttf | wght=900
+Geist | Bold Italic | 700 | italic | geist/Geist-Italic[wght].ttf | wght=700
+Geist | Bold | 700 | upright | geist/Geist[wght].ttf | wght=700
+Geist | ExtraBold Italic | 800 | italic | geist/Geist-Italic[wght].ttf | wght=800
+Geist | ExtraBold | 800 | upright | geist/Geist[wght].ttf | wght=800
+Geist | ExtraLight Italic | 200 | italic | geist/Geist-Italic[wght].ttf | wght=200
+Geist | ExtraLight | 200 | upright | geist/Geist[wght].ttf | wght=200
+Geist | Italic | 400 | italic | geist/Geist-Italic[wght].ttf | 
+Geist | Light Italic | 300 | italic | geist/Geist-Italic[wght].ttf | wght=300
+Geist | Light | 300 | upright | geist/Geist[wght].ttf | wght=300
+Geist | Medium Italic | 500 | italic | geist/Geist-Italic[wght].ttf | wght=500
+Geist | Medium | 500 | upright | geist/Geist[wght].ttf | wght=500
+Geist | Regular | 400 | upright | geist/Geist[wght].ttf | 
+Geist | SemiBold Italic | 600 | italic | geist/Geist-Italic[wght].ttf | wght=600
+Geist | SemiBold | 600 | upright | geist/Geist[wght].ttf | wght=600
+Geist | Thin Italic | 100 | italic | geist/Geist-Italic[wght].ttf | wght=100
+Geist | Thin | 100 | upright | geist/Geist[wght].ttf | wght=100
+Gemunu Libre | Bold | 700 | upright | gemunulibre/GemunuLibre[wght].ttf | wght=700
+Gemunu Libre | ExtraBold | 800 | upright | gemunulibre/GemunuLibre[wght].ttf | wght=800
+Gemunu Libre | ExtraLight | 200 | upright | gemunulibre/GemunuLibre[wght].ttf | 
+Gemunu Libre | Light | 300 | upright | gemunulibre/GemunuLibre[wght].ttf | wght=300
+Gemunu Libre | Medium | 500 | upright | gemunulibre/GemunuLibre[wght].ttf | wght=500
+Gemunu Libre | Regular | 400 | upright | gemunulibre/GemunuLibre[wght].ttf | wght=400
+Gemunu Libre | SemiBold | 600 | upright | gemunulibre/GemunuLibre[wght].ttf | wght=600
+Geo | Oblique | 500 | italic | geo/Geo-Oblique.ttf | 
+Geo | Regular | 500 | upright | geo/Geo-Regular.ttf | 
+Gilda Display | Regular | 400 | upright | gildadisplay/GildaDisplay-Regular.ttf | 
+Gloock | Regular | 400 | upright | gloock/Gloock-Regular.ttf | 
+Gloria Hallelujah | Regular | 400 | upright | gloriahallelujah/GloriaHallelujah.ttf | 
+Glory | Bold Italic | 700 | italic | glory/Glory-Italic[wght].ttf | wght=700
+Glory | Bold | 700 | upright | glory/Glory[wght].ttf | wght=700
+Glory | ExtraBold Italic | 800 | italic | glory/Glory-Italic[wght].ttf | wght=800
+Glory | ExtraBold | 800 | upright | glory/Glory[wght].ttf | wght=800
+Glory | ExtraLight Italic | 200 | italic | glory/Glory-Italic[wght].ttf | wght=200
+Glory | ExtraLight | 200 | upright | glory/Glory[wght].ttf | wght=200
+Glory | Italic | 400 | italic | glory/Glory-Italic[wght].ttf | wght=400
+Glory | Light Italic | 300 | italic | glory/Glory-Italic[wght].ttf | wght=300
+Glory | Light | 300 | upright | glory/Glory[wght].ttf | wght=300
+Glory | Medium Italic | 500 | italic | glory/Glory-Italic[wght].ttf | wght=500
+Glory | Medium | 500 | upright | glory/Glory[wght].ttf | wght=500
+Glory | Regular | 400 | upright | glory/Glory[wght].ttf | wght=400
+Glory | SemiBold Italic | 600 | italic | glory/Glory-Italic[wght].ttf | wght=600
+Glory | SemiBold | 600 | upright | glory/Glory[wght].ttf | wght=600
+Glory | Thin Italic | 100 | italic | glory/Glory-Italic[wght].ttf | 
+Glory | Thin | 100 | upright | glory/Glory[wght].ttf | 
+Gochi Hand | Regular | 400 | upright | gochihand/GochiHand-Regular.ttf | 
+Goldman | Bold | 700 | upright | goldman/Goldman-Bold.ttf | 
+Goldman | Regular | 400 | upright | goldman/Goldman-Regular.ttf | 
+Golos Text | Black | 900 | upright | golostext/GolosText[wght].ttf | wght=900
+Golos Text | Bold | 700 | upright | golostext/GolosText[wght].ttf | wght=700
+Golos Text | ExtraBold | 800 | upright | golostext/GolosText[wght].ttf | wght=800
+Golos Text | Medium | 500 | upright | golostext/GolosText[wght].ttf | wght=500
+Golos Text | Regular | 400 | upright | golostext/GolosText[wght].ttf | 
+Golos Text | SemiBold | 600 | upright | golostext/GolosText[wght].ttf | wght=600
+Grand Hotel | Regular | 400 | upright | grandhotel/GrandHotel-Regular.ttf | 
+Gravitas One | Regular | 400 | upright | gravitasone/GravitasOne.ttf | 
+Great Vibes | Regular | 400 | upright | greatvibes/GreatVibes-Regular.ttf | 
+Grenze Gotisch | Black | 900 | upright | grenzegotisch/GrenzeGotisch[wght].ttf | wght=900
+Grenze Gotisch | Bold | 700 | upright | grenzegotisch/GrenzeGotisch[wght].ttf | wght=700
+Grenze Gotisch | ExtraBold | 800 | upright | grenzegotisch/GrenzeGotisch[wght].ttf | wght=800
+Grenze Gotisch | ExtraLight | 200 | upright | grenzegotisch/GrenzeGotisch[wght].ttf | wght=200
+Grenze Gotisch | Light | 300 | upright | grenzegotisch/GrenzeGotisch[wght].ttf | wght=300
+Grenze Gotisch | Medium | 500 | upright | grenzegotisch/GrenzeGotisch[wght].ttf | wght=500
+Grenze Gotisch | Regular | 400 | upright | grenzegotisch/GrenzeGotisch[wght].ttf | 
+Grenze Gotisch | SemiBold | 600 | upright | grenzegotisch/GrenzeGotisch[wght].ttf | wght=600
+Grenze Gotisch | Thin | 100 | upright | grenzegotisch/GrenzeGotisch[wght].ttf | wght=100
+Gruppo | Regular | 400 | upright | gruppo/Gruppo-Regular.ttf | 
+Gupter | Bold | 700 | upright | gupter/Gupter-Bold.ttf | 
+Gupter | Regular | 400 | upright | gupter/Gupter-Regular.ttf | 
+Habibi | Regular | 400 | upright | habibi/Habibi-Regular.ttf | 
+Handlee | Regular | 400 | upright | handlee/Handlee-Regular.ttf | 
+Hanken Grotesk | Black Italic | 900 | italic | hankengrotesk/HankenGrotesk-Italic[wght].ttf | wght=900
+Hanken Grotesk | Black | 900 | upright | hankengrotesk/HankenGrotesk[wght].ttf | wght=900
+Hanken Grotesk | Bold Italic | 700 | italic | hankengrotesk/HankenGrotesk-Italic[wght].ttf | wght=700
+Hanken Grotesk | Bold | 700 | upright | hankengrotesk/HankenGrotesk[wght].ttf | wght=700
+Hanken Grotesk | ExtraBold Italic | 800 | italic | hankengrotesk/HankenGrotesk-Italic[wght].ttf | wght=800
+Hanken Grotesk | ExtraBold | 800 | upright | hankengrotesk/HankenGrotesk[wght].ttf | wght=800
+Hanken Grotesk | ExtraLight Italic | 200 | italic | hankengrotesk/HankenGrotesk-Italic[wght].ttf | wght=200
+Hanken Grotesk | ExtraLight | 200 | upright | hankengrotesk/HankenGrotesk[wght].ttf | wght=200
+Hanken Grotesk | Italic | 400 | italic | hankengrotesk/HankenGrotesk-Italic[wght].ttf | 
+Hanken Grotesk | Light Italic | 300 | italic | hankengrotesk/HankenGrotesk-Italic[wght].ttf | wght=300
+Hanken Grotesk | Light | 300 | upright | hankengrotesk/HankenGrotesk[wght].ttf | wght=300
+Hanken Grotesk | Medium Italic | 500 | italic | hankengrotesk/HankenGrotesk-Italic[wght].ttf | wght=500
+Hanken Grotesk | Medium | 500 | upright | hankengrotesk/HankenGrotesk[wght].ttf | wght=500
+Hanken Grotesk | Regular | 400 | upright | hankengrotesk/HankenGrotesk[wght].ttf | 
+Hanken Grotesk | SemiBold Italic | 600 | italic | hankengrotesk/HankenGrotesk-Italic[wght].ttf | wght=600
+Hanken Grotesk | SemiBold | 600 | upright | hankengrotesk/HankenGrotesk[wght].ttf | wght=600
+Hanken Grotesk | Thin Italic | 100 | italic | hankengrotesk/HankenGrotesk-Italic[wght].ttf | wght=100
+Hanken Grotesk | Thin | 100 | upright | hankengrotesk/HankenGrotesk[wght].ttf | wght=100
+Heebo | Black | 900 | upright | heebo/Heebo[wght].ttf | wght=900
+Heebo | Bold | 700 | upright | heebo/Heebo[wght].ttf | wght=700
+Heebo | ExtraBold | 800 | upright | heebo/Heebo[wght].ttf | wght=800
+Heebo | ExtraLight | 200 | upright | heebo/Heebo[wght].ttf | wght=200
+Heebo | Light | 300 | upright | heebo/Heebo[wght].ttf | wght=300
+Heebo | Medium | 500 | upright | heebo/Heebo[wght].ttf | wght=500
+Heebo | Regular | 400 | upright | heebo/Heebo[wght].ttf | 
+Heebo | SemiBold | 600 | upright | heebo/Heebo[wght].ttf | wght=600
+Heebo | Thin | 100 | upright | heebo/Heebo[wght].ttf | wght=100
+Herr Von Muellerhoff | Regular | 400 | upright | herrvonmuellerhoff/HerrVonMuellerhoff-Regular.ttf | 
+Hind | Bold | 700 | upright | hind/Hind-Bold.ttf | 
+Hind | Regular | 400 | upright | hind/Hind-Regular.ttf | 
+Homemade Apple | Regular | 400 | upright | homemadeapple/HomemadeApple-Regular.ttf | 
+Homenaje | Regular | 400 | upright | homenaje/Homenaje-Regular.ttf | 
+Host Grotesk | Bold Italic | 700 | italic | hostgrotesk/HostGrotesk-Italic[wght].ttf | wght=700
+Host Grotesk | Bold | 700 | upright | hostgrotesk/HostGrotesk[wght].ttf | wght=700
+Host Grotesk | ExtraBold Italic | 800 | italic | hostgrotesk/HostGrotesk-Italic[wght].ttf | wght=800
+Host Grotesk | ExtraBold | 800 | upright | hostgrotesk/HostGrotesk[wght].ttf | wght=800
+Host Grotesk | Italic | 400 | italic | hostgrotesk/HostGrotesk-Italic[wght].ttf | wght=400
+Host Grotesk | Light Italic | 300 | italic | hostgrotesk/HostGrotesk-Italic[wght].ttf | 
+Host Grotesk | Light | 300 | upright | hostgrotesk/HostGrotesk[wght].ttf | 
+Host Grotesk | Medium Italic | 500 | italic | hostgrotesk/HostGrotesk-Italic[wght].ttf | wght=500
+Host Grotesk | Medium | 500 | upright | hostgrotesk/HostGrotesk[wght].ttf | wght=500
+Host Grotesk | Regular | 400 | upright | hostgrotesk/HostGrotesk[wght].ttf | wght=400
+Host Grotesk | SemiBold Italic | 600 | italic | hostgrotesk/HostGrotesk-Italic[wght].ttf | wght=600
+Host Grotesk | SemiBold | 600 | upright | hostgrotesk/HostGrotesk[wght].ttf | wght=600
+IBM Plex Mono | Bold Italic | 700 | italic | ibmplexmono/IBMPlexMono-BoldItalic.ttf | 
+IBM Plex Mono | Bold | 700 | upright | ibmplexmono/IBMPlexMono-Bold.ttf | 
+IBM Plex Mono | Italic | 400 | italic | ibmplexmono/IBMPlexMono-Italic.ttf | 
+IBM Plex Mono | Regular | 400 | upright | ibmplexmono/IBMPlexMono-Regular.ttf | 
+IBM Plex Sans | Bold Italic | 700 | italic | ibmplexsans/IBMPlexSans-Italic[wdth,wght].ttf | wght=700,wdth=100
+IBM Plex Sans | Bold | 700 | upright | ibmplexsans/IBMPlexSans[wdth,wght].ttf | wght=700,wdth=100
+IBM Plex Sans | ExtraLight Italic | 200 | italic | ibmplexsans/IBMPlexSans-Italic[wdth,wght].ttf | wght=200,wdth=100
+IBM Plex Sans | ExtraLight | 200 | upright | ibmplexsans/IBMPlexSans[wdth,wght].ttf | wght=200,wdth=100
+IBM Plex Sans | Italic | 400 | italic | ibmplexsans/IBMPlexSans-Italic[wdth,wght].ttf | 
+IBM Plex Sans | Light Italic | 300 | italic | ibmplexsans/IBMPlexSans-Italic[wdth,wght].ttf | wght=300,wdth=100
+IBM Plex Sans | Light | 300 | upright | ibmplexsans/IBMPlexSans[wdth,wght].ttf | wght=300,wdth=100
+IBM Plex Sans | Medium Italic | 500 | italic | ibmplexsans/IBMPlexSans-Italic[wdth,wght].ttf | wght=500,wdth=100
+IBM Plex Sans | Medium | 500 | upright | ibmplexsans/IBMPlexSans[wdth,wght].ttf | wght=500,wdth=100
+IBM Plex Sans | Regular | 400 | upright | ibmplexsans/IBMPlexSans[wdth,wght].ttf | 
+IBM Plex Sans | SemiBold Italic | 600 | italic | ibmplexsans/IBMPlexSans-Italic[wdth,wght].ttf | wght=600,wdth=100
+IBM Plex Sans | SemiBold | 600 | upright | ibmplexsans/IBMPlexSans[wdth,wght].ttf | wght=600,wdth=100
+IBM Plex Sans | Thin Italic | 100 | italic | ibmplexsans/IBMPlexSans-Italic[wdth,wght].ttf | wght=100,wdth=100
+IBM Plex Sans | Thin | 100 | upright | ibmplexsans/IBMPlexSans[wdth,wght].ttf | wght=100,wdth=100
+Iceberg | Regular | 400 | upright | iceberg/Iceberg-Regular.ttf | 
+Iceland | Regular | 400 | upright | iceland/Iceland-Regular.ttf | 
+Imperial Script | Regular | 400 | upright | imperialscript/ImperialScript-Regular.ttf | 
+Imprima | Regular | 400 | upright | imprima/Imprima-Regular.ttf | 
+Inconsolata | Black | 900 | upright | inconsolata/Inconsolata[wdth,wght].ttf | wght=900,wdth=100
+Inconsolata | Bold | 700 | upright | inconsolata/Inconsolata[wdth,wght].ttf | wght=700,wdth=100
+Inconsolata | Condensed Black | 900 | upright | inconsolata/Inconsolata[wdth,wght].ttf | wght=900,wdth=75
+Inconsolata | Condensed Bold | 700 | upright | inconsolata/Inconsolata[wdth,wght].ttf | wght=700,wdth=75
+Inconsolata | Condensed ExtraBold | 800 | upright | inconsolata/Inconsolata[wdth,wght].ttf | wght=800,wdth=75
+Inconsolata | Condensed ExtraLight | 200 | upright | inconsolata/Inconsolata[wdth,wght].ttf | wght=200,wdth=75
+Inconsolata | Condensed Light | 300 | upright | inconsolata/Inconsolata[wdth,wght].ttf | wght=300,wdth=75
+Inconsolata | Condensed Medium | 500 | upright | inconsolata/Inconsolata[wdth,wght].ttf | wght=500,wdth=75
+Inconsolata | Condensed Regular | 400 | upright | inconsolata/Inconsolata[wdth,wght].ttf | wght=400,wdth=75
+Inconsolata | Condensed SemiBold | 600 | upright | inconsolata/Inconsolata[wdth,wght].ttf | wght=600,wdth=75
+Inconsolata | Expanded Black | 900 | upright | inconsolata/Inconsolata[wdth,wght].ttf | wght=900,wdth=125
+Inconsolata | Expanded Bold | 700 | upright | inconsolata/Inconsolata[wdth,wght].ttf | wght=700,wdth=125
+Inconsolata | Expanded ExtraBold | 800 | upright | inconsolata/Inconsolata[wdth,wght].ttf | wght=800,wdth=125
+Inconsolata | Expanded ExtraLight | 200 | upright | inconsolata/Inconsolata[wdth,wght].ttf | wght=200,wdth=125
+Inconsolata | Expanded Light | 300 | upright | inconsolata/Inconsolata[wdth,wght].ttf | wght=300,wdth=125
+Inconsolata | Expanded Medium | 500 | upright | inconsolata/Inconsolata[wdth,wght].ttf | wght=500,wdth=125
+Inconsolata | Expanded Regular | 400 | upright | inconsolata/Inconsolata[wdth,wght].ttf | wght=400,wdth=125
+Inconsolata | Expanded SemiBold | 600 | upright | inconsolata/Inconsolata[wdth,wght].ttf | wght=600,wdth=125
+Inconsolata | ExtraBold | 800 | upright | inconsolata/Inconsolata[wdth,wght].ttf | wght=800,wdth=100
+Inconsolata | ExtraCondensed Black | 900 | upright | inconsolata/Inconsolata[wdth,wght].ttf | wght=900,wdth=62.5
+Inconsolata | ExtraCondensed Bold | 700 | upright | inconsolata/Inconsolata[wdth,wght].ttf | wght=700,wdth=62.5
+Inconsolata | ExtraCondensed ExtraBold | 800 | upright | inconsolata/Inconsolata[wdth,wght].ttf | wght=800,wdth=62.5
+Inconsolata | ExtraCondensed ExtraLight | 200 | upright | inconsolata/Inconsolata[wdth,wght].ttf | wght=200,wdth=62.5
+Inconsolata | ExtraCondensed Light | 300 | upright | inconsolata/Inconsolata[wdth,wght].ttf | wght=300,wdth=62.5
+Inconsolata | ExtraCondensed Medium | 500 | upright | inconsolata/Inconsolata[wdth,wght].ttf | wght=500,wdth=62.5
+Inconsolata | ExtraCondensed Regular | 400 | upright | inconsolata/Inconsolata[wdth,wght].ttf | wght=400,wdth=62.5
+Inconsolata | ExtraCondensed SemiBold | 600 | upright | inconsolata/Inconsolata[wdth,wght].ttf | wght=600,wdth=62.5
+Inconsolata | ExtraExpanded Black | 900 | upright | inconsolata/Inconsolata[wdth,wght].ttf | wght=900,wdth=150
+Inconsolata | ExtraExpanded Bold | 700 | upright | inconsolata/Inconsolata[wdth,wght].ttf | wght=700,wdth=150
+Inconsolata | ExtraExpanded ExtraBold | 800 | upright | inconsolata/Inconsolata[wdth,wght].ttf | wght=800,wdth=150
+Inconsolata | ExtraExpanded ExtraLight | 200 | upright | inconsolata/Inconsolata[wdth,wght].ttf | wght=200,wdth=150
+Inconsolata | ExtraExpanded Light | 300 | upright | inconsolata/Inconsolata[wdth,wght].ttf | wght=300,wdth=150
+Inconsolata | ExtraExpanded Medium | 500 | upright | inconsolata/Inconsolata[wdth,wght].ttf | wght=500,wdth=150
+Inconsolata | ExtraExpanded Regular | 400 | upright | inconsolata/Inconsolata[wdth,wght].ttf | wght=400,wdth=150
+Inconsolata | ExtraExpanded SemiBold | 600 | upright | inconsolata/Inconsolata[wdth,wght].ttf | wght=600,wdth=150
+Inconsolata | ExtraLight | 200 | upright | inconsolata/Inconsolata[wdth,wght].ttf | wght=200,wdth=100
+Inconsolata | Light | 300 | upright | inconsolata/Inconsolata[wdth,wght].ttf | wght=300,wdth=100
+Inconsolata | Medium | 500 | upright | inconsolata/Inconsolata[wdth,wght].ttf | wght=500,wdth=100
+Inconsolata | Regular | 400 | upright | inconsolata/Inconsolata[wdth,wght].ttf | 
+Inconsolata | SemiBold | 600 | upright | inconsolata/Inconsolata[wdth,wght].ttf | wght=600,wdth=100
+Inconsolata | SemiCondensed Black | 900 | upright | inconsolata/Inconsolata[wdth,wght].ttf | wght=900,wdth=87.5
+Inconsolata | SemiCondensed Bold | 700 | upright | inconsolata/Inconsolata[wdth,wght].ttf | wght=700,wdth=87.5
+Inconsolata | SemiCondensed ExtraBold | 800 | upright | inconsolata/Inconsolata[wdth,wght].ttf | wght=800,wdth=87.5
+Inconsolata | SemiCondensed ExtraLight | 200 | upright | inconsolata/Inconsolata[wdth,wght].ttf | wght=200,wdth=87.5
+Inconsolata | SemiCondensed Light | 300 | upright | inconsolata/Inconsolata[wdth,wght].ttf | wght=300,wdth=87.5
+Inconsolata | SemiCondensed Medium | 500 | upright | inconsolata/Inconsolata[wdth,wght].ttf | wght=500,wdth=87.5
+Inconsolata | SemiCondensed Regular | 400 | upright | inconsolata/Inconsolata[wdth,wght].ttf | wght=400,wdth=87.5
+Inconsolata | SemiCondensed SemiBold | 600 | upright | inconsolata/Inconsolata[wdth,wght].ttf | wght=600,wdth=87.5
+Inconsolata | SemiExpanded Black | 900 | upright | inconsolata/Inconsolata[wdth,wght].ttf | wght=900,wdth=112.5
+Inconsolata | SemiExpanded Bold | 700 | upright | inconsolata/Inconsolata[wdth,wght].ttf | wght=700,wdth=112.5
+Inconsolata | SemiExpanded ExtraBold | 800 | upright | inconsolata/Inconsolata[wdth,wght].ttf | wght=800,wdth=112.5
+Inconsolata | SemiExpanded ExtraLight | 200 | upright | inconsolata/Inconsolata[wdth,wght].ttf | wght=200,wdth=112.5
+Inconsolata | SemiExpanded Light | 300 | upright | inconsolata/Inconsolata[wdth,wght].ttf | wght=300,wdth=112.5
+Inconsolata | SemiExpanded Medium | 500 | upright | inconsolata/Inconsolata[wdth,wght].ttf | wght=500,wdth=112.5
+Inconsolata | SemiExpanded Regular | 400 | upright | inconsolata/Inconsolata[wdth,wght].ttf | wght=400,wdth=112.5
+Inconsolata | SemiExpanded SemiBold | 600 | upright | inconsolata/Inconsolata[wdth,wght].ttf | wght=600,wdth=112.5
+Inconsolata | UltraCondensed Black | 900 | upright | inconsolata/Inconsolata[wdth,wght].ttf | wght=900,wdth=50
+Inconsolata | UltraCondensed Bold | 700 | upright | inconsolata/Inconsolata[wdth,wght].ttf | wght=700,wdth=50
+Inconsolata | UltraCondensed ExtraBold | 800 | upright | inconsolata/Inconsolata[wdth,wght].ttf | wght=800,wdth=50
+Inconsolata | UltraCondensed ExtraLight | 200 | upright | inconsolata/Inconsolata[wdth,wght].ttf | wght=200,wdth=50
+Inconsolata | UltraCondensed Light | 300 | upright | inconsolata/Inconsolata[wdth,wght].ttf | wght=300,wdth=50
+Inconsolata | UltraCondensed Medium | 500 | upright | inconsolata/Inconsolata[wdth,wght].ttf | wght=500,wdth=50
+Inconsolata | UltraCondensed Regular | 400 | upright | inconsolata/Inconsolata[wdth,wght].ttf | wght=400,wdth=50
+Inconsolata | UltraCondensed SemiBold | 600 | upright | inconsolata/Inconsolata[wdth,wght].ttf | wght=600,wdth=50
+Inconsolata | UltraExpanded Black | 900 | upright | inconsolata/Inconsolata[wdth,wght].ttf | wght=900,wdth=200
+Inconsolata | UltraExpanded Bold | 700 | upright | inconsolata/Inconsolata[wdth,wght].ttf | wght=700,wdth=200
+Inconsolata | UltraExpanded ExtraBold | 800 | upright | inconsolata/Inconsolata[wdth,wght].ttf | wght=800,wdth=200
+Inconsolata | UltraExpanded ExtraLight | 200 | upright | inconsolata/Inconsolata[wdth,wght].ttf | wght=200,wdth=200
+Inconsolata | UltraExpanded Light | 300 | upright | inconsolata/Inconsolata[wdth,wght].ttf | wght=300,wdth=200
+Inconsolata | UltraExpanded Medium | 500 | upright | inconsolata/Inconsolata[wdth,wght].ttf | wght=500,wdth=200
+Inconsolata | UltraExpanded Regular | 400 | upright | inconsolata/Inconsolata[wdth,wght].ttf | wght=400,wdth=200
+Inconsolata | UltraExpanded SemiBold | 600 | upright | inconsolata/Inconsolata[wdth,wght].ttf | wght=600,wdth=200
+Indie Flower | Regular | 400 | upright | indieflower/IndieFlower-Regular.ttf | 
+Inika | Bold | 700 | upright | inika/Inika-Bold.ttf | 
+Inika | Regular | 400 | upright | inika/Inika-Regular.ttf | 
+Instrument Sans | Bold Italic | 700 | italic | instrumentsans/InstrumentSans-Italic[wdth,wght].ttf | wdth=100,wght=700
+Instrument Sans | Bold | 700 | upright | instrumentsans/InstrumentSans[wdth,wght].ttf | wdth=100,wght=700
+Instrument Sans | Italic | 400 | italic | instrumentsans/InstrumentSans-Italic[wdth,wght].ttf | 
+Instrument Sans | Medium Italic | 500 | italic | instrumentsans/InstrumentSans-Italic[wdth,wght].ttf | wdth=100,wght=500
+Instrument Sans | Medium | 500 | upright | instrumentsans/InstrumentSans[wdth,wght].ttf | wdth=100,wght=500
+Instrument Sans | Regular | 400 | upright | instrumentsans/InstrumentSans[wdth,wght].ttf | 
+Instrument Sans | SemiBold Italic | 600 | italic | instrumentsans/InstrumentSans-Italic[wdth,wght].ttf | wdth=100,wght=600
+Instrument Sans | SemiBold | 600 | upright | instrumentsans/InstrumentSans[wdth,wght].ttf | wdth=100,wght=600
+Instrument Serif | Italic | 400 | italic | instrumentserif/InstrumentSerif-Italic.ttf | 
+Instrument Serif | Regular | 400 | upright | instrumentserif/InstrumentSerif-Regular.ttf | 
+Inter Tight | Black Italic | 900 | italic | intertight/InterTight-Italic[wght].ttf | wght=900
+Inter Tight | Black | 900 | upright | intertight/InterTight[wght].ttf | wght=900
+Inter Tight | Bold Italic | 700 | italic | intertight/InterTight-Italic[wght].ttf | wght=700
+Inter Tight | Bold | 700 | upright | intertight/InterTight[wght].ttf | wght=700
+Inter Tight | ExtraBold Italic | 800 | italic | intertight/InterTight-Italic[wght].ttf | wght=800
+Inter Tight | ExtraBold | 800 | upright | intertight/InterTight[wght].ttf | wght=800
+Inter Tight | ExtraLight Italic | 200 | italic | intertight/InterTight-Italic[wght].ttf | wght=200
+Inter Tight | ExtraLight | 200 | upright | intertight/InterTight[wght].ttf | wght=200
+Inter Tight | Italic | 400 | italic | intertight/InterTight-Italic[wght].ttf | 
+Inter Tight | Light Italic | 300 | italic | intertight/InterTight-Italic[wght].ttf | wght=300
+Inter Tight | Light | 300 | upright | intertight/InterTight[wght].ttf | wght=300
+Inter Tight | Medium Italic | 500 | italic | intertight/InterTight-Italic[wght].ttf | wght=500
+Inter Tight | Medium | 500 | upright | intertight/InterTight[wght].ttf | wght=500
+Inter Tight | Regular | 400 | upright | intertight/InterTight[wght].ttf | 
+Inter Tight | SemiBold Italic | 600 | italic | intertight/InterTight-Italic[wght].ttf | wght=600
+Inter Tight | SemiBold | 600 | upright | intertight/InterTight[wght].ttf | wght=600
+Inter Tight | Thin Italic | 100 | italic | intertight/InterTight-Italic[wght].ttf | wght=100
+Inter Tight | Thin | 100 | upright | intertight/InterTight[wght].ttf | wght=100
+Inter | Black Italic | 900 | italic | inter/Inter-Italic[opsz,wght].ttf | opsz=14,wght=900
+Inter | Black | 900 | upright | inter/Inter[opsz,wght].ttf | opsz=14,wght=900
+Inter | Bold Italic | 700 | italic | inter/Inter-Italic[opsz,wght].ttf | opsz=14,wght=700
+Inter | Bold | 700 | upright | inter/Inter[opsz,wght].ttf | opsz=14,wght=700
+Inter | ExtraBold Italic | 800 | italic | inter/Inter-Italic[opsz,wght].ttf | opsz=14,wght=800
+Inter | ExtraBold | 800 | upright | inter/Inter[opsz,wght].ttf | opsz=14,wght=800
+Inter | ExtraLight Italic | 200 | italic | inter/Inter-Italic[opsz,wght].ttf | opsz=14,wght=200
+Inter | ExtraLight | 200 | upright | inter/Inter[opsz,wght].ttf | opsz=14,wght=200
+Inter | Italic | 400 | italic | inter/Inter-Italic[opsz,wght].ttf | 
+Inter | Light Italic | 300 | italic | inter/Inter-Italic[opsz,wght].ttf | opsz=14,wght=300
+Inter | Light | 300 | upright | inter/Inter[opsz,wght].ttf | opsz=14,wght=300
+Inter | Medium Italic | 500 | italic | inter/Inter-Italic[opsz,wght].ttf | opsz=14,wght=500
+Inter | Medium | 500 | upright | inter/Inter[opsz,wght].ttf | opsz=14,wght=500
+Inter | Regular | 400 | upright | inter/Inter[opsz,wght].ttf | 
+Inter | SemiBold Italic | 600 | italic | inter/Inter-Italic[opsz,wght].ttf | opsz=14,wght=600
+Inter | SemiBold | 600 | upright | inter/Inter[opsz,wght].ttf | opsz=14,wght=600
+Inter | Thin Italic | 100 | italic | inter/Inter-Italic[opsz,wght].ttf | opsz=14,wght=100
+Inter | Thin | 100 | upright | inter/Inter[opsz,wght].ttf | opsz=14,wght=100
+Italiana | Regular | 400 | upright | italiana/Italiana-Regular.ttf | 
+Italianno | Regular | 400 | upright | italianno/Italianno-Regular.ttf | 
+JetBrains Mono | Bold Italic | 700 | italic | jetbrainsmono/JetBrainsMono-Italic[wght].ttf | wght=700
+JetBrains Mono | Bold | 700 | upright | jetbrainsmono/JetBrainsMono[wght].ttf | wght=700
+JetBrains Mono | ExtraBold Italic | 800 | italic | jetbrainsmono/JetBrainsMono-Italic[wght].ttf | wght=800
+JetBrains Mono | ExtraBold | 800 | upright | jetbrainsmono/JetBrainsMono[wght].ttf | wght=800
+JetBrains Mono | ExtraLight Italic | 200 | italic | jetbrainsmono/JetBrainsMono-Italic[wght].ttf | wght=200
+JetBrains Mono | ExtraLight | 200 | upright | jetbrainsmono/JetBrainsMono[wght].ttf | wght=200
+JetBrains Mono | Italic | 400 | italic | jetbrainsmono/JetBrainsMono-Italic[wght].ttf | 
+JetBrains Mono | Light Italic | 300 | italic | jetbrainsmono/JetBrainsMono-Italic[wght].ttf | wght=300
+JetBrains Mono | Light | 300 | upright | jetbrainsmono/JetBrainsMono[wght].ttf | wght=300
+JetBrains Mono | Medium Italic | 500 | italic | jetbrainsmono/JetBrainsMono-Italic[wght].ttf | wght=500
+JetBrains Mono | Medium | 500 | upright | jetbrainsmono/JetBrainsMono[wght].ttf | wght=500
+JetBrains Mono | Regular | 400 | upright | jetbrainsmono/JetBrainsMono[wght].ttf | 
+JetBrains Mono | Thin Italic | 100 | italic | jetbrainsmono/JetBrainsMono-Italic[wght].ttf | wght=100
+JetBrains Mono | Thin | 100 | upright | jetbrainsmono/JetBrainsMono[wght].ttf | wght=100
+Jolly Lodger | Regular | 400 | upright | jollylodger/JollyLodger-Regular.ttf | 
+Josefin Sans | Bold Italic | 700 | italic | josefinsans/JosefinSans-Italic[wght].ttf | wght=700
+Josefin Sans | Bold | 700 | upright | josefinsans/JosefinSans[wght].ttf | wght=700
+Josefin Sans | ExtraLight Italic | 200 | italic | josefinsans/JosefinSans-Italic[wght].ttf | wght=200
+Josefin Sans | ExtraLight | 200 | upright | josefinsans/JosefinSans[wght].ttf | wght=200
+Josefin Sans | Italic | 400 | italic | josefinsans/JosefinSans-Italic[wght].ttf | wght=400
+Josefin Sans | Light Italic | 300 | italic | josefinsans/JosefinSans-Italic[wght].ttf | wght=300
+Josefin Sans | Light | 300 | upright | josefinsans/JosefinSans[wght].ttf | wght=300
+Josefin Sans | Medium Italic | 500 | italic | josefinsans/JosefinSans-Italic[wght].ttf | wght=500
+Josefin Sans | Medium | 500 | upright | josefinsans/JosefinSans[wght].ttf | wght=500
+Josefin Sans | Regular | 400 | upright | josefinsans/JosefinSans[wght].ttf | wght=400
+Josefin Sans | SemiBold Italic | 600 | italic | josefinsans/JosefinSans-Italic[wght].ttf | wght=600
+Josefin Sans | SemiBold | 600 | upright | josefinsans/JosefinSans[wght].ttf | wght=600
+Josefin Sans | Thin Italic | 100 | italic | josefinsans/JosefinSans-Italic[wght].ttf | 
+Josefin Sans | Thin | 100 | upright | josefinsans/JosefinSans[wght].ttf | 
+Josefin Slab | Bold Italic | 700 | italic | josefinslab/JosefinSlab-Italic[wght].ttf | wght=700
+Josefin Slab | Bold | 700 | upright | josefinslab/JosefinSlab[wght].ttf | wght=700
+Josefin Slab | ExtraLight Italic | 200 | italic | josefinslab/JosefinSlab-Italic[wght].ttf | wght=200
+Josefin Slab | ExtraLight | 200 | upright | josefinslab/JosefinSlab[wght].ttf | wght=200
+Josefin Slab | Italic | 400 | italic | josefinslab/JosefinSlab-Italic[wght].ttf | wght=400
+Josefin Slab | Light Italic | 300 | italic | josefinslab/JosefinSlab-Italic[wght].ttf | wght=300
+Josefin Slab | Light | 300 | upright | josefinslab/JosefinSlab[wght].ttf | wght=300
+Josefin Slab | Medium Italic | 500 | italic | josefinslab/JosefinSlab-Italic[wght].ttf | wght=500
+Josefin Slab | Medium | 500 | upright | josefinslab/JosefinSlab[wght].ttf | wght=500
+Josefin Slab | Regular | 400 | upright | josefinslab/JosefinSlab[wght].ttf | wght=400
+Josefin Slab | SemiBold Italic | 600 | italic | josefinslab/JosefinSlab-Italic[wght].ttf | wght=600
+Josefin Slab | SemiBold | 600 | upright | josefinslab/JosefinSlab[wght].ttf | wght=600
+Josefin Slab | Thin Italic | 100 | italic | josefinslab/JosefinSlab-Italic[wght].ttf | 
+Josefin Slab | Thin | 100 | upright | josefinslab/JosefinSlab[wght].ttf | 
+Jost | Black Italic | 900 | italic | jost/Jost-Italic[wght].ttf | wght=900
+Jost | Black | 900 | upright | jost/Jost[wght].ttf | wght=900
+Jost | Bold Italic | 700 | italic | jost/Jost-Italic[wght].ttf | wght=700
+Jost | Bold | 700 | upright | jost/Jost[wght].ttf | wght=700
+Jost | ExtraBold Italic | 800 | italic | jost/Jost-Italic[wght].ttf | wght=800
+Jost | ExtraBold | 800 | upright | jost/Jost[wght].ttf | wght=800
+Jost | ExtraLight Italic | 200 | italic | jost/Jost-Italic[wght].ttf | wght=200
+Jost | ExtraLight | 200 | upright | jost/Jost[wght].ttf | wght=200
+Jost | Italic | 400 | italic | jost/Jost-Italic[wght].ttf | 
+Jost | Light Italic | 300 | italic | jost/Jost-Italic[wght].ttf | wght=300
+Jost | Light | 300 | upright | jost/Jost[wght].ttf | wght=300
+Jost | Medium Italic | 500 | italic | jost/Jost-Italic[wght].ttf | wght=500
+Jost | Medium | 500 | upright | jost/Jost[wght].ttf | wght=500
+Jost | Regular | 400 | upright | jost/Jost[wght].ttf | 
+Jost | SemiBold Italic | 600 | italic | jost/Jost-Italic[wght].ttf | wght=600
+Jost | SemiBold | 600 | upright | jost/Jost[wght].ttf | wght=600
+Jost | Thin Italic | 100 | italic | jost/Jost-Italic[wght].ttf | wght=100
+Jost | Thin | 100 | upright | jost/Jost[wght].ttf | wght=100
+Julius Sans One | Regular | 400 | upright | juliussansone/JuliusSansOne-Regular.ttf | 
+Junge | Regular | 400 | upright | junge/Junge-Regular.ttf | 
+Jura | Bold | 700 | upright | jura/Jura[wght].ttf | wght=700
+Jura | Light | 300 | upright | jura/Jura[wght].ttf | 
+Jura | Medium | 500 | upright | jura/Jura[wght].ttf | wght=500
+Jura | Regular | 400 | upright | jura/Jura[wght].ttf | wght=400
+Jura | SemiBold | 600 | upright | jura/Jura[wght].ttf | wght=600
+Just Another Hand | Regular | 400 | upright | justanotherhand/JustAnotherHand-Regular.ttf | 
+Kalam | Bold | 700 | upright | kalam/Kalam-Bold.ttf | 
+Kalam | Regular | 400 | upright | kalam/Kalam-Regular.ttf | 
+Kameron | Bold | 700 | upright | kameron/Kameron[wght].ttf | wght=700
+Kameron | Medium | 500 | upright | kameron/Kameron[wght].ttf | wght=500
+Kameron | Regular | 400 | upright | kameron/Kameron[wght].ttf | 
+Kameron | SemiBold | 600 | upright | kameron/Kameron[wght].ttf | wght=600
+Kanit | Bold Italic | 700 | italic | kanit/Kanit-BoldItalic.ttf | 
+Kanit | Bold | 700 | upright | kanit/Kanit-Bold.ttf | 
+Kanit | Italic | 400 | italic | kanit/Kanit-Italic.ttf | 
+Kanit | Regular | 400 | upright | kanit/Kanit-Regular.ttf | 
+Karla | Bold Italic | 700 | italic | karla/Karla-Italic[wght].ttf | wght=700
+Karla | Bold | 700 | upright | karla/Karla[wght].ttf | wght=700
+Karla | ExtraBold Italic | 800 | italic | karla/Karla-Italic[wght].ttf | wght=800
+Karla | ExtraBold | 800 | upright | karla/Karla[wght].ttf | wght=800
+Karla | ExtraLight Italic | 200 | italic | karla/Karla-Italic[wght].ttf | wght=200
+Karla | ExtraLight | 200 | upright | karla/Karla[wght].ttf | wght=200
+Karla | Italic | 400 | italic | karla/Karla-Italic[wght].ttf | 
+Karla | Light Italic | 300 | italic | karla/Karla-Italic[wght].ttf | wght=300
+Karla | Light | 300 | upright | karla/Karla[wght].ttf | wght=300
+Karla | Medium Italic | 500 | italic | karla/Karla-Italic[wght].ttf | wght=500
+Karla | Medium | 500 | upright | karla/Karla[wght].ttf | wght=500
+Karla | Regular | 400 | upright | karla/Karla[wght].ttf | 
+Karla | SemiBold Italic | 600 | italic | karla/Karla-Italic[wght].ttf | wght=600
+Karla | SemiBold | 600 | upright | karla/Karla[wght].ttf | wght=600
+Kaushan Script | Regular | 400 | upright | kaushanscript/KaushanScript-Regular.ttf | 
+Kdam Thmor Pro | Regular | 400 | upright | kdamthmorpro/KdamThmorPro-Regular.ttf | 
+Keania One | Regular | 400 | upright | keaniaone/KeaniaOne-Regular.ttf | 
+Kenia | Regular | 400 | upright | kenia/Kenia-Regular.ttf | 
+Knewave | Regular | 400 | upright | knewave/Knewave-Regular.ttf | 
+Kreon | Bold | 700 | upright | kreon/Kreon[wght].ttf | wght=700
+Kreon | Light | 300 | upright | kreon/Kreon[wght].ttf | 
+Kreon | Medium | 500 | upright | kreon/Kreon[wght].ttf | wght=500
+Kreon | Regular | 400 | upright | kreon/Kreon[wght].ttf | wght=400
+Kreon | SemiBold | 600 | upright | kreon/Kreon[wght].ttf | wght=600
+Kristi | Regular | 400 | upright | kristi/Kristi-Regular.ttf | 
+Krona One | Regular | 400 | upright | kronaone/KronaOne-Regular.ttf | 
+Kumbh Sans | Black | 900 | upright | kumbhsans/KumbhSans[YOPQ,wght].ttf | YOPQ=300,wght=900
+Kumbh Sans | Bold | 700 | upright | kumbhsans/KumbhSans[YOPQ,wght].ttf | YOPQ=300,wght=700
+Kumbh Sans | ExtraBold | 800 | upright | kumbhsans/KumbhSans[YOPQ,wght].ttf | YOPQ=300,wght=800
+Kumbh Sans | ExtraLight | 200 | upright | kumbhsans/KumbhSans[YOPQ,wght].ttf | YOPQ=300,wght=200
+Kumbh Sans | Light | 300 | upright | kumbhsans/KumbhSans[YOPQ,wght].ttf | YOPQ=300,wght=300
+Kumbh Sans | Medium | 500 | upright | kumbhsans/KumbhSans[YOPQ,wght].ttf | YOPQ=300,wght=500
+Kumbh Sans | Regular | 400 | upright | kumbhsans/KumbhSans[YOPQ,wght].ttf | 
+Kumbh Sans | SemiBold | 600 | upright | kumbhsans/KumbhSans[YOPQ,wght].ttf | YOPQ=300,wght=600
+Kumbh Sans | Thin | 100 | upright | kumbhsans/KumbhSans[YOPQ,wght].ttf | YOPQ=300,wght=100
+La Belle Aurore | Regular | 400 | upright | labelleaurore/LaBelleAurore.ttf | 
+Lato | Bold Italic | 700 | italic | lato/Lato-BoldItalic.ttf | 
+Lato | Bold | 700 | upright | lato/Lato-Bold.ttf | 
+Lato | Italic | 400 | italic | lato/Lato-Italic.ttf | 
+Lato | Regular | 400 | upright | lato/Lato-Regular.ttf | 
+Lavishly Yours | Regular | 400 | upright | lavishlyyours/LavishlyYours-Regular.ttf | 
+League Gothic | Regular | 400 | upright | leaguegothic/LeagueGothic[wdth].ttf | 
+League Script | League Script | 400 | upright | leaguescript/LeagueScript-Regular.ttf | 
+League Spartan | Black | 900 | upright | leaguespartan/LeagueSpartan[wght].ttf | wght=900
+League Spartan | Bold | 700 | upright | leaguespartan/LeagueSpartan[wght].ttf | wght=700
+League Spartan | ExtraBold | 800 | upright | leaguespartan/LeagueSpartan[wght].ttf | wght=800
+League Spartan | ExtraLight | 200 | upright | leaguespartan/LeagueSpartan[wght].ttf | wght=200
+League Spartan | Light | 300 | upright | leaguespartan/LeagueSpartan[wght].ttf | wght=300
+League Spartan | Medium | 500 | upright | leaguespartan/LeagueSpartan[wght].ttf | wght=500
+League Spartan | Regular | 400 | upright | leaguespartan/LeagueSpartan[wght].ttf | wght=400
+League Spartan | SemiBold | 600 | upright | leaguespartan/LeagueSpartan[wght].ttf | wght=600
+League Spartan | Thin | 100 | upright | leaguespartan/LeagueSpartan[wght].ttf | 
+Leckerli One | Regular | 400 | upright | leckerlione/LeckerliOne-Regular.ttf | 
+Ledger | Regular | 400 | upright | ledger/Ledger-Regular.ttf | 
+Lemon | Regular | 400 | upright | lemon/Lemon-Regular.ttf | 
+Lexend | Black | 900 | upright | lexend/Lexend[wght].ttf | wght=900
+Lexend | Bold | 700 | upright | lexend/Lexend[wght].ttf | wght=700
+Lexend | ExtraBold | 800 | upright | lexend/Lexend[wght].ttf | wght=800
+Lexend | ExtraLight | 200 | upright | lexend/Lexend[wght].ttf | wght=200
+Lexend | Light | 300 | upright | lexend/Lexend[wght].ttf | wght=300
+Lexend | Medium | 500 | upright | lexend/Lexend[wght].ttf | wght=500
+Lexend | Regular | 400 | upright | lexend/Lexend[wght].ttf | 
+Lexend | SemiBold | 600 | upright | lexend/Lexend[wght].ttf | wght=600
+Lexend | Thin | 100 | upright | lexend/Lexend[wght].ttf | wght=100
+Libre Baskerville | Bold Italic | 700 | italic | librebaskerville/LibreBaskerville-Italic[wght].ttf | wght=700
+Libre Baskerville | Bold | 700 | upright | librebaskerville/LibreBaskerville[wght].ttf | wght=700
+Libre Baskerville | Italic | 400 | italic | librebaskerville/LibreBaskerville-Italic[wght].ttf | 
+Libre Baskerville | Medium Italic | 500 | italic | librebaskerville/LibreBaskerville-Italic[wght].ttf | wght=500
+Libre Baskerville | Medium | 500 | upright | librebaskerville/LibreBaskerville[wght].ttf | wght=500
+Libre Baskerville | Regular | 400 | upright | librebaskerville/LibreBaskerville[wght].ttf | 
+Libre Baskerville | SemiBold Italic | 600 | italic | librebaskerville/LibreBaskerville-Italic[wght].ttf | wght=600
+Libre Baskerville | SemiBold | 600 | upright | librebaskerville/LibreBaskerville[wght].ttf | wght=600
+Libre Bodoni | Bold Italic | 700 | italic | librebodoni/LibreBodoni-Italic[wght].ttf | wght=700
+Libre Bodoni | Bold | 700 | upright | librebodoni/LibreBodoni[wght].ttf | wght=700
+Libre Bodoni | Italic | 400 | italic | librebodoni/LibreBodoni-Italic[wght].ttf | 
+Libre Bodoni | Medium Italic | 500 | italic | librebodoni/LibreBodoni-Italic[wght].ttf | wght=500
+Libre Bodoni | Medium | 500 | upright | librebodoni/LibreBodoni[wght].ttf | wght=500
+Libre Bodoni | Regular | 400 | upright | librebodoni/LibreBodoni[wght].ttf | 
+Libre Bodoni | SemiBold Italic | 600 | italic | librebodoni/LibreBodoni-Italic[wght].ttf | wght=600
+Libre Bodoni | SemiBold | 600 | upright | librebodoni/LibreBodoni[wght].ttf | wght=600
+Libre Caslon Display | Regular | 400 | upright | librecaslondisplay/LibreCaslonDisplay-Regular.ttf | 
+Libre Caslon Text | Bold Italic | 700 | italic | librecaslontext/LibreCaslonText-Italic[wght].ttf | wght=700
+Libre Caslon Text | Bold | 700 | upright | librecaslontext/LibreCaslonText[wght].ttf | wght=700
+Libre Caslon Text | Italic | 400 | italic | librecaslontext/LibreCaslonText-Italic[wght].ttf | 
+Libre Caslon Text | Medium Italic | 500 | italic | librecaslontext/LibreCaslonText-Italic[wght].ttf | wght=500
+Libre Caslon Text | Medium | 500 | upright | librecaslontext/LibreCaslonText[wght].ttf | wght=500
+Libre Caslon Text | Regular | 400 | upright | librecaslontext/LibreCaslonText[wght].ttf | 
+Libre Caslon Text | SemiBold Italic | 600 | italic | librecaslontext/LibreCaslonText-Italic[wght].ttf | wght=600
+Libre Caslon Text | SemiBold | 600 | upright | librecaslontext/LibreCaslonText[wght].ttf | wght=600
+Libre Franklin | Black Italic | 900 | italic | librefranklin/LibreFranklin-Italic[wght].ttf | wght=900
+Libre Franklin | Black | 900 | upright | librefranklin/LibreFranklin[wght].ttf | wght=900
+Libre Franklin | Bold Italic | 700 | italic | librefranklin/LibreFranklin-Italic[wght].ttf | wght=700
+Libre Franklin | Bold | 700 | upright | librefranklin/LibreFranklin[wght].ttf | wght=700
+Libre Franklin | ExtraBold Italic | 800 | italic | librefranklin/LibreFranklin-Italic[wght].ttf | wght=800
+Libre Franklin | ExtraBold | 800 | upright | librefranklin/LibreFranklin[wght].ttf | wght=800
+Libre Franklin | ExtraLight Italic | 200 | italic | librefranklin/LibreFranklin-Italic[wght].ttf | wght=200
+Libre Franklin | ExtraLight | 200 | upright | librefranklin/LibreFranklin[wght].ttf | wght=200
+Libre Franklin | Italic | 400 | italic | librefranklin/LibreFranklin-Italic[wght].ttf | wght=400
+Libre Franklin | Light Italic | 300 | italic | librefranklin/LibreFranklin-Italic[wght].ttf | wght=300
+Libre Franklin | Light | 300 | upright | librefranklin/LibreFranklin[wght].ttf | wght=300
+Libre Franklin | Medium Italic | 500 | italic | librefranklin/LibreFranklin-Italic[wght].ttf | wght=500
+Libre Franklin | Medium | 500 | upright | librefranklin/LibreFranklin[wght].ttf | wght=500
+Libre Franklin | Regular | 400 | upright | librefranklin/LibreFranklin[wght].ttf | wght=400
+Libre Franklin | SemiBold Italic | 600 | italic | librefranklin/LibreFranklin-Italic[wght].ttf | wght=600
+Libre Franklin | SemiBold | 600 | upright | librefranklin/LibreFranklin[wght].ttf | wght=600
+Libre Franklin | Thin Italic | 100 | italic | librefranklin/LibreFranklin-Italic[wght].ttf | 
+Libre Franklin | Thin | 100 | upright | librefranklin/LibreFranklin[wght].ttf | 
+Lilita One | Regular | 400 | upright | lilitaone/LilitaOne-Regular.ttf | 
+Limelight | Regular | 400 | upright | limelight/Limelight-Regular.ttf | 
+Linden Hill | Italic | 400 | italic | lindenhill/LindenHill-Italic.ttf | 
+Linden Hill | Regular | 400 | upright | lindenhill/LindenHill-Regular.ttf | 
+Lobster | Regular | 400 | upright | lobster/Lobster-Regular.ttf | 
+Londrina Outline | Regular | 400 | upright | londrinaoutline/LondrinaOutline-Regular.ttf | 
+Londrina Shadow | Regular | 400 | upright | londrinashadow/LondrinaShadow-Regular.ttf | 
+Londrina Solid | Regular | 400 | upright | londrinasolid/LondrinaSolid-Regular.ttf | 
+Lora | Bold Italic | 700 | italic | lora/Lora-Italic[wght].ttf | wght=700
+Lora | Bold | 700 | upright | lora/Lora[wght].ttf | wght=700
+Lora | Italic | 400 | italic | lora/Lora-Italic[wght].ttf | 
+Lora | Medium Italic | 500 | italic | lora/Lora-Italic[wght].ttf | wght=500
+Lora | Medium | 500 | upright | lora/Lora[wght].ttf | wght=500
+Lora | Regular | 400 | upright | lora/Lora[wght].ttf | 
+Lora | SemiBold Italic | 600 | italic | lora/Lora-Italic[wght].ttf | wght=600
+Lora | SemiBold | 600 | upright | lora/Lora[wght].ttf | wght=600
+Love Light | Regular | 400 | upright | lovelight/LoveLight-Regular.ttf | 
+Loved by the King | Regular | 400 | upright | lovedbytheking/LovedbytheKing.ttf | 
+Luckiest Guy | Regular | 400 | upright | luckiestguy/LuckiestGuy-Regular.ttf | 
+Lusitana | Bold | 700 | upright | lusitana/Lusitana-Bold.ttf | 
+Lusitana | Regular | 400 | upright | lusitana/Lusitana-Regular.ttf | 
+Lustria | Regular | 400 | upright | lustria/Lustria-Regular.ttf | 
+Mada | Black | 900 | upright | mada/Mada[wght].ttf | wght=900
+Mada | Bold | 700 | upright | mada/Mada[wght].ttf | wght=700
+Mada | ExtraBold | 800 | upright | mada/Mada[wght].ttf | wght=800
+Mada | ExtraLight | 200 | upright | mada/Mada[wght].ttf | wght=200
+Mada | Light | 300 | upright | mada/Mada[wght].ttf | wght=300
+Mada | Medium | 500 | upright | mada/Mada[wght].ttf | wght=500
+Mada | Regular | 400 | upright | mada/Mada[wght].ttf | 
+Mada | SemiBold | 600 | upright | mada/Mada[wght].ttf | wght=600
+Magra | Bold | 600 | upright | magra/Magra-Bold.ttf | 
+Magra | Regular | 400 | upright | magra/Magra-Regular.ttf | 
+Major Mono Display | Regular | 400 | upright | majormonodisplay/MajorMonoDisplay-Regular.ttf | 
+Manrope | Bold | 700 | upright | manrope/Manrope[wght].ttf | wght=700
+Manrope | ExtraBold | 800 | upright | manrope/Manrope[wght].ttf | wght=800
+Manrope | ExtraLight | 200 | upright | manrope/Manrope[wght].ttf | 
+Manrope | Light | 300 | upright | manrope/Manrope[wght].ttf | wght=300
+Manrope | Medium | 500 | upright | manrope/Manrope[wght].ttf | wght=500
+Manrope | Regular | 400 | upright | manrope/Manrope[wght].ttf | wght=400
+Manrope | SemiBold | 600 | upright | manrope/Manrope[wght].ttf | wght=600
+Manufacturing Consent | Regular | 400 | upright | manufacturingconsent/ManufacturingConsent-Regular.ttf | 
+Marcellus | Regular | 400 | upright | marcellus/Marcellus-Regular.ttf | 
+Marck Script | Regular | 400 | upright | marckscript/MarckScript-Regular.ttf | 
+Marko One | Regular | 400 | upright | markoone/MarkoOne-Regular.ttf | 
+Marmelad | Regular | 400 | upright | marmelad/Marmelad-Regular.ttf | 
+Martian Mono | Bold | 700 | upright | martianmono/MartianMono[wdth,wght].ttf | wght=700,wdth=100
+Martian Mono | ExtraBold | 800 | upright | martianmono/MartianMono[wdth,wght].ttf | wght=800,wdth=100
+Martian Mono | ExtraLight | 200 | upright | martianmono/MartianMono[wdth,wght].ttf | wght=200,wdth=100
+Martian Mono | Light | 300 | upright | martianmono/MartianMono[wdth,wght].ttf | wght=300,wdth=100
+Martian Mono | Medium | 500 | upright | martianmono/MartianMono[wdth,wght].ttf | wght=500,wdth=100
+Martian Mono | Regular | 400 | upright | martianmono/MartianMono[wdth,wght].ttf | wght=400,wdth=100
+Martian Mono | SemiBold | 600 | upright | martianmono/MartianMono[wdth,wght].ttf | wght=600,wdth=100
+Martian Mono | SemiExpanded Regular | 400 | upright | martianmono/MartianMono[wdth,wght].ttf | 
+Martian Mono | Thin | 100 | upright | martianmono/MartianMono[wdth,wght].ttf | wght=100,wdth=100
+Mate | Italic | 400 | italic | mate/Mate-Italic.ttf | 
+Mate | Regular | 400 | upright | mate/Mate-Regular.ttf | 
+Maven Pro | Black | 900 | upright | mavenpro/MavenPro[wght].ttf | wght=900
+Maven Pro | Bold | 700 | upright | mavenpro/MavenPro[wght].ttf | wght=700
+Maven Pro | ExtraBold | 800 | upright | mavenpro/MavenPro[wght].ttf | wght=800
+Maven Pro | Medium | 500 | upright | mavenpro/MavenPro[wght].ttf | wght=500
+Maven Pro | Regular | 400 | upright | mavenpro/MavenPro[wght].ttf | 
+Maven Pro | SemiBold | 600 | upright | mavenpro/MavenPro[wght].ttf | wght=600
+Meddon | Regular | 400 | upright | meddon/Meddon.ttf | 
+Megrim | Medium | 500 | upright | megrim/Megrim.ttf | 
+Meie Script | Regular | 400 | upright | meiescript/MeieScript-Regular.ttf | 
+Merienda | Black | 900 | upright | merienda/Merienda[wght].ttf | wght=900
+Merienda | Bold | 700 | upright | merienda/Merienda[wght].ttf | wght=700
+Merienda | ExtraBold | 800 | upright | merienda/Merienda[wght].ttf | wght=800
+Merienda | Light | 300 | upright | merienda/Merienda[wght].ttf | wght=300
+Merienda | Medium | 500 | upright | merienda/Merienda[wght].ttf | wght=500
+Merienda | Regular | 400 | upright | merienda/Merienda[wght].ttf | 
+Merienda | SemiBold | 600 | upright | merienda/Merienda[wght].ttf | wght=600
+Metal Mania | Regular | 400 | upright | metalmania/MetalMania-Regular.ttf | 
+Metrophobic | Regular | 400 | upright | metrophobic/Metrophobic-Regular.ttf | 
+Michroma | Regular | 400 | upright | michroma/Michroma-Regular.ttf | 
+Miss Fajardose | Regular | 400 | upright | missfajardose/MissFajardose-Regular.ttf | 
+Mohave | Bold Italic | 700 | italic | mohave/Mohave-Italic[wght].ttf | wght=700
+Mohave | Bold | 700 | upright | mohave/Mohave[wght].ttf | wght=700
+Mohave | Italic | 400 | italic | mohave/Mohave-Italic[wght].ttf | wght=400
+Mohave | Light Italic | 300 | italic | mohave/Mohave-Italic[wght].ttf | 
+Mohave | Light | 300 | upright | mohave/Mohave[wght].ttf | 
+Mohave | Medium Italic | 500 | italic | mohave/Mohave-Italic[wght].ttf | wght=500
+Mohave | Medium | 500 | upright | mohave/Mohave[wght].ttf | wght=500
+Mohave | Regular | 400 | upright | mohave/Mohave[wght].ttf | wght=400
+Mohave | SemiBold Italic | 600 | italic | mohave/Mohave-Italic[wght].ttf | wght=600
+Mohave | SemiBold | 600 | upright | mohave/Mohave[wght].ttf | wght=600
+Molengo | Regular | 400 | upright | molengo/Molengo-Regular.ttf | 
+Molle | Regular | 400 | upright | molle/Molle-Regular.ttf | 
+Monda | Bold | 700 | upright | monda/Monda[wght].ttf | wght=700
+Monda | Medium | 500 | upright | monda/Monda[wght].ttf | wght=500
+Monda | Regular | 400 | upright | monda/Monda[wght].ttf | 
+Monda | SemiBold | 600 | upright | monda/Monda[wght].ttf | wght=600
+Monofett | Regular | 400 | upright | monofett/Monofett-Regular.ttf | 
+Monoton | Regular | 400 | upright | monoton/Monoton-Regular.ttf | 
+Monsieur La Doulaise | Regular | 400 | upright | monsieurladoulaise/MonsieurLaDoulaise-Regular.ttf | 
+Montserrat Alternates | Bold Italic | 700 | italic | montserratalternates/MontserratAlternates-BoldItalic.ttf | 
+Montserrat Alternates | Bold | 700 | upright | montserratalternates/MontserratAlternates-Bold.ttf | 
+Montserrat Alternates | Italic | 400 | italic | montserratalternates/MontserratAlternates-Italic.ttf | 
+Montserrat Alternates | Regular | 400 | upright | montserratalternates/MontserratAlternates-Regular.ttf | 
+Montserrat | Black Italic | 900 | italic | montserrat/Montserrat-Italic[wght].ttf | wght=900
+Montserrat | Black | 900 | upright | montserrat/Montserrat[wght].ttf | wght=900
+Montserrat | Bold Italic | 700 | italic | montserrat/Montserrat-Italic[wght].ttf | wght=700
+Montserrat | Bold | 700 | upright | montserrat/Montserrat[wght].ttf | wght=700
+Montserrat | ExtraBold Italic | 800 | italic | montserrat/Montserrat-Italic[wght].ttf | wght=800
+Montserrat | ExtraBold | 800 | upright | montserrat/Montserrat[wght].ttf | wght=800
+Montserrat | ExtraLight Italic | 200 | italic | montserrat/Montserrat-Italic[wght].ttf | wght=200
+Montserrat | ExtraLight | 200 | upright | montserrat/Montserrat[wght].ttf | wght=200
+Montserrat | Italic | 400 | italic | montserrat/Montserrat-Italic[wght].ttf | wght=400
+Montserrat | Light Italic | 300 | italic | montserrat/Montserrat-Italic[wght].ttf | wght=300
+Montserrat | Light | 300 | upright | montserrat/Montserrat[wght].ttf | wght=300
+Montserrat | Medium Italic | 500 | italic | montserrat/Montserrat-Italic[wght].ttf | wght=500
+Montserrat | Medium | 500 | upright | montserrat/Montserrat[wght].ttf | wght=500
+Montserrat | Regular | 400 | upright | montserrat/Montserrat[wght].ttf | wght=400
+Montserrat | SemiBold Italic | 600 | italic | montserrat/Montserrat-Italic[wght].ttf | wght=600
+Montserrat | SemiBold | 600 | upright | montserrat/Montserrat[wght].ttf | wght=600
+Montserrat | Thin Italic | 100 | italic | montserrat/Montserrat-Italic[wght].ttf | 
+Montserrat | Thin | 100 | upright | montserrat/Montserrat[wght].ttf | 
+Mozilla Headline | Bold | 700 | upright | mozillaheadline/MozillaHeadline[wdth,wght].ttf | wght=700,wdth=100
+Mozilla Headline | ExtraLight | 200 | upright | mozillaheadline/MozillaHeadline[wdth,wght].ttf | 
+Mozilla Headline | Light | 300 | upright | mozillaheadline/MozillaHeadline[wdth,wght].ttf | wght=300,wdth=100
+Mozilla Headline | Medium | 500 | upright | mozillaheadline/MozillaHeadline[wdth,wght].ttf | wght=500,wdth=100
+Mozilla Headline | Regular | 400 | upright | mozillaheadline/MozillaHeadline[wdth,wght].ttf | wght=400,wdth=100
+Mozilla Headline | SemiBold | 600 | upright | mozillaheadline/MozillaHeadline[wdth,wght].ttf | wght=600,wdth=100
+Mozilla Text | Bold | 700 | upright | mozillatext/MozillaText[wght].ttf | wght=700
+Mozilla Text | ExtraLight | 200 | upright | mozillatext/MozillaText[wght].ttf | 
+Mozilla Text | Light | 300 | upright | mozillatext/MozillaText[wght].ttf | wght=300
+Mozilla Text | Medium | 500 | upright | mozillatext/MozillaText[wght].ttf | wght=500
+Mozilla Text | Regular | 400 | upright | mozillatext/MozillaText[wght].ttf | wght=400
+Mozilla Text | SemiBold | 600 | upright | mozillatext/MozillaText[wght].ttf | wght=600
+Mr Bedfort | Regular | 400 | upright | mrbedfort/MrBedfort-Regular.ttf | 
+Mr De Haviland | Regular | 400 | upright | mrdehaviland/MrDeHaviland-Regular.ttf | 
+Mrs Saint Delafield | Regular | 400 | upright | mrssaintdelafield/MrsSaintDelafield-Regular.ttf | 
+Mulish | Black Italic | 900 | italic | mulish/Mulish-Italic[wght].ttf | wght=900
+Mulish | Black | 900 | upright | mulish/Mulish[wght].ttf | wght=900
+Mulish | Bold Italic | 700 | italic | mulish/Mulish-Italic[wght].ttf | wght=700
+Mulish | Bold | 700 | upright | mulish/Mulish[wght].ttf | wght=700
+Mulish | ExtraBlack Italic | 1000 | italic | mulish/Mulish-Italic[wght].ttf | wght=1000
+Mulish | ExtraBlack | 1000 | upright | mulish/Mulish[wght].ttf | wght=1000
+Mulish | ExtraBold Italic | 800 | italic | mulish/Mulish-Italic[wght].ttf | wght=800
+Mulish | ExtraBold | 800 | upright | mulish/Mulish[wght].ttf | wght=800
+Mulish | ExtraLight Italic | 200 | italic | mulish/Mulish-Italic[wght].ttf | 
+Mulish | ExtraLight | 200 | upright | mulish/Mulish[wght].ttf | 
+Mulish | Italic | 400 | italic | mulish/Mulish-Italic[wght].ttf | wght=400
+Mulish | Light Italic | 300 | italic | mulish/Mulish-Italic[wght].ttf | wght=300
+Mulish | Light | 300 | upright | mulish/Mulish[wght].ttf | wght=300
+Mulish | Medium Italic | 500 | italic | mulish/Mulish-Italic[wght].ttf | wght=500
+Mulish | Medium | 500 | upright | mulish/Mulish[wght].ttf | wght=500
+Mulish | Regular | 400 | upright | mulish/Mulish[wght].ttf | wght=400
+Mulish | SemiBold Italic | 600 | italic | mulish/Mulish-Italic[wght].ttf | wght=600
+Mulish | SemiBold | 600 | upright | mulish/Mulish[wght].ttf | wght=600
+Mystery Quest | Regular | 400 | upright | mysteryquest/MysteryQuest-Regular.ttf | 
+Neucha | Regular | 400 | upright | neucha/Neucha.ttf | 
+Neuton | Bold | 700 | upright | neuton/Neuton-Bold.ttf | 
+Neuton | Italic | 400 | italic | neuton/Neuton-Italic.ttf | 
+Neuton | Regular | 400 | upright | neuton/Neuton-Regular.ttf | 
+New Rocker | Regular | 400 | upright | newrocker/NewRocker-Regular.ttf | 
+News Cycle | Bold | 700 | upright | newscycle/NewsCycle-Bold.ttf | 
+News Cycle | Regular | 400 | upright | newscycle/NewsCycle-Regular.ttf | 
+Niconne | Regular | 400 | upright | niconne/Niconne-Regular.ttf | 
+Nixie One | Regular | 400 | upright | nixieone/NixieOne-Regular.ttf | 
+Norican | Regular | 400 | upright | norican/Norican-Regular.ttf | 
+Nosifer | Regular | 400 | upright | nosifer/Nosifer-Regular.ttf | 
+Nothing You Could Do | Regular | 400 | upright | nothingyoucoulddo/NothingYouCouldDo.ttf | 
+Nova Round | Book | 400 | upright | novaround/NovaRound.ttf | 
+Nunito Sans | 12pt ExtraLight Italic | 200 | italic | nunitosans/NunitoSans-Italic[YTLC,opsz,wdth,wght].ttf | 
+Nunito Sans | 12pt ExtraLight | 200 | upright | nunitosans/NunitoSans[YTLC,opsz,wdth,wght].ttf | 
+Nunito Sans | Black Italic | 900 | italic | nunitosans/NunitoSans-Italic[YTLC,opsz,wdth,wght].ttf | wght=900,wdth=100,opsz=12,YTLC=500
+Nunito Sans | Black | 900 | upright | nunitosans/NunitoSans[YTLC,opsz,wdth,wght].ttf | wght=900,wdth=100,opsz=12,YTLC=500
+Nunito Sans | Bold Italic | 700 | italic | nunitosans/NunitoSans-Italic[YTLC,opsz,wdth,wght].ttf | wght=700,wdth=100,opsz=12,YTLC=500
+Nunito Sans | Bold | 700 | upright | nunitosans/NunitoSans[YTLC,opsz,wdth,wght].ttf | wght=700,wdth=100,opsz=12,YTLC=500
+Nunito Sans | ExtraBold Italic | 800 | italic | nunitosans/NunitoSans-Italic[YTLC,opsz,wdth,wght].ttf | wght=800,wdth=100,opsz=12,YTLC=500
+Nunito Sans | ExtraBold | 800 | upright | nunitosans/NunitoSans[YTLC,opsz,wdth,wght].ttf | wght=800,wdth=100,opsz=12,YTLC=500
+Nunito Sans | Italic | 400 | italic | nunitosans/NunitoSans-Italic[YTLC,opsz,wdth,wght].ttf | wght=400,wdth=100,opsz=12,YTLC=500
+Nunito Sans | Light Italic | 300 | italic | nunitosans/NunitoSans-Italic[YTLC,opsz,wdth,wght].ttf | wght=300,wdth=100,opsz=12,YTLC=500
+Nunito Sans | Light | 300 | upright | nunitosans/NunitoSans[YTLC,opsz,wdth,wght].ttf | wght=300,wdth=100,opsz=12,YTLC=500
+Nunito Sans | Medium Italic | 500 | italic | nunitosans/NunitoSans-Italic[YTLC,opsz,wdth,wght].ttf | wght=500,wdth=100,opsz=12,YTLC=500
+Nunito Sans | Medium | 500 | upright | nunitosans/NunitoSans[YTLC,opsz,wdth,wght].ttf | wght=500,wdth=100,opsz=12,YTLC=500
+Nunito Sans | Regular | 400 | upright | nunitosans/NunitoSans[YTLC,opsz,wdth,wght].ttf | wght=400,wdth=100,opsz=12,YTLC=500
+Nunito Sans | SemiBold Italic | 600 | italic | nunitosans/NunitoSans-Italic[YTLC,opsz,wdth,wght].ttf | wght=600,wdth=100,opsz=12,YTLC=500
+Nunito Sans | SemiBold | 600 | upright | nunitosans/NunitoSans[YTLC,opsz,wdth,wght].ttf | wght=600,wdth=100,opsz=12,YTLC=500
+Nunito | Black Italic | 900 | italic | nunito/Nunito-Italic[wght].ttf | wght=900
+Nunito | Black | 900 | upright | nunito/Nunito[wght].ttf | wght=900
+Nunito | Bold Italic | 700 | italic | nunito/Nunito-Italic[wght].ttf | wght=700
+Nunito | Bold | 700 | upright | nunito/Nunito[wght].ttf | wght=700
+Nunito | ExtraBold Italic | 800 | italic | nunito/Nunito-Italic[wght].ttf | wght=800
+Nunito | ExtraBold | 800 | upright | nunito/Nunito[wght].ttf | wght=800
+Nunito | ExtraLight Italic | 200 | italic | nunito/Nunito-Italic[wght].ttf | 
+Nunito | ExtraLight | 200 | upright | nunito/Nunito[wght].ttf | 
+Nunito | Italic | 400 | italic | nunito/Nunito-Italic[wght].ttf | wght=400
+Nunito | Light Italic | 300 | italic | nunito/Nunito-Italic[wght].ttf | wght=300
+Nunito | Light | 300 | upright | nunito/Nunito[wght].ttf | wght=300
+Nunito | Medium Italic | 500 | italic | nunito/Nunito-Italic[wght].ttf | wght=500
+Nunito | Medium | 500 | upright | nunito/Nunito[wght].ttf | wght=500
+Nunito | Regular | 400 | upright | nunito/Nunito[wght].ttf | wght=400
+Nunito | SemiBold Italic | 600 | italic | nunito/Nunito-Italic[wght].ttf | wght=600
+Nunito | SemiBold | 600 | upright | nunito/Nunito[wght].ttf | wght=600
+Oleo Script Swash Caps | Bold | 700 | upright | oleoscriptswashcaps/OleoScriptSwashCaps-Bold.ttf | 
+Oleo Script Swash Caps | Regular | 400 | upright | oleoscriptswashcaps/OleoScriptSwashCaps-Regular.ttf | 
+Oleo Script | Bold | 700 | upright | oleoscript/OleoScript-Bold.ttf | 
+Oleo Script | Regular | 400 | upright | oleoscript/OleoScript-Regular.ttf | 
+Onest | Black | 900 | upright | onest/Onest[wght].ttf | wght=900
+Onest | Bold | 700 | upright | onest/Onest[wght].ttf | wght=700
+Onest | ExtraBold | 800 | upright | onest/Onest[wght].ttf | wght=800
+Onest | ExtraLight | 200 | upright | onest/Onest[wght].ttf | wght=200
+Onest | Light | 300 | upright | onest/Onest[wght].ttf | wght=300
+Onest | Medium | 500 | upright | onest/Onest[wght].ttf | wght=500
+Onest | Regular | 400 | upright | onest/Onest[wght].ttf | 
+Onest | SemiBold | 600 | upright | onest/Onest[wght].ttf | wght=600
+Onest | Thin | 100 | upright | onest/Onest[wght].ttf | wght=100
+Oooh Baby | Regular | 400 | upright | ooohbaby/OoohBaby-Regular.ttf | 
+Open Sans | Bold Italic | 700 | italic | opensans/OpenSans-Italic[wdth,wght].ttf | wght=700,wdth=100
+Open Sans | Bold | 700 | upright | opensans/OpenSans[wdth,wght].ttf | wght=700,wdth=100
+Open Sans | Condensed Bold Italic | 700 | italic | opensans/OpenSans-Italic[wdth,wght].ttf | wght=700,wdth=75
+Open Sans | Condensed Bold | 700 | upright | opensans/OpenSans[wdth,wght].ttf | wght=700,wdth=75
+Open Sans | Condensed ExtraBold Italic | 800 | italic | opensans/OpenSans-Italic[wdth,wght].ttf | wght=800,wdth=75
+Open Sans | Condensed ExtraBold | 800 | upright | opensans/OpenSans[wdth,wght].ttf | wght=800,wdth=75
+Open Sans | Condensed Italic | 400 | italic | opensans/OpenSans-Italic[wdth,wght].ttf | wght=400,wdth=75
+Open Sans | Condensed Light Italic | 300 | italic | opensans/OpenSans-Italic[wdth,wght].ttf | wght=300,wdth=75
+Open Sans | Condensed Light | 300 | upright | opensans/OpenSans[wdth,wght].ttf | wght=300,wdth=75
+Open Sans | Condensed Regular | 400 | upright | opensans/OpenSans[wdth,wght].ttf | wght=400,wdth=75
+Open Sans | Condensed SemiBold Italic | 600 | italic | opensans/OpenSans-Italic[wdth,wght].ttf | wght=600,wdth=75
+Open Sans | Condensed SemiBold | 600 | upright | opensans/OpenSans[wdth,wght].ttf | wght=600,wdth=75
+Open Sans | ExtraBold Italic | 800 | italic | opensans/OpenSans-Italic[wdth,wght].ttf | wght=800,wdth=100
+Open Sans | ExtraBold | 800 | upright | opensans/OpenSans[wdth,wght].ttf | wght=800,wdth=100
+Open Sans | Italic | 400 | italic | opensans/OpenSans-Italic[wdth,wght].ttf | 
+Open Sans | Light Italic | 300 | italic | opensans/OpenSans-Italic[wdth,wght].ttf | wght=300,wdth=100
+Open Sans | Light | 300 | upright | opensans/OpenSans[wdth,wght].ttf | wght=300,wdth=100
+Open Sans | Regular | 400 | upright | opensans/OpenSans[wdth,wght].ttf | 
+Open Sans | SemiBold Italic | 600 | italic | opensans/OpenSans-Italic[wdth,wght].ttf | wght=600,wdth=100
+Open Sans | SemiBold | 600 | upright | opensans/OpenSans[wdth,wght].ttf | wght=600,wdth=100
+Orbitron | Black | 900 | upright | orbitron/Orbitron[wght].ttf | wght=900
+Orbitron | Bold | 700 | upright | orbitron/Orbitron[wght].ttf | wght=700
+Orbitron | ExtraBold | 800 | upright | orbitron/Orbitron[wght].ttf | wght=800
+Orbitron | Medium | 500 | upright | orbitron/Orbitron[wght].ttf | wght=500
+Orbitron | Regular | 400 | upright | orbitron/Orbitron[wght].ttf | 
+Orbitron | SemiBold | 600 | upright | orbitron/Orbitron[wght].ttf | wght=600
+Orelega One | Regular | 400 | upright | orelegaone/OrelegaOne-Regular.ttf | 
+Oswald | Bold | 700 | upright | oswald/Oswald[wght].ttf | wght=700
+Oswald | ExtraLight | 200 | upright | oswald/Oswald[wght].ttf | wght=200
+Oswald | Light | 300 | upright | oswald/Oswald[wght].ttf | wght=300
+Oswald | Medium | 500 | upright | oswald/Oswald[wght].ttf | wght=500
+Oswald | Regular | 400 | upright | oswald/Oswald[wght].ttf | 
+Oswald | SemiBold | 600 | upright | oswald/Oswald[wght].ttf | wght=600
+Outfit | Black | 900 | upright | outfit/Outfit[wght].ttf | wght=900
+Outfit | Bold | 700 | upright | outfit/Outfit[wght].ttf | wght=700
+Outfit | ExtraBold | 800 | upright | outfit/Outfit[wght].ttf | wght=800
+Outfit | ExtraLight | 200 | upright | outfit/Outfit[wght].ttf | wght=200
+Outfit | Light | 300 | upright | outfit/Outfit[wght].ttf | wght=300
+Outfit | Medium | 500 | upright | outfit/Outfit[wght].ttf | wght=500
+Outfit | Regular | 400 | upright | outfit/Outfit[wght].ttf | wght=400
+Outfit | SemiBold | 600 | upright | outfit/Outfit[wght].ttf | wght=600
+Outfit | Thin | 100 | upright | outfit/Outfit[wght].ttf | 
+Over the Rainbow | Regular | 400 | upright | overtherainbow/OvertheRainbow.ttf | 
+Overpass | Black Italic | 900 | italic | overpass/Overpass-Italic[wght].ttf | wght=900
+Overpass | Black | 900 | upright | overpass/Overpass[wght].ttf | wght=900
+Overpass | Bold Italic | 700 | italic | overpass/Overpass-Italic[wght].ttf | wght=700
+Overpass | Bold | 700 | upright | overpass/Overpass[wght].ttf | wght=700
+Overpass | ExtraBold Italic | 800 | italic | overpass/Overpass-Italic[wght].ttf | wght=800
+Overpass | ExtraBold | 800 | upright | overpass/Overpass[wght].ttf | wght=800
+Overpass | ExtraLight Italic | 200 | italic | overpass/Overpass-Italic[wght].ttf | wght=200
+Overpass | ExtraLight | 200 | upright | overpass/Overpass[wght].ttf | wght=200
+Overpass | Italic | 400 | italic | overpass/Overpass-Italic[wght].ttf | 
+Overpass | Light Italic | 300 | italic | overpass/Overpass-Italic[wght].ttf | wght=300
+Overpass | Light | 300 | upright | overpass/Overpass[wght].ttf | wght=300
+Overpass | Medium Italic | 500 | italic | overpass/Overpass-Italic[wght].ttf | wght=500
+Overpass | Medium | 500 | upright | overpass/Overpass[wght].ttf | wght=500
+Overpass | Regular | 400 | upright | overpass/Overpass[wght].ttf | 
+Overpass | SemiBold Italic | 600 | italic | overpass/Overpass-Italic[wght].ttf | wght=600
+Overpass | SemiBold | 600 | upright | overpass/Overpass[wght].ttf | wght=600
+Overpass | Thin Italic | 100 | italic | overpass/Overpass-Italic[wght].ttf | wght=100
+Overpass | Thin | 100 | upright | overpass/Overpass[wght].ttf | wght=100
+Ovo | Regular | 400 | upright | ovo/Ovo-Regular.ttf | 
+Oxanium | Bold | 700 | upright | oxanium/Oxanium[wght].ttf | wght=700
+Oxanium | ExtraBold | 800 | upright | oxanium/Oxanium[wght].ttf | wght=800
+Oxanium | ExtraLight | 200 | upright | oxanium/Oxanium[wght].ttf | 
+Oxanium | Light | 300 | upright | oxanium/Oxanium[wght].ttf | wght=300
+Oxanium | Medium | 500 | upright | oxanium/Oxanium[wght].ttf | wght=500
+Oxanium | Regular | 400 | upright | oxanium/Oxanium[wght].ttf | wght=400
+Oxanium | SemiBold | 600 | upright | oxanium/Oxanium[wght].ttf | wght=600
+Oxygen Mono | Regular | 400 | upright | oxygenmono/OxygenMono-Regular.ttf | 
+Oxygen | Bold | 700 | upright | oxygen/Oxygen-Bold.ttf | 
+Oxygen | Regular | 400 | upright | oxygen/Oxygen-Regular.ttf | 
+PT Mono | Regular | 400 | upright | ptmono/PTM55FT.ttf | 
+PT Serif | Bold Italic | 700 | italic | ptserif/PT_Serif-Web-BoldItalic.ttf | 
+PT Serif | Bold | 700 | upright | ptserif/PT_Serif-Web-Bold.ttf | 
+PT Serif | Italic | 400 | italic | ptserif/PT_Serif-Web-Italic.ttf | 
+PT Serif | Regular | 400 | upright | ptserif/PT_Serif-Web-Regular.ttf | 
+Pacifico | Regular | 400 | upright | pacifico/Pacifico-Regular.ttf | 
+Parisienne | Regular | 400 | upright | parisienne/Parisienne-Regular.ttf | 
+Parkinsans | Bold | 700 | upright | parkinsans/Parkinsans[wght].ttf | wght=700
+Parkinsans | ExtraBold | 800 | upright | parkinsans/Parkinsans[wght].ttf | wght=800
+Parkinsans | Light | 300 | upright | parkinsans/Parkinsans[wght].ttf | 
+Parkinsans | Medium | 500 | upright | parkinsans/Parkinsans[wght].ttf | wght=500
+Parkinsans | Regular | 400 | upright | parkinsans/Parkinsans[wght].ttf | wght=400
+Parkinsans | SemiBold | 600 | upright | parkinsans/Parkinsans[wght].ttf | wght=600
+Passion One | Bold | 700 | upright | passionone/PassionOne-Bold.ttf | 
+Passion One | Regular | 400 | upright | passionone/PassionOne-Regular.ttf | 
+Pathway Gothic One | Regular | 400 | upright | pathwaygothicone/PathwayGothicOne-Regular.ttf | 
+Patrick Hand SC | Regular | 400 | upright | patrickhandsc/PatrickHandSC-Regular.ttf | 
+Patrick Hand | Regular | 400 | upright | patrickhand/PatrickHand-Regular.ttf | 
+Patua One | Regular | 400 | upright | patuaone/PatuaOne-Regular.ttf | 
+Paytone One | Regular | 400 | upright | paytoneone/PaytoneOne-Regular.ttf | 
+Permanent Marker | Regular | 400 | upright | permanentmarker/PermanentMarker-Regular.ttf | 
+Petit Formal Script | Regular | 400 | upright | petitformalscript/PetitFormalScript-Regular.ttf | 
+Philosopher | Bold Italic | 700 | italic | philosopher/Philosopher-BoldItalic.ttf | 
+Philosopher | Bold | 700 | upright | philosopher/Philosopher-Bold.ttf | 
+Philosopher | Italic | 400 | italic | philosopher/Philosopher-Italic.ttf | 
+Philosopher | Regular | 400 | upright | philosopher/Philosopher-Regular.ttf | 
+Pinyon Script | Regular | 400 | upright | pinyonscript/PinyonScript-Regular.ttf | 
+Pirata One | Regular | 400 | upright | pirataone/PirataOne-Regular.ttf | 
+Pixelify Sans | Bold | 700 | upright | pixelifysans/PixelifySans[wght].ttf | wght=700
+Pixelify Sans | Medium | 500 | upright | pixelifysans/PixelifySans[wght].ttf | wght=500
+Pixelify Sans | Regular | 400 | upright | pixelifysans/PixelifySans[wght].ttf | 
+Pixelify Sans | SemiBold | 600 | upright | pixelifysans/PixelifySans[wght].ttf | wght=600
+Plaster | Regular | 400 | upright | plaster/Plaster-Regular.ttf | 
+Playball | Regular | 400 | upright | playball/Playball-Regular.ttf | 
+Playfair Display | Black Italic | 900 | italic | playfairdisplay/PlayfairDisplay-Italic[wght].ttf | wght=900
+Playfair Display | Black | 900 | upright | playfairdisplay/PlayfairDisplay[wght].ttf | wght=900
+Playfair Display | Bold Italic | 700 | italic | playfairdisplay/PlayfairDisplay-Italic[wght].ttf | wght=700
+Playfair Display | Bold | 700 | upright | playfairdisplay/PlayfairDisplay[wght].ttf | wght=700
+Playfair Display | ExtraBold Italic | 800 | italic | playfairdisplay/PlayfairDisplay-Italic[wght].ttf | wght=800
+Playfair Display | ExtraBold | 800 | upright | playfairdisplay/PlayfairDisplay[wght].ttf | wght=800
+Playfair Display | Italic | 400 | italic | playfairdisplay/PlayfairDisplay-Italic[wght].ttf | 
+Playfair Display | Medium Italic | 500 | italic | playfairdisplay/PlayfairDisplay-Italic[wght].ttf | wght=500
+Playfair Display | Medium | 500 | upright | playfairdisplay/PlayfairDisplay[wght].ttf | wght=500
+Playfair Display | Regular | 400 | upright | playfairdisplay/PlayfairDisplay[wght].ttf | 
+Playfair Display | SemiBold Italic | 600 | italic | playfairdisplay/PlayfairDisplay-Italic[wght].ttf | wght=600
+Playfair Display | SemiBold | 600 | upright | playfairdisplay/PlayfairDisplay[wght].ttf | wght=600
+Plus Jakarta Sans | Bold Italic | 700 | italic | plusjakartasans/PlusJakartaSans-Italic[wght].ttf | wght=700
+Plus Jakarta Sans | Bold | 700 | upright | plusjakartasans/PlusJakartaSans[wght].ttf | wght=700
+Plus Jakarta Sans | ExtraBold Italic | 800 | italic | plusjakartasans/PlusJakartaSans-Italic[wght].ttf | wght=800
+Plus Jakarta Sans | ExtraBold | 800 | upright | plusjakartasans/PlusJakartaSans[wght].ttf | wght=800
+Plus Jakarta Sans | ExtraLight Italic | 200 | italic | plusjakartasans/PlusJakartaSans-Italic[wght].ttf | wght=200
+Plus Jakarta Sans | ExtraLight | 200 | upright | plusjakartasans/PlusJakartaSans[wght].ttf | wght=200
+Plus Jakarta Sans | Italic | 400 | italic | plusjakartasans/PlusJakartaSans-Italic[wght].ttf | 
+Plus Jakarta Sans | Light Italic | 300 | italic | plusjakartasans/PlusJakartaSans-Italic[wght].ttf | wght=300
+Plus Jakarta Sans | Light | 300 | upright | plusjakartasans/PlusJakartaSans[wght].ttf | wght=300
+Plus Jakarta Sans | Medium Italic | 500 | italic | plusjakartasans/PlusJakartaSans-Italic[wght].ttf | wght=500
+Plus Jakarta Sans | Medium | 500 | upright | plusjakartasans/PlusJakartaSans[wght].ttf | wght=500
+Plus Jakarta Sans | Regular | 400 | upright | plusjakartasans/PlusJakartaSans[wght].ttf | 
+Plus Jakarta Sans | SemiBold Italic | 600 | italic | plusjakartasans/PlusJakartaSans-Italic[wght].ttf | wght=600
+Plus Jakarta Sans | SemiBold | 600 | upright | plusjakartasans/PlusJakartaSans[wght].ttf | wght=600
+Poiret One | Regular | 400 | upright | poiretone/PoiretOne-Regular.ttf | 
+Poller One | Regular | 400 | upright | pollerone/PollerOne.ttf | 
+Poly | Italic | 400 | italic | poly/Poly-Italic.ttf | 
+Poly | Regular | 400 | upright | poly/Poly-Regular.ttf | 
+Pontano Sans | Bold | 700 | upright | pontanosans/PontanoSans[wght].ttf | wght=700
+Pontano Sans | Light | 300 | upright | pontanosans/PontanoSans[wght].ttf | wght=300
+Pontano Sans | Medium | 500 | upright | pontanosans/PontanoSans[wght].ttf | wght=500
+Pontano Sans | Regular | 400 | upright | pontanosans/PontanoSans[wght].ttf | 
+Pontano Sans | SemiBold | 600 | upright | pontanosans/PontanoSans[wght].ttf | wght=600
+Poppins | Bold Italic | 700 | italic | poppins/Poppins-BoldItalic.ttf | 
+Poppins | Bold | 700 | upright | poppins/Poppins-Bold.ttf | 
+Poppins | Italic | 400 | italic | poppins/Poppins-Italic.ttf | 
+Poppins | Regular | 400 | upright | poppins/Poppins-Regular.ttf | 
+Prata | Regular | 400 | upright | prata/Prata-Regular.ttf | 
+Press Start 2P | Regular | 400 | upright | pressstart2p/PressStart2P-Regular.ttf | 
+Public Sans | Black Italic | 900 | italic | publicsans/PublicSans-Italic[wght].ttf | wght=900
+Public Sans | Black | 900 | upright | publicsans/PublicSans[wght].ttf | wght=900
+Public Sans | Bold Italic | 700 | italic | publicsans/PublicSans-Italic[wght].ttf | wght=700
+Public Sans | Bold | 700 | upright | publicsans/PublicSans[wght].ttf | wght=700
+Public Sans | ExtraBold Italic | 800 | italic | publicsans/PublicSans-Italic[wght].ttf | wght=800
+Public Sans | ExtraBold | 800 | upright | publicsans/PublicSans[wght].ttf | wght=800
+Public Sans | ExtraLight Italic | 200 | italic | publicsans/PublicSans-Italic[wght].ttf | wght=200
+Public Sans | ExtraLight | 200 | upright | publicsans/PublicSans[wght].ttf | wght=200
+Public Sans | Italic | 400 | italic | publicsans/PublicSans-Italic[wght].ttf | wght=400
+Public Sans | Light Italic | 300 | italic | publicsans/PublicSans-Italic[wght].ttf | wght=300
+Public Sans | Light | 300 | upright | publicsans/PublicSans[wght].ttf | wght=300
+Public Sans | Medium Italic | 500 | italic | publicsans/PublicSans-Italic[wght].ttf | wght=500
+Public Sans | Medium | 500 | upright | publicsans/PublicSans[wght].ttf | wght=500
+Public Sans | Regular | 400 | upright | publicsans/PublicSans[wght].ttf | wght=400
+Public Sans | SemiBold Italic | 600 | italic | publicsans/PublicSans-Italic[wght].ttf | wght=600
+Public Sans | SemiBold | 600 | upright | publicsans/PublicSans[wght].ttf | wght=600
+Public Sans | Thin Italic | 100 | italic | publicsans/PublicSans-Italic[wght].ttf | 
+Public Sans | Thin | 100 | upright | publicsans/PublicSans[wght].ttf | 
+Puppies Play | Regular | 400 | upright | puppiesplay/PuppiesPlay-Regular.ttf | 
+Puritan | Bold | 700 | upright | puritan/Puritan-Bold.ttf | 
+Puritan | BoldItalic | 700 | italic | puritan/Puritan-BoldItalic.ttf | 
+Puritan | Italic | 400 | italic | puritan/Puritan-Italic.ttf | 
+Puritan | Regular | 400 | upright | puritan/Puritan-Regular.ttf | 
+Quando | Regular | 400 | upright | quando/Quando-Regular.ttf | 
+Quantico | Bold Italic | 700 | italic | quantico/Quantico-BoldItalic.ttf | 
+Quantico | Bold | 700 | upright | quantico/Quantico-Bold.ttf | 
+Quantico | Italic | 400 | italic | quantico/Quantico-Italic.ttf | 
+Quantico | Regular | 400 | upright | quantico/Quantico-Regular.ttf | 
+Questrial | Regular | 400 | upright | questrial/Questrial-Regular.ttf | 
+Quicksand | Bold | 700 | upright | quicksand/Quicksand[wght].ttf | wght=700
+Quicksand | Light | 300 | upright | quicksand/Quicksand[wght].ttf | 
+Quicksand | Medium | 500 | upright | quicksand/Quicksand[wght].ttf | wght=500
+Quicksand | Regular | 400 | upright | quicksand/Quicksand[wght].ttf | wght=400
+Quicksand | SemiBold | 600 | upright | quicksand/Quicksand[wght].ttf | wght=600
+Qwigley | Regular | 400 | upright | qwigley/Qwigley-Regular.ttf | 
+Racing Sans One | Regular | 400 | upright | racingsansone/RacingSansOne-Regular.ttf | 
+Radley | Italic | 400 | italic | radley/Radley-Italic.ttf | 
+Radley | Regular | 400 | upright | radley/Radley-Regular.ttf | 
+Rajdhani | Bold | 700 | upright | rajdhani/Rajdhani-Bold.ttf | 
+Rajdhani | Regular | 400 | upright | rajdhani/Rajdhani-Regular.ttf | 
+Raleway | Black Italic | 900 | italic | raleway/Raleway-Italic[wght].ttf | wght=900
+Raleway | Black | 900 | upright | raleway/Raleway[wght].ttf | wght=900
+Raleway | Bold Italic | 700 | italic | raleway/Raleway-Italic[wght].ttf | wght=700
+Raleway | Bold | 700 | upright | raleway/Raleway[wght].ttf | wght=700
+Raleway | ExtraBold Italic | 800 | italic | raleway/Raleway-Italic[wght].ttf | wght=800
+Raleway | ExtraBold | 800 | upright | raleway/Raleway[wght].ttf | wght=800
+Raleway | ExtraLight Italic | 200 | italic | raleway/Raleway-Italic[wght].ttf | wght=200
+Raleway | ExtraLight | 200 | upright | raleway/Raleway[wght].ttf | wght=200
+Raleway | Italic | 400 | italic | raleway/Raleway-Italic[wght].ttf | wght=400
+Raleway | Light Italic | 300 | italic | raleway/Raleway-Italic[wght].ttf | wght=300
+Raleway | Light | 300 | upright | raleway/Raleway[wght].ttf | wght=300
+Raleway | Medium Italic | 500 | italic | raleway/Raleway-Italic[wght].ttf | wght=500
+Raleway | Medium | 500 | upright | raleway/Raleway[wght].ttf | wght=500
+Raleway | Regular | 400 | upright | raleway/Raleway[wght].ttf | wght=400
+Raleway | SemiBold Italic | 600 | italic | raleway/Raleway-Italic[wght].ttf | wght=600
+Raleway | SemiBold | 600 | upright | raleway/Raleway[wght].ttf | wght=600
+Raleway | Thin Italic | 100 | italic | raleway/Raleway-Italic[wght].ttf | 
+Raleway | Thin | 100 | upright | raleway/Raleway[wght].ttf | 
+Rammetto One | Regular | 400 | upright | rammettoone/RammettoOne-Regular.ttf | 
+Rationale | Regular | 400 | upright | rationale/Rationale-Regular.ttf | 
+Red Hat Display | Black Italic | 900 | italic | redhatdisplay/RedHatDisplay-Italic[wght].ttf | wght=900
+Red Hat Display | Black | 900 | upright | redhatdisplay/RedHatDisplay[wght].ttf | wght=900
+Red Hat Display | Bold Italic | 700 | italic | redhatdisplay/RedHatDisplay-Italic[wght].ttf | wght=700
+Red Hat Display | Bold | 700 | upright | redhatdisplay/RedHatDisplay[wght].ttf | wght=700
+Red Hat Display | ExtraBold Italic | 800 | italic | redhatdisplay/RedHatDisplay-Italic[wght].ttf | wght=800
+Red Hat Display | ExtraBold | 800 | upright | redhatdisplay/RedHatDisplay[wght].ttf | wght=800
+Red Hat Display | Italic | 400 | italic | redhatdisplay/RedHatDisplay-Italic[wght].ttf | 
+Red Hat Display | Light Italic | 300 | italic | redhatdisplay/RedHatDisplay-Italic[wght].ttf | wght=300
+Red Hat Display | Light | 300 | upright | redhatdisplay/RedHatDisplay[wght].ttf | wght=300
+Red Hat Display | Medium Italic | 500 | italic | redhatdisplay/RedHatDisplay-Italic[wght].ttf | wght=500
+Red Hat Display | Medium | 500 | upright | redhatdisplay/RedHatDisplay[wght].ttf | wght=500
+Red Hat Display | Regular | 400 | upright | redhatdisplay/RedHatDisplay[wght].ttf | 
+Red Hat Display | SemiBold Italic | 600 | italic | redhatdisplay/RedHatDisplay-Italic[wght].ttf | wght=600
+Red Hat Display | SemiBold | 600 | upright | redhatdisplay/RedHatDisplay[wght].ttf | wght=600
+Red Hat Mono | Bold Italic | 700 | italic | redhatmono/RedHatMono-Italic[wght].ttf | wght=700
+Red Hat Mono | Bold | 700 | upright | redhatmono/RedHatMono[wght].ttf | wght=700
+Red Hat Mono | Italic | 400 | italic | redhatmono/RedHatMono-Italic[wght].ttf | 
+Red Hat Mono | Light Italic | 300 | italic | redhatmono/RedHatMono-Italic[wght].ttf | wght=300
+Red Hat Mono | Light | 300 | upright | redhatmono/RedHatMono[wght].ttf | wght=300
+Red Hat Mono | Medium Italic | 500 | italic | redhatmono/RedHatMono-Italic[wght].ttf | wght=500
+Red Hat Mono | Medium | 500 | upright | redhatmono/RedHatMono[wght].ttf | wght=500
+Red Hat Mono | Regular | 400 | upright | redhatmono/RedHatMono[wght].ttf | 
+Red Hat Mono | SemiBold Italic | 600 | italic | redhatmono/RedHatMono-Italic[wght].ttf | wght=600
+Red Hat Mono | SemiBold | 600 | upright | redhatmono/RedHatMono[wght].ttf | wght=600
+Red Hat Text | Bold Italic | 700 | italic | redhattext/RedHatText-Italic[wght].ttf | wght=700
+Red Hat Text | Bold | 700 | upright | redhattext/RedHatText[wght].ttf | wght=700
+Red Hat Text | Italic | 400 | italic | redhattext/RedHatText-Italic[wght].ttf | 
+Red Hat Text | Light Italic | 300 | italic | redhattext/RedHatText-Italic[wght].ttf | wght=300
+Red Hat Text | Light | 300 | upright | redhattext/RedHatText[wght].ttf | wght=300
+Red Hat Text | Medium Italic | 500 | italic | redhattext/RedHatText-Italic[wght].ttf | wght=500
+Red Hat Text | Medium | 500 | upright | redhattext/RedHatText[wght].ttf | wght=500
+Red Hat Text | Regular | 400 | upright | redhattext/RedHatText[wght].ttf | 
+Red Hat Text | SemiBold Italic | 600 | italic | redhattext/RedHatText-Italic[wght].ttf | wght=600
+Red Hat Text | SemiBold | 600 | upright | redhattext/RedHatText[wght].ttf | wght=600
+Redressed | Regular | 400 | upright | redressed/Redressed-Regular.ttf | 
+Reenie Beanie | Regular | 500 | upright | reeniebeanie/ReenieBeanie.ttf | 
+Rethink Sans | Bold Italic | 700 | italic | rethinksans/RethinkSans-Italic[wght].ttf | wght=700
+Rethink Sans | Bold | 700 | upright | rethinksans/RethinkSans[wght].ttf | wght=700
+Rethink Sans | ExtraBold Italic | 800 | italic | rethinksans/RethinkSans-Italic[wght].ttf | wght=800
+Rethink Sans | ExtraBold | 800 | upright | rethinksans/RethinkSans[wght].ttf | wght=800
+Rethink Sans | Italic | 400 | italic | rethinksans/RethinkSans-Italic[wght].ttf | 
+Rethink Sans | Medium Italic | 500 | italic | rethinksans/RethinkSans-Italic[wght].ttf | wght=500
+Rethink Sans | Medium | 500 | upright | rethinksans/RethinkSans[wght].ttf | wght=500
+Rethink Sans | Regular | 400 | upright | rethinksans/RethinkSans[wght].ttf | 
+Rethink Sans | SemiBold Italic | 600 | italic | rethinksans/RethinkSans-Italic[wght].ttf | wght=600
+Rethink Sans | SemiBold | 600 | upright | rethinksans/RethinkSans[wght].ttf | wght=600
+Ribeye Marrow | Regular | 400 | upright | ribeyemarrow/RibeyeMarrow-Regular.ttf | 
+Ribeye | Regular | 400 | upright | ribeye/Ribeye-Regular.ttf | 
+Righteous | Regular | 400 | upright | righteous/Righteous-Regular.ttf | 
+Roboto Condensed | Black Italic | 900 | italic | robotocondensed/RobotoCondensed-Italic[wght].ttf | wght=900
+Roboto Condensed | Black | 900 | upright | robotocondensed/RobotoCondensed[wght].ttf | wght=900
+Roboto Condensed | Bold Italic | 700 | italic | robotocondensed/RobotoCondensed-Italic[wght].ttf | wght=700
+Roboto Condensed | Bold | 700 | upright | robotocondensed/RobotoCondensed[wght].ttf | wght=700
+Roboto Condensed | ExtraBold Italic | 800 | italic | robotocondensed/RobotoCondensed-Italic[wght].ttf | wght=800
+Roboto Condensed | ExtraBold | 800 | upright | robotocondensed/RobotoCondensed[wght].ttf | wght=800
+Roboto Condensed | ExtraLight Italic | 200 | italic | robotocondensed/RobotoCondensed-Italic[wght].ttf | wght=200
+Roboto Condensed | ExtraLight | 200 | upright | robotocondensed/RobotoCondensed[wght].ttf | wght=200
+Roboto Condensed | Italic | 400 | italic | robotocondensed/RobotoCondensed-Italic[wght].ttf | 
+Roboto Condensed | Light Italic | 300 | italic | robotocondensed/RobotoCondensed-Italic[wght].ttf | wght=300
+Roboto Condensed | Light | 300 | upright | robotocondensed/RobotoCondensed[wght].ttf | wght=300
+Roboto Condensed | Medium Italic | 500 | italic | robotocondensed/RobotoCondensed-Italic[wght].ttf | wght=500
+Roboto Condensed | Medium | 500 | upright | robotocondensed/RobotoCondensed[wght].ttf | wght=500
+Roboto Condensed | Regular | 400 | upright | robotocondensed/RobotoCondensed[wght].ttf | 
+Roboto Condensed | SemiBold Italic | 600 | italic | robotocondensed/RobotoCondensed-Italic[wght].ttf | wght=600
+Roboto Condensed | SemiBold | 600 | upright | robotocondensed/RobotoCondensed[wght].ttf | wght=600
+Roboto Condensed | Thin Italic | 100 | italic | robotocondensed/RobotoCondensed-Italic[wght].ttf | wght=100
+Roboto Condensed | Thin | 100 | upright | robotocondensed/RobotoCondensed[wght].ttf | wght=100
+Roboto Mono | Bold Italic | 700 | italic | robotomono/RobotoMono-Italic[wght].ttf | wght=700
+Roboto Mono | Bold | 700 | upright | robotomono/RobotoMono[wght].ttf | wght=700
+Roboto Mono | ExtraLight Italic | 200 | italic | robotomono/RobotoMono-Italic[wght].ttf | wght=200
+Roboto Mono | ExtraLight | 200 | upright | robotomono/RobotoMono[wght].ttf | wght=200
+Roboto Mono | Italic | 400 | italic | robotomono/RobotoMono-Italic[wght].ttf | 
+Roboto Mono | Light Italic | 300 | italic | robotomono/RobotoMono-Italic[wght].ttf | wght=300
+Roboto Mono | Light | 300 | upright | robotomono/RobotoMono[wght].ttf | wght=300
+Roboto Mono | Medium Italic | 500 | italic | robotomono/RobotoMono-Italic[wght].ttf | wght=500
+Roboto Mono | Medium | 500 | upright | robotomono/RobotoMono[wght].ttf | wght=500
+Roboto Mono | Regular | 400 | upright | robotomono/RobotoMono[wght].ttf | 
+Roboto Mono | SemiBold Italic | 600 | italic | robotomono/RobotoMono-Italic[wght].ttf | wght=600
+Roboto Mono | SemiBold | 600 | upright | robotomono/RobotoMono[wght].ttf | wght=600
+Roboto Mono | Thin Italic | 100 | italic | robotomono/RobotoMono-Italic[wght].ttf | wght=100
+Roboto Mono | Thin | 100 | upright | robotomono/RobotoMono[wght].ttf | wght=100
+Roboto Slab | Black | 900 | upright | robotoslab/RobotoSlab[wght].ttf | wght=900
+Roboto Slab | Bold | 700 | upright | robotoslab/RobotoSlab[wght].ttf | wght=700
+Roboto Slab | ExtraBold | 800 | upright | robotoslab/RobotoSlab[wght].ttf | wght=800
+Roboto Slab | ExtraLight | 200 | upright | robotoslab/RobotoSlab[wght].ttf | wght=200
+Roboto Slab | Light | 300 | upright | robotoslab/RobotoSlab[wght].ttf | wght=300
+Roboto Slab | Medium | 500 | upright | robotoslab/RobotoSlab[wght].ttf | wght=500
+Roboto Slab | Regular | 400 | upright | robotoslab/RobotoSlab[wght].ttf | 
+Roboto Slab | SemiBold | 600 | upright | robotoslab/RobotoSlab[wght].ttf | wght=600
+Roboto Slab | Thin | 100 | upright | robotoslab/RobotoSlab[wght].ttf | wght=100
+Roboto | Black Italic | 900 | italic | roboto/Roboto-Italic[wdth,wght].ttf | wght=900,wdth=100
+Roboto | Black | 900 | upright | roboto/Roboto[wdth,wght].ttf | wght=900,wdth=100
+Roboto | Bold Italic | 700 | italic | roboto/Roboto-Italic[wdth,wght].ttf | wght=700,wdth=100
+Roboto | Bold | 700 | upright | roboto/Roboto[wdth,wght].ttf | wght=700,wdth=100
+Roboto | Condensed Black Italic | 900 | italic | roboto/Roboto-Italic[wdth,wght].ttf | wght=900,wdth=75
+Roboto | Condensed Black | 900 | upright | roboto/Roboto[wdth,wght].ttf | wght=900,wdth=75
+Roboto | Condensed Bold Italic | 700 | italic | roboto/Roboto-Italic[wdth,wght].ttf | wght=700,wdth=75
+Roboto | Condensed Bold | 700 | upright | roboto/Roboto[wdth,wght].ttf | wght=700,wdth=75
+Roboto | Condensed ExtraBold Italic | 800 | italic | roboto/Roboto-Italic[wdth,wght].ttf | wght=800,wdth=75
+Roboto | Condensed ExtraBold | 800 | upright | roboto/Roboto[wdth,wght].ttf | wght=800,wdth=75
+Roboto | Condensed ExtraLight Italic | 200 | italic | roboto/Roboto-Italic[wdth,wght].ttf | wght=200,wdth=75
+Roboto | Condensed ExtraLight | 200 | upright | roboto/Roboto[wdth,wght].ttf | wght=200,wdth=75
+Roboto | Condensed Italic | 400 | italic | roboto/Roboto-Italic[wdth,wght].ttf | wght=400,wdth=75
+Roboto | Condensed Light Italic | 300 | italic | roboto/Roboto-Italic[wdth,wght].ttf | wght=300,wdth=75
+Roboto | Condensed Light | 300 | upright | roboto/Roboto[wdth,wght].ttf | wght=300,wdth=75
+Roboto | Condensed Medium Italic | 500 | italic | roboto/Roboto-Italic[wdth,wght].ttf | wght=500,wdth=75
+Roboto | Condensed Medium | 500 | upright | roboto/Roboto[wdth,wght].ttf | wght=500,wdth=75
+Roboto | Condensed Regular | 400 | upright | roboto/Roboto[wdth,wght].ttf | wght=400,wdth=75
+Roboto | Condensed SemiBold Italic | 600 | italic | roboto/Roboto-Italic[wdth,wght].ttf | wght=600,wdth=75
+Roboto | Condensed SemiBold | 600 | upright | roboto/Roboto[wdth,wght].ttf | wght=600,wdth=75
+Roboto | Condensed Thin Italic | 100 | italic | roboto/Roboto-Italic[wdth,wght].ttf | wght=100,wdth=75
+Roboto | Condensed Thin | 100 | upright | roboto/Roboto[wdth,wght].ttf | wght=100,wdth=75
+Roboto | ExtraBold Italic | 800 | italic | roboto/Roboto-Italic[wdth,wght].ttf | wght=800,wdth=100
+Roboto | ExtraBold | 800 | upright | roboto/Roboto[wdth,wght].ttf | wght=800,wdth=100
+Roboto | ExtraLight Italic | 200 | italic | roboto/Roboto-Italic[wdth,wght].ttf | wght=200,wdth=100
+Roboto | ExtraLight | 200 | upright | roboto/Roboto[wdth,wght].ttf | wght=200,wdth=100
+Roboto | Italic | 400 | italic | roboto/Roboto-Italic[wdth,wght].ttf | 
+Roboto | Light Italic | 300 | italic | roboto/Roboto-Italic[wdth,wght].ttf | wght=300,wdth=100
+Roboto | Light | 300 | upright | roboto/Roboto[wdth,wght].ttf | wght=300,wdth=100
+Roboto | Medium Italic | 500 | italic | roboto/Roboto-Italic[wdth,wght].ttf | wght=500,wdth=100
+Roboto | Medium | 500 | upright | roboto/Roboto[wdth,wght].ttf | wght=500,wdth=100
+Roboto | Regular | 400 | upright | roboto/Roboto[wdth,wght].ttf | 
+Roboto | SemiBold Italic | 600 | italic | roboto/Roboto-Italic[wdth,wght].ttf | wght=600,wdth=100
+Roboto | SemiBold | 600 | upright | roboto/Roboto[wdth,wght].ttf | wght=600,wdth=100
+Roboto | Thin Italic | 100 | italic | roboto/Roboto-Italic[wdth,wght].ttf | wght=100,wdth=100
+Roboto | Thin | 100 | upright | roboto/Roboto[wdth,wght].ttf | wght=100,wdth=100
+Rochester | Regular | 400 | upright | rochester/Rochester-Regular.ttf | 
+Rock Salt | Regular | 400 | upright | rocksalt/RockSalt-Regular.ttf | 
+Ropa Sans | Italic | 400 | italic | ropasans/RopaSans-Italic.ttf | 
+Ropa Sans | Regular | 400 | upright | ropasans/RopaSans-Regular.ttf | 
+Rosarivo | Italic | 400 | italic | rosarivo/Rosarivo-Italic.ttf | 
+Rosarivo | Regular | 400 | upright | rosarivo/Rosarivo-Regular.ttf | 
+Rouge Script | Regular | 400 | upright | rougescript/RougeScript-Regular.ttf | 
+Rubik Bubbles | Regular | 400 | upright | rubikbubbles/RubikBubbles-Regular.ttf | 
+Rubik Mono One | Regular | 400 | upright | rubikmonoone/RubikMonoOne-Regular.ttf | 
+Rubik | Black Italic | 900 | italic | rubik/Rubik-Italic[wght].ttf | wght=900
+Rubik | Black | 900 | upright | rubik/Rubik[wght].ttf | wght=900
+Rubik | Bold Italic | 700 | italic | rubik/Rubik-Italic[wght].ttf | wght=700
+Rubik | Bold | 700 | upright | rubik/Rubik[wght].ttf | wght=700
+Rubik | ExtraBold Italic | 800 | italic | rubik/Rubik-Italic[wght].ttf | wght=800
+Rubik | ExtraBold | 800 | upright | rubik/Rubik[wght].ttf | wght=800
+Rubik | Italic | 400 | italic | rubik/Rubik-Italic[wght].ttf | wght=400
+Rubik | Light Italic | 300 | italic | rubik/Rubik-Italic[wght].ttf | 
+Rubik | Light | 300 | upright | rubik/Rubik[wght].ttf | 
+Rubik | Medium Italic | 500 | italic | rubik/Rubik-Italic[wght].ttf | wght=500
+Rubik | Medium | 500 | upright | rubik/Rubik[wght].ttf | wght=500
+Rubik | Regular | 400 | upright | rubik/Rubik[wght].ttf | wght=400
+Rubik | SemiBold Italic | 600 | italic | rubik/Rubik-Italic[wght].ttf | wght=600
+Rubik | SemiBold | 600 | upright | rubik/Rubik[wght].ttf | wght=600
+Ruda | Black | 900 | upright | ruda/Ruda[wght].ttf | wght=900
+Ruda | Bold | 700 | upright | ruda/Ruda[wght].ttf | wght=700
+Ruda | ExtraBold | 800 | upright | ruda/Ruda[wght].ttf | wght=800
+Ruda | Medium | 500 | upright | ruda/Ruda[wght].ttf | wght=500
+Ruda | Regular | 400 | upright | ruda/Ruda[wght].ttf | 
+Ruda | SemiBold | 600 | upright | ruda/Ruda[wght].ttf | wght=600
+Rufina | Bold | 700 | upright | rufina/Rufina-Bold.ttf | 
+Rufina | Regular | 400 | upright | rufina/Rufina-Regular.ttf | 
+Ruluko | Regular | 400 | upright | ruluko/Ruluko-Regular.ttf | 
+Ruslan Display | Regular | 400 | upright | ruslandisplay/RuslanDisplay-Regular.ttf | 
+Russo One | Regular | 400 | upright | russoone/RussoOne-Regular.ttf | 
+Ruthie | Regular | 400 | upright | ruthie/Ruthie-Regular.ttf | 
+Rye | Regular | 400 | upright | rye/Rye-Regular.ttf | 
+SUSE | Black Italic | 900 | italic | suse/SUSE-Italic[wght].ttf | wght=900
+SUSE | Black | 900 | upright | suse/SUSE[wght].ttf | wght=900
+SUSE | Bold Italic | 700 | italic | suse/SUSE-Italic[wght].ttf | wght=700
+SUSE | Bold | 700 | upright | suse/SUSE[wght].ttf | wght=700
+SUSE | ExtraBold Italic | 800 | italic | suse/SUSE-Italic[wght].ttf | wght=800
+SUSE | ExtraBold | 800 | upright | suse/SUSE[wght].ttf | wght=800
+SUSE | ExtraLight Italic | 200 | italic | suse/SUSE-Italic[wght].ttf | wght=200
+SUSE | ExtraLight | 200 | upright | suse/SUSE[wght].ttf | wght=200
+SUSE | Italic | 400 | italic | suse/SUSE-Italic[wght].ttf | wght=400
+SUSE | Light Italic | 300 | italic | suse/SUSE-Italic[wght].ttf | wght=300
+SUSE | Light | 300 | upright | suse/SUSE[wght].ttf | wght=300
+SUSE | Medium Italic | 500 | italic | suse/SUSE-Italic[wght].ttf | wght=500
+SUSE | Medium | 500 | upright | suse/SUSE[wght].ttf | wght=500
+SUSE | Regular | 400 | upright | suse/SUSE[wght].ttf | wght=400
+SUSE | SemiBold Italic | 600 | italic | suse/SUSE-Italic[wght].ttf | wght=600
+SUSE | SemiBold | 600 | upright | suse/SUSE[wght].ttf | wght=600
+SUSE | Thin Italic | 100 | italic | suse/SUSE-Italic[wght].ttf | 
+SUSE | Thin | 100 | upright | suse/SUSE[wght].ttf | 
+Sacramento | Regular | 400 | upright | sacramento/Sacramento-Regular.ttf | 
+Saira Condensed | Bold | 700 | upright | sairacondensed/SairaCondensed-Bold.ttf | 
+Saira Condensed | Regular | 400 | upright | sairacondensed/SairaCondensed-Regular.ttf | 
+Saira ExtraCondensed | Bold | 700 | upright | sairaextracondensed/SairaExtraCondensed-Bold.ttf | 
+Saira ExtraCondensed | Regular | 400 | upright | sairaextracondensed/SairaExtraCondensed-Regular.ttf | 
+Saira SemiCondensed | Bold | 700 | upright | sairasemicondensed/SairaSemiCondensed-Bold.ttf | 
+Saira SemiCondensed | Regular | 400 | upright | sairasemicondensed/SairaSemiCondensed-Regular.ttf | 
+Saira Stencil One | Regular | 400 | upright | sairastencilone/SairaStencilOne-Regular.ttf | 
+Saira | Black Italic | 900 | italic | saira/Saira-Italic[wdth,wght].ttf | wght=900,wdth=100
+Saira | Black | 900 | upright | saira/Saira[wdth,wght].ttf | wght=900,wdth=100
+Saira | Bold Italic | 700 | italic | saira/Saira-Italic[wdth,wght].ttf | wght=700,wdth=100
+Saira | Bold | 700 | upright | saira/Saira[wdth,wght].ttf | wght=700,wdth=100
+Saira | ExtraBold Italic | 800 | italic | saira/Saira-Italic[wdth,wght].ttf | wght=800,wdth=100
+Saira | ExtraBold | 800 | upright | saira/Saira[wdth,wght].ttf | wght=800,wdth=100
+Saira | ExtraLight Italic | 200 | italic | saira/Saira-Italic[wdth,wght].ttf | wght=200,wdth=100
+Saira | ExtraLight | 200 | upright | saira/Saira[wdth,wght].ttf | wght=200,wdth=100
+Saira | Italic | 400 | italic | saira/Saira-Italic[wdth,wght].ttf | wght=400,wdth=100
+Saira | Light Italic | 300 | italic | saira/Saira-Italic[wdth,wght].ttf | wght=300,wdth=100
+Saira | Light | 300 | upright | saira/Saira[wdth,wght].ttf | wght=300,wdth=100
+Saira | Medium Italic | 500 | italic | saira/Saira-Italic[wdth,wght].ttf | wght=500,wdth=100
+Saira | Medium | 500 | upright | saira/Saira[wdth,wght].ttf | wght=500,wdth=100
+Saira | Regular | 400 | upright | saira/Saira[wdth,wght].ttf | wght=400,wdth=100
+Saira | SemiBold Italic | 600 | italic | saira/Saira-Italic[wdth,wght].ttf | wght=600,wdth=100
+Saira | SemiBold | 600 | upright | saira/Saira[wdth,wght].ttf | wght=600,wdth=100
+Saira | Thin Italic | 100 | italic | saira/Saira-Italic[wdth,wght].ttf | 
+Saira | Thin | 100 | upright | saira/Saira[wdth,wght].ttf | 
+Sancreek | Regular | 400 | upright | sancreek/Sancreek-Regular.ttf | 
+Sassy Frass | Regular | 400 | upright | sassyfrass/SassyFrass-Regular.ttf | 
+Satisfy | Regular | 400 | upright | satisfy/Satisfy-Regular.ttf | 
+Schibsted Grotesk | Black Italic | 900 | italic | schibstedgrotesk/SchibstedGrotesk-Italic[wght].ttf | wght=900
+Schibsted Grotesk | Black | 900 | upright | schibstedgrotesk/SchibstedGrotesk[wght].ttf | wght=900
+Schibsted Grotesk | Bold Italic | 700 | italic | schibstedgrotesk/SchibstedGrotesk-Italic[wght].ttf | wght=700
+Schibsted Grotesk | Bold | 700 | upright | schibstedgrotesk/SchibstedGrotesk[wght].ttf | wght=700
+Schibsted Grotesk | ExtraBold Italic | 800 | italic | schibstedgrotesk/SchibstedGrotesk-Italic[wght].ttf | wght=800
+Schibsted Grotesk | ExtraBold | 800 | upright | schibstedgrotesk/SchibstedGrotesk[wght].ttf | wght=800
+Schibsted Grotesk | Italic | 400 | italic | schibstedgrotesk/SchibstedGrotesk-Italic[wght].ttf | 
+Schibsted Grotesk | Medium Italic | 500 | italic | schibstedgrotesk/SchibstedGrotesk-Italic[wght].ttf | wght=500
+Schibsted Grotesk | Medium | 500 | upright | schibstedgrotesk/SchibstedGrotesk[wght].ttf | wght=500
+Schibsted Grotesk | Regular | 400 | upright | schibstedgrotesk/SchibstedGrotesk[wght].ttf | 
+Schibsted Grotesk | SemiBold Italic | 600 | italic | schibstedgrotesk/SchibstedGrotesk-Italic[wght].ttf | wght=600
+Schibsted Grotesk | SemiBold | 600 | upright | schibstedgrotesk/SchibstedGrotesk[wght].ttf | wght=600
+Schoolbell | Regular | 400 | upright | schoolbell/Schoolbell-Regular.ttf | 
+Seaweed Script | Regular | 400 | upright | seaweedscript/SeaweedScript-Regular.ttf | 
+Sedgwick Ave Display | Regular | 400 | upright | sedgwickavedisplay/SedgwickAveDisplay-Regular.ttf | 
+Sedgwick Ave | Regular | 400 | upright | sedgwickave/SedgwickAve-Regular.ttf | 
+Sen | Bold | 700 | upright | sen/Sen[wght].ttf | wght=700
+Sen | ExtraBold | 800 | upright | sen/Sen[wght].ttf | wght=800
+Sen | Medium | 500 | upright | sen/Sen[wght].ttf | wght=500
+Sen | Regular | 400 | upright | sen/Sen[wght].ttf | 
+Sen | SemiBold | 600 | upright | sen/Sen[wght].ttf | wght=600
+Sevillana | Regular | 400 | upright | sevillana/Sevillana-Regular.ttf | 
+Shadows Into Light | Regular | 400 | upright | shadowsintolight/ShadowsIntoLight.ttf | 
+Shalimar | Regular | 400 | upright | shalimar/Shalimar-Regular.ttf | 
+Shanti | Regular | 400 | upright | shanti/Shanti-Regular.ttf | 
+Share Tech Mono | Regular | 400 | upright | sharetechmono/ShareTechMono-Regular.ttf | 
+Share Tech | Regular | 400 | upright | sharetech/ShareTech-Regular.ttf | 
+Short Stack | Regular | 400 | upright | shortstack/ShortStack-Regular.ttf | 
+Shrikhand | Regular | 400 | upright | shrikhand/Shrikhand-Regular.ttf | 
+Sigmar One | Regular | 400 | upright | sigmarone/SigmarOne-Regular.ttf | 
+Signika | Bold | 700 | upright | signika/Signika[GRAD,wght].ttf | wght=700,GRAD=0
+Signika | Light | 300 | upright | signika/Signika[GRAD,wght].ttf | 
+Signika | Medium | 500 | upright | signika/Signika[GRAD,wght].ttf | wght=500,GRAD=0
+Signika | Regular | 400 | upright | signika/Signika[GRAD,wght].ttf | wght=400,GRAD=0
+Signika | SemiBold | 600 | upright | signika/Signika[GRAD,wght].ttf | wght=600,GRAD=0
+Silkscreen | Bold | 700 | upright | silkscreen/Silkscreen-Bold.ttf | 
+Silkscreen | Regular | 400 | upright | silkscreen/Silkscreen-Regular.ttf | 
+Sintony | Bold | 700 | upright | sintony/Sintony-Bold.ttf | 
+Sintony | Regular | 400 | upright | sintony/Sintony-Regular.ttf | 
+Six Caps | Regular | 400 | upright | sixcaps/SixCaps.ttf | 
+Slabo 27px | Regular | 400 | upright | slabo27px/Slabo27px-Regular.ttf | 
+Smokum | Regular | 400 | upright | smokum/Smokum-Regular.ttf | 
+Smooch Sans | Black | 900 | upright | smoochsans/SmoochSans[wght].ttf | wght=900
+Smooch Sans | Bold | 700 | upright | smoochsans/SmoochSans[wght].ttf | wght=700
+Smooch Sans | ExtraBold | 800 | upright | smoochsans/SmoochSans[wght].ttf | wght=800
+Smooch Sans | ExtraLight | 200 | upright | smoochsans/SmoochSans[wght].ttf | wght=200
+Smooch Sans | Light | 300 | upright | smoochsans/SmoochSans[wght].ttf | wght=300
+Smooch Sans | Medium | 500 | upright | smoochsans/SmoochSans[wght].ttf | wght=500
+Smooch Sans | Regular | 400 | upright | smoochsans/SmoochSans[wght].ttf | wght=400
+Smooch Sans | SemiBold | 600 | upright | smoochsans/SmoochSans[wght].ttf | wght=600
+Smooch Sans | Thin | 100 | upright | smoochsans/SmoochSans[wght].ttf | 
+Snippet | Regular | 400 | upright | snippet/Snippet.ttf | 
+Sofia Sans | Black Italic | 900 | italic | sofiasans/SofiaSans-Italic[wght].ttf | wght=900
+Sofia Sans | Black | 900 | upright | sofiasans/SofiaSans[wght].ttf | wght=900
+Sofia Sans | Bold Italic | 700 | italic | sofiasans/SofiaSans-Italic[wght].ttf | wght=700
+Sofia Sans | Bold | 700 | upright | sofiasans/SofiaSans[wght].ttf | wght=700
+Sofia Sans | ExtraBold Italic | 800 | italic | sofiasans/SofiaSans-Italic[wght].ttf | wght=800
+Sofia Sans | ExtraBold | 800 | upright | sofiasans/SofiaSans[wght].ttf | wght=800
+Sofia Sans | ExtraLight Italic | 200 | italic | sofiasans/SofiaSans-Italic[wght].ttf | wght=200
+Sofia Sans | ExtraLight | 200 | upright | sofiasans/SofiaSans[wght].ttf | wght=200
+Sofia Sans | Italic | 400 | italic | sofiasans/SofiaSans-Italic[wght].ttf | 
+Sofia Sans | Light Italic | 300 | italic | sofiasans/SofiaSans-Italic[wght].ttf | wght=300
+Sofia Sans | Light | 300 | upright | sofiasans/SofiaSans[wght].ttf | wght=300
+Sofia Sans | Medium Italic | 500 | italic | sofiasans/SofiaSans-Italic[wght].ttf | wght=500
+Sofia Sans | Medium | 500 | upright | sofiasans/SofiaSans[wght].ttf | wght=500
+Sofia Sans | Regular | 400 | upright | sofiasans/SofiaSans[wght].ttf | 
+Sofia Sans | SemiBold Italic | 600 | italic | sofiasans/SofiaSans-Italic[wght].ttf | wght=600
+Sofia Sans | SemiBold | 600 | upright | sofiasans/SofiaSans[wght].ttf | wght=600
+Sofia Sans | Thin Italic | 100 | italic | sofiasans/SofiaSans-Italic[wght].ttf | wght=100
+Sofia Sans | Thin | 100 | upright | sofiasans/SofiaSans[wght].ttf | wght=100
+Sofia | Regular | 400 | upright | sofia/Sofia-Regular.ttf | 
+Sometype Mono | Bold Italic | 700 | italic | sometypemono/SometypeMono-Italic[wght].ttf | wght=700
+Sometype Mono | Bold | 700 | upright | sometypemono/SometypeMono[wght].ttf | wght=700
+Sometype Mono | Italic | 400 | italic | sometypemono/SometypeMono-Italic[wght].ttf | 
+Sometype Mono | Medium Italic | 500 | italic | sometypemono/SometypeMono-Italic[wght].ttf | wght=500
+Sometype Mono | Medium | 500 | upright | sometypemono/SometypeMono[wght].ttf | wght=500
+Sometype Mono | Regular | 400 | upright | sometypemono/SometypeMono[wght].ttf | 
+Sometype Mono | SemiBold Italic | 600 | italic | sometypemono/SometypeMono-Italic[wght].ttf | wght=600
+Sometype Mono | SemiBold | 600 | upright | sometypemono/SometypeMono[wght].ttf | wght=600
+Sora | Bold | 700 | upright | sora/Sora[wght].ttf | wght=700
+Sora | ExtraBold | 800 | upright | sora/Sora[wght].ttf | wght=800
+Sora | ExtraLight | 200 | upright | sora/Sora[wght].ttf | wght=200
+Sora | Light | 300 | upright | sora/Sora[wght].ttf | wght=300
+Sora | Regular | 400 | upright | sora/Sora[wght].ttf | 
+Sora | SemiBold | 600 | upright | sora/Sora[wght].ttf | wght=600
+Sora | Thin | 100 | upright | sora/Sora[wght].ttf | wght=100
+Sorts Mill Goudy | Italic | 400 | italic | sortsmillgoudy/SortsMillGoudy-Italic.ttf | 
+Sorts Mill Goudy | Regular | 400 | upright | sortsmillgoudy/SortsMillGoudy-Regular.ttf | 
+Source Code Pro | Black Italic | 900 | italic | sourcecodepro/SourceCodePro-Italic[wght].ttf | wght=900
+Source Code Pro | Black | 900 | upright | sourcecodepro/SourceCodePro[wght].ttf | wght=900
+Source Code Pro | Bold Italic | 700 | italic | sourcecodepro/SourceCodePro-Italic[wght].ttf | wght=700
+Source Code Pro | Bold | 700 | upright | sourcecodepro/SourceCodePro[wght].ttf | wght=700
+Source Code Pro | ExtraBold Italic | 800 | italic | sourcecodepro/SourceCodePro-Italic[wght].ttf | wght=800
+Source Code Pro | ExtraBold | 800 | upright | sourcecodepro/SourceCodePro[wght].ttf | wght=800
+Source Code Pro | ExtraLight Italic | 200 | italic | sourcecodepro/SourceCodePro-Italic[wght].ttf | 
+Source Code Pro | ExtraLight | 200 | upright | sourcecodepro/SourceCodePro[wght].ttf | 
+Source Code Pro | Italic | 400 | italic | sourcecodepro/SourceCodePro-Italic[wght].ttf | wght=400
+Source Code Pro | Light Italic | 300 | italic | sourcecodepro/SourceCodePro-Italic[wght].ttf | wght=300
+Source Code Pro | Light | 300 | upright | sourcecodepro/SourceCodePro[wght].ttf | wght=300
+Source Code Pro | Medium Italic | 500 | italic | sourcecodepro/SourceCodePro-Italic[wght].ttf | wght=500
+Source Code Pro | Medium | 500 | upright | sourcecodepro/SourceCodePro[wght].ttf | wght=500
+Source Code Pro | Regular | 400 | upright | sourcecodepro/SourceCodePro[wght].ttf | wght=400
+Source Code Pro | SemiBold Italic | 600 | italic | sourcecodepro/SourceCodePro-Italic[wght].ttf | wght=600
+Source Code Pro | SemiBold | 600 | upright | sourcecodepro/SourceCodePro[wght].ttf | wght=600
+Source Sans 3 | Black Italic | 900 | italic | sourcesans3/SourceSans3-Italic[wght].ttf | wght=900
+Source Sans 3 | Black | 900 | upright | sourcesans3/SourceSans3[wght].ttf | wght=900
+Source Sans 3 | Bold Italic | 700 | italic | sourcesans3/SourceSans3-Italic[wght].ttf | wght=700
+Source Sans 3 | Bold | 700 | upright | sourcesans3/SourceSans3[wght].ttf | wght=700
+Source Sans 3 | ExtraBold Italic | 800 | italic | sourcesans3/SourceSans3-Italic[wght].ttf | wght=800
+Source Sans 3 | ExtraBold | 800 | upright | sourcesans3/SourceSans3[wght].ttf | wght=800
+Source Sans 3 | ExtraLight Italic | 200 | italic | sourcesans3/SourceSans3-Italic[wght].ttf | 
+Source Sans 3 | ExtraLight | 200 | upright | sourcesans3/SourceSans3[wght].ttf | 
+Source Sans 3 | Italic | 400 | italic | sourcesans3/SourceSans3-Italic[wght].ttf | wght=400
+Source Sans 3 | Light Italic | 300 | italic | sourcesans3/SourceSans3-Italic[wght].ttf | wght=300
+Source Sans 3 | Light | 300 | upright | sourcesans3/SourceSans3[wght].ttf | wght=300
+Source Sans 3 | Medium Italic | 500 | italic | sourcesans3/SourceSans3-Italic[wght].ttf | wght=500
+Source Sans 3 | Medium | 500 | upright | sourcesans3/SourceSans3[wght].ttf | wght=500
+Source Sans 3 | Regular | 400 | upright | sourcesans3/SourceSans3[wght].ttf | wght=400
+Source Sans 3 | SemiBold Italic | 600 | italic | sourcesans3/SourceSans3-Italic[wght].ttf | wght=600
+Source Sans 3 | SemiBold | 600 | upright | sourcesans3/SourceSans3[wght].ttf | wght=600
+Space Grotesk | Bold | 700 | upright | spacegrotesk/SpaceGrotesk[wght].ttf | wght=700
+Space Grotesk | Light | 300 | upright | spacegrotesk/SpaceGrotesk[wght].ttf | 
+Space Grotesk | Medium | 500 | upright | spacegrotesk/SpaceGrotesk[wght].ttf | wght=500
+Space Grotesk | Regular | 400 | upright | spacegrotesk/SpaceGrotesk[wght].ttf | wght=400
+Space Mono | Bold Italic | 700 | italic | spacemono/SpaceMono-BoldItalic.ttf | 
+Space Mono | Bold | 700 | upright | spacemono/SpaceMono-Bold.ttf | 
+Space Mono | Italic | 400 | italic | spacemono/SpaceMono-Italic.ttf | 
+Space Mono | Regular | 400 | upright | spacemono/SpaceMono-Regular.ttf | 
+Special Elite | Regular | 400 | upright | specialelite/SpecialElite-Regular.ttf | 
+Special Gothic Condensed One | Regular | 400 | upright | specialgothiccondensedone/SpecialGothicCondensedOne-Regular.ttf | 
+Special Gothic Expanded One | Regular | 400 | upright | specialgothicexpandedone/SpecialGothicExpandedOne-Regular.ttf | 
+Special Gothic | Bold | 700 | upright | specialgothic/SpecialGothic[wdth,wght].ttf | wght=700,wdth=100
+Special Gothic | Medium | 500 | upright | specialgothic/SpecialGothic[wdth,wght].ttf | wght=500,wdth=100
+Special Gothic | Regular | 400 | upright | specialgothic/SpecialGothic[wdth,wght].ttf | 
+Special Gothic | SemiBold | 600 | upright | specialgothic/SpecialGothic[wdth,wght].ttf | wght=600,wdth=100
+Spinnaker | Regular | 400 | upright | spinnaker/Spinnaker-Regular.ttf | 
+Spline Sans Mono | Bold Italic | 700 | italic | splinesansmono/SplineSansMono-Italic[wght].ttf | wght=700
+Spline Sans Mono | Bold | 700 | upright | splinesansmono/SplineSansMono[wght].ttf | wght=700
+Spline Sans Mono | Italic | 400 | italic | splinesansmono/SplineSansMono-Italic[wght].ttf | 
+Spline Sans Mono | Light Italic | 300 | italic | splinesansmono/SplineSansMono-Italic[wght].ttf | wght=300
+Spline Sans Mono | Light | 300 | upright | splinesansmono/SplineSansMono[wght].ttf | wght=300
+Spline Sans Mono | Medium Italic | 500 | italic | splinesansmono/SplineSansMono-Italic[wght].ttf | wght=500
+Spline Sans Mono | Medium | 500 | upright | splinesansmono/SplineSansMono[wght].ttf | wght=500
+Spline Sans Mono | Regular | 400 | upright | splinesansmono/SplineSansMono[wght].ttf | 
+Spline Sans Mono | SemiBold Italic | 600 | italic | splinesansmono/SplineSansMono-Italic[wght].ttf | wght=600
+Spline Sans Mono | SemiBold | 600 | upright | splinesansmono/SplineSansMono[wght].ttf | wght=600
+Squada One | Regular | 400 | upright | squadaone/SquadaOne-Regular.ttf | 
+Staatliches | Regular | 400 | upright | staatliches/Staatliches-Regular.ttf | 
+Stack Sans Headline | Bold | 700 | upright | stacksansheadline/StackSansHeadline[wght].ttf | wght=700
+Stack Sans Headline | ExtraLight | 200 | upright | stacksansheadline/StackSansHeadline[wght].ttf | 
+Stack Sans Headline | Light | 300 | upright | stacksansheadline/StackSansHeadline[wght].ttf | wght=300
+Stack Sans Headline | Medium | 500 | upright | stacksansheadline/StackSansHeadline[wght].ttf | wght=500
+Stack Sans Headline | Regular | 400 | upright | stacksansheadline/StackSansHeadline[wght].ttf | wght=400
+Stack Sans Headline | SemiBold | 600 | upright | stacksansheadline/StackSansHeadline[wght].ttf | wght=600
+Stack Sans Text | Bold | 700 | upright | stacksanstext/StackSansText[wght].ttf | wght=700
+Stack Sans Text | ExtraLight | 200 | upright | stacksanstext/StackSansText[wght].ttf | 
+Stack Sans Text | Light | 300 | upright | stacksanstext/StackSansText[wght].ttf | wght=300
+Stack Sans Text | Medium | 500 | upright | stacksanstext/StackSansText[wght].ttf | wght=500
+Stack Sans Text | Regular | 400 | upright | stacksanstext/StackSansText[wght].ttf | wght=400
+Stack Sans Text | SemiBold | 600 | upright | stacksanstext/StackSansText[wght].ttf | wght=600
+Stalemate | Regular | 400 | upright | stalemate/Stalemate-Regular.ttf | 
+Stalinist One | Regular | 400 | upright | stalinistone/StalinistOne-Regular.ttf | 
+Stardos Stencil | Bold | 700 | upright | stardosstencil/StardosStencil-Bold.ttf | 
+Stardos Stencil | Regular | 400 | upright | stardosstencil/StardosStencil-Regular.ttf | 
+Stint Ultra Condensed | Regular | 400 | upright | stintultracondensed/StintUltraCondensed-Regular.ttf | 
+Stoke | Regular | 400 | upright | stoke/Stoke-Regular.ttf | 
+Strait | Regular | 400 | upright | strait/Strait-Regular.ttf | 
+Sue Ellen Francisco | Regular | 400 | upright | sueellenfrancisco/SueEllenFrancisco-Regular.ttf | 
+Swanky and Moo Moo | Regular | 400 | upright | swankyandmoomoo/SwankyandMooMoo.ttf | 
+Syncopate | Bold | 700 | upright | syncopate/Syncopate-Bold.ttf | 
+Syncopate | Regular | 400 | upright | syncopate/Syncopate-Regular.ttf | 
+Syne Mono | Regular | 400 | upright | synemono/SyneMono-Regular.ttf | 
+Syne | Bold | 700 | upright | syne/Syne[wght].ttf | wght=700
+Syne | ExtraBold | 800 | upright | syne/Syne[wght].ttf | wght=800
+Syne | Medium | 500 | upright | syne/Syne[wght].ttf | wght=500
+Syne | Regular | 400 | upright | syne/Syne[wght].ttf | 
+Syne | SemiBold | 600 | upright | syne/Syne[wght].ttf | wght=600
+Tangerine | Bold | 700 | upright | tangerine/Tangerine-Bold.ttf | 
+Tangerine | Regular | 400 | upright | tangerine/Tangerine-Regular.ttf | 
+Tauri | Regular | 400 | upright | tauri/Tauri-Regular.ttf | 
+TeX Gyre Adventor | Bold Italic | 700 | italic | texgyreadventor/texgyreadventor-bolditalic.otf | 
+TeX Gyre Adventor | Bold | 700 | upright | texgyreadventor/texgyreadventor-bold.otf | 
+TeX Gyre Adventor | Italic | 400 | italic | texgyreadventor/texgyreadventor-italic.otf | 
+TeX Gyre Adventor | Regular | 400 | upright | texgyreadventor/texgyreadventor-regular.otf | 
+TeX Gyre Heros Cn | Bold Italic | 700 | italic | texgyreheroscn/texgyreheroscn-bolditalic.otf | 
+TeX Gyre Heros Cn | Bold | 700 | upright | texgyreheroscn/texgyreheroscn-bold.otf | 
+TeX Gyre Heros Cn | Italic | 400 | italic | texgyreheroscn/texgyreheroscn-italic.otf | 
+TeX Gyre Heros Cn | Regular | 400 | upright | texgyreheroscn/texgyreheroscn-regular.otf | 
+TeX Gyre Heros | Bold Italic | 700 | italic | texgyreheros/texgyreheros-bolditalic.otf | 
+TeX Gyre Heros | Bold | 700 | upright | texgyreheros/texgyreheros-bold.otf | 
+TeX Gyre Heros | Italic | 400 | italic | texgyreheros/texgyreheros-italic.otf | 
+TeX Gyre Heros | Regular | 400 | upright | texgyreheros/texgyreheros-regular.otf | 
+Teko | Bold | 700 | upright | teko/Teko[wght].ttf | wght=700
+Teko | Light | 300 | upright | teko/Teko[wght].ttf | 
+Teko | Medium | 500 | upright | teko/Teko[wght].ttf | wght=500
+Teko | Regular | 400 | upright | teko/Teko[wght].ttf | wght=400
+Teko | SemiBold | 600 | upright | teko/Teko[wght].ttf | wght=600
+Telex | Regular | 400 | upright | telex/Telex-Regular.ttf | 
+Tenor Sans | Regular | 400 | upright | tenorsans/TenorSans-Regular.ttf | 
+TikTok Sans | Black Italic | 900 | italic | tiktoksans/TikTokSans[opsz,slnt,wdth,wght].ttf | opsz=36,wdth=100,wght=900,slnt=-6
+TikTok Sans | Black | 900 | upright | tiktoksans/TikTokSans[opsz,slnt,wdth,wght].ttf | opsz=36,wdth=100,wght=900,slnt=0
+TikTok Sans | Bold Italic | 700 | italic | tiktoksans/TikTokSans[opsz,slnt,wdth,wght].ttf | opsz=36,wdth=100,wght=700,slnt=-6
+TikTok Sans | Bold | 700 | upright | tiktoksans/TikTokSans[opsz,slnt,wdth,wght].ttf | opsz=36,wdth=100,wght=700,slnt=0
+TikTok Sans | ExtraBold Italic | 800 | italic | tiktoksans/TikTokSans[opsz,slnt,wdth,wght].ttf | opsz=36,wdth=100,wght=800,slnt=-6
+TikTok Sans | ExtraBold | 800 | upright | tiktoksans/TikTokSans[opsz,slnt,wdth,wght].ttf | opsz=36,wdth=100,wght=800,slnt=0
+TikTok Sans | Italic | 400 | italic | tiktoksans/TikTokSans[opsz,slnt,wdth,wght].ttf | opsz=36,wdth=100,wght=400,slnt=-6
+TikTok Sans | Light Italic | 300 | italic | tiktoksans/TikTokSans[opsz,slnt,wdth,wght].ttf | opsz=36,wdth=100,wght=300,slnt=-6
+TikTok Sans | Light | 300 | upright | tiktoksans/TikTokSans[opsz,slnt,wdth,wght].ttf | 
+TikTok Sans | Medium Italic | 500 | italic | tiktoksans/TikTokSans[opsz,slnt,wdth,wght].ttf | opsz=36,wdth=100,wght=500,slnt=-6
+TikTok Sans | Medium | 500 | upright | tiktoksans/TikTokSans[opsz,slnt,wdth,wght].ttf | opsz=36,wdth=100,wght=500,slnt=0
+TikTok Sans | Regular | 400 | upright | tiktoksans/TikTokSans[opsz,slnt,wdth,wght].ttf | opsz=36,wdth=100,wght=400,slnt=0
+TikTok Sans | SemiBold Italic | 600 | italic | tiktoksans/TikTokSans[opsz,slnt,wdth,wght].ttf | opsz=36,wdth=100,wght=600,slnt=-6
+TikTok Sans | SemiBold | 600 | upright | tiktoksans/TikTokSans[opsz,slnt,wdth,wght].ttf | opsz=36,wdth=100,wght=600,slnt=0
+Tilt Warp | Regular | 400 | upright | tiltwarp/TiltWarp[XROT,YROT].ttf | 
+Titan One | Regular | 400 | upright | titanone/TitanOne-Regular.ttf | 
+Titillium Web | Bold Italic | 700 | italic | titilliumweb/TitilliumWeb-BoldItalic.ttf | 
+Titillium Web | Bold | 700 | upright | titilliumweb/TitilliumWeb-Bold.ttf | 
+Titillium Web | Italic | 400 | italic | titilliumweb/TitilliumWeb-Italic.ttf | 
+Titillium Web | Regular | 400 | upright | titilliumweb/TitilliumWeb-Regular.ttf | 
+Tomorrow | Bold Italic | 700 | italic | tomorrow/Tomorrow-BoldItalic.ttf | 
+Tomorrow | Bold | 700 | upright | tomorrow/Tomorrow-Bold.ttf | 
+Tomorrow | Italic | 400 | italic | tomorrow/Tomorrow-Italic.ttf | 
+Tomorrow | Regular | 400 | upright | tomorrow/Tomorrow-Regular.ttf | 
+Trocchi | Regular | 400 | upright | trocchi/Trocchi-Regular.ttf | 
+Trykker | Regular | 400 | upright | trykker/Trykker-Regular.ttf | 
+Tulpen One | Regular | 400 | upright | tulpenone/TulpenOne-Regular.ttf | 
+Turret Road | Bold | 700 | upright | turretroad/TurretRoad-Bold.ttf | 
+Turret Road | Regular | 400 | upright | turretroad/TurretRoad-Regular.ttf | 
+Ultra | Regular | 400 | upright | ultra/Ultra-Regular.ttf | 
+Unbounded | Black | 900 | upright | unbounded/Unbounded[wght].ttf | wght=900
+Unbounded | Bold | 700 | upright | unbounded/Unbounded[wght].ttf | wght=700
+Unbounded | ExtraBold | 800 | upright | unbounded/Unbounded[wght].ttf | wght=800
+Unbounded | ExtraLight | 200 | upright | unbounded/Unbounded[wght].ttf | wght=200
+Unbounded | Light | 300 | upright | unbounded/Unbounded[wght].ttf | wght=300
+Unbounded | Medium | 500 | upright | unbounded/Unbounded[wght].ttf | wght=500
+Unbounded | Regular | 400 | upright | unbounded/Unbounded[wght].ttf | 
+Unbounded | SemiBold | 600 | upright | unbounded/Unbounded[wght].ttf | wght=600
+UnifrakturCook | Bold | 700 | upright | unifrakturcook/UnifrakturCook-Bold.ttf | 
+UnifrakturMaguntia | Book | 400 | upright | unifrakturmaguntia/UnifrakturMaguntia-Book.ttf | 
+Updock | Regular | 400 | upright | updock/Updock-Regular.ttf | 
+Urbanist | Black Italic | 900 | italic | urbanist/Urbanist-Italic[wght].ttf | wght=900
+Urbanist | Black | 900 | upright | urbanist/Urbanist[wght].ttf | wght=900
+Urbanist | Bold Italic | 700 | italic | urbanist/Urbanist-Italic[wght].ttf | wght=700
+Urbanist | Bold | 700 | upright | urbanist/Urbanist[wght].ttf | wght=700
+Urbanist | ExtraBold Italic | 800 | italic | urbanist/Urbanist-Italic[wght].ttf | wght=800
+Urbanist | ExtraBold | 800 | upright | urbanist/Urbanist[wght].ttf | wght=800
+Urbanist | ExtraLight Italic | 200 | italic | urbanist/Urbanist-Italic[wght].ttf | wght=200
+Urbanist | ExtraLight | 200 | upright | urbanist/Urbanist[wght].ttf | wght=200
+Urbanist | Italic | 400 | italic | urbanist/Urbanist-Italic[wght].ttf | 
+Urbanist | Light Italic | 300 | italic | urbanist/Urbanist-Italic[wght].ttf | wght=300
+Urbanist | Light | 300 | upright | urbanist/Urbanist[wght].ttf | wght=300
+Urbanist | Medium Italic | 500 | italic | urbanist/Urbanist-Italic[wght].ttf | wght=500
+Urbanist | Medium | 500 | upright | urbanist/Urbanist[wght].ttf | wght=500
+Urbanist | Regular | 400 | upright | urbanist/Urbanist[wght].ttf | 
+Urbanist | SemiBold Italic | 600 | italic | urbanist/Urbanist-Italic[wght].ttf | wght=600
+Urbanist | SemiBold | 600 | upright | urbanist/Urbanist[wght].ttf | wght=600
+Urbanist | Thin Italic | 100 | italic | urbanist/Urbanist-Italic[wght].ttf | wght=100
+Urbanist | Thin | 100 | upright | urbanist/Urbanist[wght].ttf | wght=100
+VT323 | Regular | 400 | upright | vt323/VT323-Regular.ttf | 
+Varela Round | Regular | 400 | upright | varelaround/VarelaRound-Regular.ttf | 
+Varela | Regular | 400 | upright | varela/Varela-Regular.ttf | 
+Vast Shadow | Regular | 400 | upright | vastshadow/VastShadow-Regular.ttf | 
+Vibur | Medium | 400 | upright | vibur/Vibur-Regular.ttf | 
+Vidaloka | Regular | 400 | upright | vidaloka/Vidaloka-Regular.ttf | 
+Viga | Regular | 400 | upright | viga/Viga-Regular.ttf | 
+Vollkorn | Black Italic | 900 | italic | vollkorn/Vollkorn-Italic[wght].ttf | wght=900
+Vollkorn | Black | 900 | upright | vollkorn/Vollkorn[wght].ttf | wght=900
+Vollkorn | Bold Italic | 700 | italic | vollkorn/Vollkorn-Italic[wght].ttf | wght=700
+Vollkorn | Bold | 700 | upright | vollkorn/Vollkorn[wght].ttf | wght=700
+Vollkorn | ExtraBold Italic | 800 | italic | vollkorn/Vollkorn-Italic[wght].ttf | wght=800
+Vollkorn | ExtraBold | 800 | upright | vollkorn/Vollkorn[wght].ttf | wght=800
+Vollkorn | Italic | 400 | italic | vollkorn/Vollkorn-Italic[wght].ttf | 
+Vollkorn | Medium Italic | 500 | italic | vollkorn/Vollkorn-Italic[wght].ttf | wght=500
+Vollkorn | Medium | 500 | upright | vollkorn/Vollkorn[wght].ttf | wght=500
+Vollkorn | Regular | 400 | upright | vollkorn/Vollkorn[wght].ttf | 
+Vollkorn | SemiBold Italic | 600 | italic | vollkorn/Vollkorn-Italic[wght].ttf | wght=600
+Vollkorn | SemiBold | 600 | upright | vollkorn/Vollkorn[wght].ttf | wght=600
+Waiting for the Sunrise | Regular | 300 | upright | waitingforthesunrise/WaitingfortheSunrise.ttf | 
+Wallpoet | Regular | 400 | upright | wallpoet/Wallpoet-Regular.ttf | 
+Wendy One | Regular | 400 | upright | wendyone/WendyOne-Regular.ttf | 
+Whisper | Regular | 400 | upright | whisper/Whisper-Regular.ttf | 
+Wix Madefor Display | Bold | 700 | upright | wixmadefordisplay/WixMadeforDisplay[wght].ttf | wght=700
+Wix Madefor Display | ExtraBold | 800 | upright | wixmadefordisplay/WixMadeforDisplay[wght].ttf | wght=800
+Wix Madefor Display | Medium | 500 | upright | wixmadefordisplay/WixMadeforDisplay[wght].ttf | wght=500
+Wix Madefor Display | Regular | 400 | upright | wixmadefordisplay/WixMadeforDisplay[wght].ttf | 
+Wix Madefor Display | SemiBold | 600 | upright | wixmadefordisplay/WixMadeforDisplay[wght].ttf | wght=600
+Wix Madefor Text | Bold Italic | 700 | italic | wixmadefortext/WixMadeforText-BoldItalic.ttf | 
+Wix Madefor Text | Bold Italic | 700 | italic | wixmadefortext/WixMadeforText-Italic[wght].ttf | wght=700
+Wix Madefor Text | Bold | 700 | upright | wixmadefortext/WixMadeforText-Bold.ttf | 
+Wix Madefor Text | Bold | 700 | upright | wixmadefortext/WixMadeforText[wght].ttf | wght=700
+Wix Madefor Text | ExtraBold Italic | 800 | italic | wixmadefortext/WixMadeforText-ExtraBoldItalic.ttf | 
+Wix Madefor Text | ExtraBold Italic | 800 | italic | wixmadefortext/WixMadeforText-Italic[wght].ttf | wght=800
+Wix Madefor Text | ExtraBold | 800 | upright | wixmadefortext/WixMadeforText-ExtraBold.ttf | 
+Wix Madefor Text | ExtraBold | 800 | upright | wixmadefortext/WixMadeforText[wght].ttf | wght=800
+Wix Madefor Text | Italic | 400 | italic | wixmadefortext/WixMadeforText-Italic.ttf | 
+Wix Madefor Text | Italic | 400 | italic | wixmadefortext/WixMadeforText-Italic[wght].ttf | 
+Wix Madefor Text | Medium Italic | 500 | italic | wixmadefortext/WixMadeforText-Italic[wght].ttf | wght=500
+Wix Madefor Text | Medium Italic | 500 | italic | wixmadefortext/WixMadeforText-MediumItalic.ttf | 
+Wix Madefor Text | Medium | 500 | upright | wixmadefortext/WixMadeforText-Medium.ttf | 
+Wix Madefor Text | Medium | 500 | upright | wixmadefortext/WixMadeforText[wght].ttf | wght=500
+Wix Madefor Text | Regular | 400 | upright | wixmadefortext/WixMadeforText-Regular.ttf | 
+Wix Madefor Text | Regular | 400 | upright | wixmadefortext/WixMadeforText[wght].ttf | 
+Wix Madefor Text | SemiBold Italic | 600 | italic | wixmadefortext/WixMadeforText-Italic[wght].ttf | wght=600
+Wix Madefor Text | SemiBold Italic | 600 | italic | wixmadefortext/WixMadeforText-SemiBoldItalic.ttf | 
+Wix Madefor Text | SemiBold | 600 | upright | wixmadefortext/WixMadeforText-SemiBold.ttf | 
+Wix Madefor Text | SemiBold | 600 | upright | wixmadefortext/WixMadeforText[wght].ttf | wght=600
+Work Sans | Black Italic | 900 | italic | worksans/WorkSans-Italic[wght].ttf | wght=900
+Work Sans | Black | 900 | upright | worksans/WorkSans[wght].ttf | wght=900
+Work Sans | Bold Italic | 700 | italic | worksans/WorkSans-Italic[wght].ttf | wght=700
+Work Sans | Bold | 700 | upright | worksans/WorkSans[wght].ttf | wght=700
+Work Sans | ExtraBold Italic | 800 | italic | worksans/WorkSans-Italic[wght].ttf | wght=800
+Work Sans | ExtraBold | 800 | upright | worksans/WorkSans[wght].ttf | wght=800
+Work Sans | ExtraLight Italic | 200 | italic | worksans/WorkSans-Italic[wght].ttf | wght=200
+Work Sans | ExtraLight | 200 | upright | worksans/WorkSans[wght].ttf | wght=200
+Work Sans | Italic | 400 | italic | worksans/WorkSans-Italic[wght].ttf | 
+Work Sans | Light Italic | 300 | italic | worksans/WorkSans-Italic[wght].ttf | wght=300
+Work Sans | Light | 300 | upright | worksans/WorkSans[wght].ttf | wght=300
+Work Sans | Medium Italic | 500 | italic | worksans/WorkSans-Italic[wght].ttf | wght=500
+Work Sans | Medium | 500 | upright | worksans/WorkSans[wght].ttf | wght=500
+Work Sans | Regular | 400 | upright | worksans/WorkSans[wght].ttf | 
+Work Sans | SemiBold Italic | 600 | italic | worksans/WorkSans-Italic[wght].ttf | wght=600
+Work Sans | SemiBold | 600 | upright | worksans/WorkSans[wght].ttf | wght=600
+Work Sans | Thin Italic | 100 | italic | worksans/WorkSans-Italic[wght].ttf | wght=100
+Work Sans | Thin | 100 | upright | worksans/WorkSans[wght].ttf | wght=100
+Xanh Mono | Italic | 400 | italic | xanhmono/XanhMono-Italic.ttf | 
+Xanh Mono | Regular | 400 | upright | xanhmono/XanhMono-Regular.ttf | 
+Yanone Kaffeesatz | Bold | 700 | upright | yanonekaffeesatz/YanoneKaffeesatz[wght].ttf | wght=700
+Yanone Kaffeesatz | ExtraLight | 200 | upright | yanonekaffeesatz/YanoneKaffeesatz[wght].ttf | 
+Yanone Kaffeesatz | Light | 300 | upright | yanonekaffeesatz/YanoneKaffeesatz[wght].ttf | wght=300
+Yanone Kaffeesatz | Medium | 500 | upright | yanonekaffeesatz/YanoneKaffeesatz[wght].ttf | wght=500
+Yanone Kaffeesatz | Regular | 400 | upright | yanonekaffeesatz/YanoneKaffeesatz[wght].ttf | wght=400
+Yanone Kaffeesatz | SemiBold | 600 | upright | yanonekaffeesatz/YanoneKaffeesatz[wght].ttf | wght=600
+Yellowtail | Regular | 400 | upright | yellowtail/Yellowtail-Regular.ttf | 
+Yeseva One | Regular | 400 | upright | yesevaone/YesevaOne-Regular.ttf | 
+Yesteryear | Regular | 400 | upright | yesteryear/Yesteryear-Regular.ttf | 
+Young Serif | Regular | 400 | upright | youngserif/YoungSerif-Regular.ttf | 
+Zalando Sans Expanded | Black Italic | 900 | italic | zalandosansexpanded/ZalandoSansExpanded-Italic[wght].ttf | wght=900
+Zalando Sans Expanded | Black | 900 | upright | zalandosansexpanded/ZalandoSansExpanded[wght].ttf | wght=900
+Zalando Sans Expanded | Bold Italic | 700 | italic | zalandosansexpanded/ZalandoSansExpanded-Italic[wght].ttf | wght=700
+Zalando Sans Expanded | Bold | 700 | upright | zalandosansexpanded/ZalandoSansExpanded[wght].ttf | wght=700
+Zalando Sans Expanded | ExtraBold Italic | 800 | italic | zalandosansexpanded/ZalandoSansExpanded-Italic[wght].ttf | wght=800
+Zalando Sans Expanded | ExtraBold | 800 | upright | zalandosansexpanded/ZalandoSansExpanded[wght].ttf | wght=800
+Zalando Sans Expanded | ExtraLight Italic | 200 | italic | zalandosansexpanded/ZalandoSansExpanded-Italic[wght].ttf | wght=200
+Zalando Sans Expanded | ExtraLight | 200 | upright | zalandosansexpanded/ZalandoSansExpanded[wght].ttf | wght=200
+Zalando Sans Expanded | Italic | 400 | italic | zalandosansexpanded/ZalandoSansExpanded-Italic[wght].ttf | 
+Zalando Sans Expanded | Light Italic | 300 | italic | zalandosansexpanded/ZalandoSansExpanded-Italic[wght].ttf | wght=300
+Zalando Sans Expanded | Light | 300 | upright | zalandosansexpanded/ZalandoSansExpanded[wght].ttf | wght=300
+Zalando Sans Expanded | Medium Italic | 500 | italic | zalandosansexpanded/ZalandoSansExpanded-Italic[wght].ttf | wght=500
+Zalando Sans Expanded | Medium | 500 | upright | zalandosansexpanded/ZalandoSansExpanded[wght].ttf | wght=500
+Zalando Sans Expanded | Regular | 400 | upright | zalandosansexpanded/ZalandoSansExpanded[wght].ttf | 
+Zalando Sans Expanded | SemiBold Italic | 600 | italic | zalandosansexpanded/ZalandoSansExpanded-Italic[wght].ttf | wght=600
+Zalando Sans Expanded | SemiBold | 600 | upright | zalandosansexpanded/ZalandoSansExpanded[wght].ttf | wght=600
+Zalando Sans | Black Italic | 900 | italic | zalandosans/ZalandoSans-Italic[wdth,wght].ttf | wdth=100,wght=900
+Zalando Sans | Black | 900 | upright | zalandosans/ZalandoSans[wdth,wght].ttf | wdth=100,wght=900
+Zalando Sans | Bold Italic | 700 | italic | zalandosans/ZalandoSans-Italic[wdth,wght].ttf | wdth=100,wght=700
+Zalando Sans | Bold | 700 | upright | zalandosans/ZalandoSans[wdth,wght].ttf | wdth=100,wght=700
+Zalando Sans | ExtraBold Italic | 800 | italic | zalandosans/ZalandoSans-Italic[wdth,wght].ttf | wdth=100,wght=800
+Zalando Sans | ExtraBold | 800 | upright | zalandosans/ZalandoSans[wdth,wght].ttf | wdth=100,wght=800
+Zalando Sans | ExtraLight Italic | 200 | italic | zalandosans/ZalandoSans-Italic[wdth,wght].ttf | wdth=100,wght=200
+Zalando Sans | ExtraLight | 200 | upright | zalandosans/ZalandoSans[wdth,wght].ttf | wdth=100,wght=200
+Zalando Sans | Italic | 400 | italic | zalandosans/ZalandoSans-Italic[wdth,wght].ttf | 
+Zalando Sans | Light Italic | 300 | italic | zalandosans/ZalandoSans-Italic[wdth,wght].ttf | wdth=100,wght=300
+Zalando Sans | Light | 300 | upright | zalandosans/ZalandoSans[wdth,wght].ttf | wdth=100,wght=300
+Zalando Sans | Medium Italic | 500 | italic | zalandosans/ZalandoSans-Italic[wdth,wght].ttf | wdth=100,wght=500
+Zalando Sans | Medium | 500 | upright | zalandosans/ZalandoSans[wdth,wght].ttf | wdth=100,wght=500
+Zalando Sans | Regular | 400 | upright | zalandosans/ZalandoSans[wdth,wght].ttf | 
+Zalando Sans | SemiBold Italic | 600 | italic | zalandosans/ZalandoSans-Italic[wdth,wght].ttf | wdth=100,wght=600
+Zalando Sans | SemiBold | 600 | upright | zalandosans/ZalandoSans[wdth,wght].ttf | wdth=100,wght=600
+Zen Dots | Regular | 400 | upright | zendots/ZenDots-Regular.ttf | 
+Zeyada | Regular | 400 | upright | zeyada/Zeyada.ttf | 
+Zilla Slab | Bold Italic | 700 | italic | zillaslab/ZillaSlab-BoldItalic.ttf | 
+Zilla Slab | Bold | 700 | upright | zillaslab/ZillaSlab-Bold.ttf | 
+Zilla Slab | Italic | 400 | italic | zillaslab/ZillaSlab-Italic.ttf | 
+Zilla Slab | Regular | 400 | upright | zillaslab/ZillaSlab-Regular.ttf | 

@@ -1,0 +1,8 @@
+asset:        IBMPlexSans-Italic[wdth,wght].ttf
+title:        IBM Plex Sans (variable, weight 100 700, italic)
+author:       Copyright 2019 IBM Corp. All rights reserved.
+source:       https://github.com/google/fonts/tree/main/ofl/ibmplexsans
+license:      OFL-1.1
+license-file: assets/text-fonts/ibmplexsans/OFL.txt
+added:        2026-12-30 by Claude (agent) for Yelu Visuals
+notes:        Unmodified, copied from YeluStudio's font library; shipped beside the program and read at run time (crates/text/src/library.rs).

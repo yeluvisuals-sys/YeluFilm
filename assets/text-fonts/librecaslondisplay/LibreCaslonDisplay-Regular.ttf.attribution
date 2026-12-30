@@ -1,0 +1,8 @@
+asset:        LibreCaslonDisplay-Regular.ttf
+title:        Libre Caslon Display (weight 400, normal)
+author:       Copyright 2012 The Libre Caslon Display Authors (https://github.com/impallari/Libre-Caslon-Display)
+source:       https://github.com/google/fonts/tree/main/ofl/librecaslondisplay
+license:      OFL-1.1
+license-file: assets/text-fonts/librecaslondisplay/OFL.txt
+added:        2026-12-30 by Claude (agent) for Yelu Visuals
+notes:        Unmodified, copied from YeluStudio's font library; shipped beside the program and read at run time (crates/text/src/library.rs).

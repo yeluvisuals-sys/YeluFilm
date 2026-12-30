@@ -1,0 +1,8 @@
+asset:        WorkSans[wght].ttf
+title:        Work Sans (variable, weight 100 900, normal)
+author:       Copyright 2019 The Work Sans Project Authors (https://github.com/weiweihuanghuang/Work-Sans)
+source:       https://github.com/google/fonts/tree/main/ofl/worksans
+license:      OFL-1.1
+license-file: assets/text-fonts/worksans/OFL.txt
+added:        2026-12-30 by Claude (agent) for Yelu Visuals
+notes:        Unmodified, copied from YeluStudio's font library; shipped beside the program and read at run time (crates/text/src/library.rs).

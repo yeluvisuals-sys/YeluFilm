@@ -1,0 +1,8 @@
+asset:        Cambo-Regular.ttf
+title:        Cambo (weight 400, normal)
+author:       Copyright (c) 2011, Carolina Giovagnoli (caro@huertatipografica.com.ar), Copyright (c) 2011, Andres Torresi (andres@huertatipografica.com.ar), with Reserved Font Name Cambo.
+source:       https://github.com/google/fonts/tree/main/ofl/cambo
+license:      OFL-1.1
+license-file: assets/text-fonts/cambo/OFL.txt
+added:        2026-12-30 by Claude (agent) for Yelu Visuals
+notes:        Unmodified, copied from YeluStudio's font library; shipped beside the program and read at run time (crates/text/src/library.rs).

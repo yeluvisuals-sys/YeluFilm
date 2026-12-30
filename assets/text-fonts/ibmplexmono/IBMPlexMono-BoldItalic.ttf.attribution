@@ -1,0 +1,8 @@
+asset:        IBMPlexMono-BoldItalic.ttf
+title:        IBM Plex Mono (weight 700, italic)
+author:       Copyright 2017 IBM Corp. All rights reserved.
+source:       https://github.com/google/fonts/tree/main/ofl/ibmplexmono
+license:      OFL-1.1
+license-file: assets/text-fonts/ibmplexmono/OFL.txt
+added:        2026-12-30 by Claude (agent) for Yelu Visuals
+notes:        Unmodified, copied from YeluStudio's font library; shipped beside the program and read at run time (crates/text/src/library.rs).

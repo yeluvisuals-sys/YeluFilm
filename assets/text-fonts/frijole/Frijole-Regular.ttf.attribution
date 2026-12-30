@@ -1,0 +1,8 @@
+asset:        Frijole-Regular.ttf
+title:        Frijole (weight 400, normal)
+author:       Copyright (c) 2011 by Font Diner, Inc DBA Sideshow (diner@fontdiner.com) with Reseved Font Name "Frijole"
+source:       https://github.com/google/fonts/tree/main/ofl/frijole
+license:      OFL-1.1
+license-file: assets/text-fonts/frijole/OFL.txt
+added:        2026-12-30 by Claude (agent) for Yelu Visuals
+notes:        Unmodified, copied from YeluStudio's font library; shipped beside the program and read at run time (crates/text/src/library.rs).

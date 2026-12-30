@@ -1,0 +1,8 @@
+asset:        Metrophobic-Regular.ttf
+title:        Metrophobic (weight 400, normal)
+author:       Copyright 2011 The Metrophobic Project Authors (https://github.com/googlefonts/MetrophobicFont), with Reserved Font Name 'Metrophobic'.
+source:       https://github.com/google/fonts/tree/main/ofl/metrophobic
+license:      OFL-1.1
+license-file: assets/text-fonts/metrophobic/OFL.txt
+added:        2026-12-30 by Claude (agent) for Yelu Visuals
+notes:        Unmodified, copied from YeluStudio's font library; shipped beside the program and read at run time (crates/text/src/library.rs).
