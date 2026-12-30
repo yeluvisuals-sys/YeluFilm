@@ -1,0 +1,8 @@
+asset:        SpecialElite-Regular.ttf
+title:        Special Elite (weight 400, normal)
+author:       Copyright (c) 2010 by Brian J. Bonislawsky DBA Astigmatic (AOETI). All rights reserved. Available under the Apache 2.0 licence. http://www.apache.org/licenses/LICENSE-2.0.html
+source:       https://github.com/google/fonts/tree/main/apache/specialelite
+license:      Apache-2.0
+license-file: assets/text-fonts/specialelite/LICENSE.txt
+added:        2026-12-30 by Claude (agent) for Yelu Visuals
+notes:        Unmodified, copied from YeluStudio's font library; shipped beside the program and read at run time (crates/text/src/library.rs).

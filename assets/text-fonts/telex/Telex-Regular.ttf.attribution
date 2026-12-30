@@ -1,0 +1,8 @@
+asset:        Telex-Regular.ttf
+title:        Telex (weight 400, normal)
+author:       Copyright 2011 The Telex Project Authors (info@andrestorresi.com.ar), with Reserved Font Name Telex.
+source:       https://github.com/google/fonts/tree/main/ofl/telex
+license:      OFL-1.1
+license-file: assets/text-fonts/telex/OFL.txt
+added:        2026-12-30 by Claude (agent) for Yelu Visuals
+notes:        Unmodified, copied from YeluStudio's font library; shipped beside the program and read at run time (crates/text/src/library.rs).

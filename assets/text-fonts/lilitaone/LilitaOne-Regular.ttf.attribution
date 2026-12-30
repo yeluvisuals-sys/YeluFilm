@@ -1,0 +1,8 @@
+asset:        LilitaOne-Regular.ttf
+title:        Lilita One (weight 400, normal)
+author:       Copyright (c) 2011 Juan Montoreano (juan@remolacha.biz), with Reserved Font Names "Lilita One"
+source:       https://github.com/google/fonts/tree/main/ofl/lilitaone
+license:      OFL-1.1
+license-file: assets/text-fonts/lilitaone/OFL.txt
+added:        2026-12-30 by Claude (agent) for Yelu Visuals
+notes:        Unmodified, copied from YeluStudio's font library; shipped beside the program and read at run time (crates/text/src/library.rs).

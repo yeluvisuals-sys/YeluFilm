@@ -1,0 +1,8 @@
+asset:        FaunaOne-Regular.ttf
+title:        Fauna One (weight 400, normal)
+author:       Copyright 2013 The Fauna One Project Authors (https://github.com/etunni/fauna-one) with Reserved Font Name 'Fauna'
+source:       https://github.com/google/fonts/tree/main/ofl/faunaone
+license:      OFL-1.1
+license-file: assets/text-fonts/faunaone/OFL.txt
+added:        2026-12-30 by Claude (agent) for Yelu Visuals
+notes:        Unmodified, copied from YeluStudio's font library; shipped beside the program and read at run time (crates/text/src/library.rs).

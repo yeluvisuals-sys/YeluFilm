@@ -1,0 +1,8 @@
+asset:        Rosarivo-Regular.ttf
+title:        Rosarivo (weight 400, normal)
+author:       Copyright (c) 2011, UGR Design (www.ugrdesign.com.ar), with Reserved Font Names "Rosarivo", "Rosarivo Pro", "Rosarivo UGR"
+source:       https://github.com/google/fonts/tree/main/ofl/rosarivo
+license:      OFL-1.1
+license-file: assets/text-fonts/rosarivo/OFL.txt
+added:        2026-12-30 by Claude (agent) for Yelu Visuals
+notes:        Unmodified, copied from YeluStudio's font library; shipped beside the program and read at run time (crates/text/src/library.rs).

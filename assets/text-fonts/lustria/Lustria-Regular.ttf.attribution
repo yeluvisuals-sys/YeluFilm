@@ -1,0 +1,8 @@
+asset:        Lustria-Regular.ttf
+title:        Lustria (weight 400, normal)
+author:       Copyright (c) 2011, Matthew Desmond (http://www.madtype.com / mattdesmond@gmail.com), with Reserved Font Name Lustria
+source:       https://github.com/google/fonts/tree/main/ofl/lustria
+license:      OFL-1.1
+license-file: assets/text-fonts/lustria/OFL.txt
+added:        2026-12-30 by Claude (agent) for Yelu Visuals
+notes:        Unmodified, copied from YeluStudio's font library; shipped beside the program and read at run time (crates/text/src/library.rs).

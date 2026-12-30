@@ -1,0 +1,8 @@
+asset:        Carme-Regular.ttf
+title:        Carme (weight 400, normal)
+author:       Copyright (c) 2010-2011, Ruben Prol (ipanemagrafica@gmail.com/www.ipanemagrafica.com), with Reserved Font Name Carme.
+source:       https://github.com/google/fonts/tree/main/ofl/carme
+license:      OFL-1.1
+license-file: assets/text-fonts/carme/OFL.txt
+added:        2026-12-30 by Claude (agent) for Yelu Visuals
+notes:        Unmodified, copied from YeluStudio's font library; shipped beside the program and read at run time (crates/text/src/library.rs).

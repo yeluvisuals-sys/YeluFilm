@@ -17,6 +17,7 @@
 
 pub mod fonts;
 pub mod layout;
+pub mod library;
 pub mod mask;
 pub mod raster;
 pub mod render;

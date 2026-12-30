@@ -40,6 +40,7 @@ jobs:
           Copy-Item target\release\yelufilm.exe, target\release\filmcraft-cli.exe $dist
           Copy-Item LICENSE-MIT, LICENSE-APACHE, NOTICE, ATTRIBUTION.md $dist
           Copy-Item assets\fonts\OFL-*.txt $dist
+          Copy-Item assets\text-fonts $dist\fonts -Recurse -Exclude *.attribution
       - name: Installatiebestand maken
         shell: pwsh
         run: |
