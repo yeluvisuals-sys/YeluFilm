@@ -719,6 +719,7 @@ pub(crate) fn pending_for_test(
                 masks: Default::default(),
                 post_fader: false,
                 essential: false,
+                label: None,
                 layer: None,
                 analysis: None,
             }

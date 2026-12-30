@@ -31,6 +31,14 @@ filmcraft-export = { workspace = true }
 filmcraft-frame = { workspace = true }
 filmcraft-isobmff = { workspace = true }
 filmcraft-time = { workspace = true }
+# ofx and vst3: plug-ins as video and audio effects. The `vst3` crate (MIT OR Apache-2.0) has the
+# interfaces, made from the standard's MIT-licensed headers.
+filmcraft-audio-dsp = { workspace = true }
+vst3 = "0.3"
+filmcraft-project = { workspace = true }
+filmcraft-render = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
 log = { workspace = true }
 
 [target.'cfg(target_os = "macos")'.dependencies]
@@ -58,15 +66,17 @@ windows = { version = "0.62", features = [
     "Win32_Graphics_Dxgi_Common",
     "Win32_Media_MediaFoundation",
     "Win32_System_Com",
+    "Win32_System_Diagnostics_Debug",
     "Win32_System_LibraryLoader",
     "Win32_System_Ole",
     "Win32_System_Variant",
     "Win32_UI_WindowsAndMessaging",
 ] }
 
+# libloading loads plug-ins (ofx, vst3) on every system.
 # Linux: libva (VA-API) is loaded at run time with libloading (ISC; already in the lockfile through
 # wgpu), so building needs no libva headers and a system without libva simply decodes in software.
-[target.'cfg(target_os = "linux")'.dependencies]
+[target.'cfg(any(windows, unix))'.dependencies]
 libloading = "0.8"
 
 [target.'cfg(all(target_os = "linux", target_pointer_width = "64"))'.dependencies]

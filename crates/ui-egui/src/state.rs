@@ -558,11 +558,13 @@ pub struct LumetriView {
     pub match_reference: filmcraft_time::Tick,
     /// Whether face detection is on.
     pub face_detection: bool,
+    /// The name being typed for a LUT saved from the clip's nodes; `None` while none is being saved.
+    pub lut_name: Option<String>,
 }
 
 impl Default for LumetriView {
     fn default() -> Self {
-        Self { curve_channel: 0, match_reference: filmcraft_time::Tick::ZERO, face_detection: true }
+        Self { curve_channel: 0, match_reference: filmcraft_time::Tick::ZERO, face_detection: true, lut_name: None }
     }
 }
 

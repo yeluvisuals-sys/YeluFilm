@@ -116,6 +116,11 @@ impl FilmcraftApp {
             let _ = crate::menus::invoke(self, ctx, "file.open", json!({"path": project}));
             return Vec::new();
         }
+        // LUTs go to My LUTs, and a single one onto the selected clip, instead of the project's media
+        let (luts, paths): (Vec<String>, Vec<String>) = paths.into_iter().partition(|p| is_lut_file(p));
+        if !luts.is_empty() {
+            crate::panels::nodes::add_files(self, luts);
+        }
         if paths.is_empty() {
             return Vec::new();
         }
@@ -145,6 +150,10 @@ impl FilmcraftApp {
             }
         }
     }
+}
+
+fn is_lut_file(path: &str) -> bool {
+    std::path::Path::new(path).extension().is_some_and(|e| e.eq_ignore_ascii_case("cube") || e.eq_ignore_ascii_case("3dl"))
 }
 
 /// Whether a dropped file is a YeluFilm project (opened, not imported).

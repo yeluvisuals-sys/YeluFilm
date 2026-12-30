@@ -161,7 +161,30 @@ pub fn effect_info(id: &str) -> Option<&'static EffectInfo> {
 
 /// Instantiate an effect by id.
 pub fn create_effect(id: &str, sample_rate: f32, channels: usize) -> Option<Box<dyn AudioEffect>> {
-    effect_info(id).map(|e| (e.create)(sample_rate, channels))
+    match effect_info(id) {
+        Some(e) => Some((e.create)(sample_rate, channels)),
+        None => plug_ins().and_then(|p| p.create(id, sample_rate, channels)),
+    }
+}
+
+/// Where effects that aren't YeluFilm's own come from: the host of installed plug-ins.
+pub trait PlugIns: Send + Sync {
+    /// An instance of the plug-in `id`. One that can't be started passes the sound through; `None`
+    /// only for an id that isn't a plug-in's.
+    fn create(&self, id: &str, sample_rate: f32, channels: usize) -> Option<Box<dyn AudioEffect>>;
+    /// Seconds a fresh instance needs before its sound is settled.
+    fn preroll(&self, id: &str) -> f64;
+}
+
+static PLUG_INS: std::sync::OnceLock<Box<dyn PlugIns>> = std::sync::OnceLock::new();
+
+/// Let [`create_effect`] make plug-ins too. Only the first call counts; `false` for a later one.
+pub fn set_plug_ins(plug_ins: Box<dyn PlugIns>) -> bool {
+    PLUG_INS.set(plug_ins).is_ok()
+}
+
+pub fn plug_ins() -> Option<&'static dyn PlugIns> {
+    PLUG_INS.get().map(AsRef::as_ref)
 }
 
 #[cfg(test)]

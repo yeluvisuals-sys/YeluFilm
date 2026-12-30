@@ -49,6 +49,7 @@ pub mod monitor_view;
 pub mod motion_path;
 pub mod multicam;
 pub(crate) mod new_project;
+pub(crate) mod nodes;
 pub mod notes;
 pub mod panel_state;
 pub mod presets;
@@ -238,6 +239,7 @@ pub fn show(app: &mut FilmcraftApp, ui: &mut egui::Ui, p: PanelKind, rect: egui:
         PanelKind::EffectControls => effect_controls::show(app, ui, rect),
         PanelKind::AudioMeters => meters::show(app, ui),
         PanelKind::LumetriColor => lumetri::show(app, ui, rect),
+        PanelKind::ColorNodes => nodes::show(app, ui, rect),
         PanelKind::Properties if graphics::graphic_selected(app) => graphics::properties(app, ui, rect),
         PanelKind::Properties if text::caption_selected(app) => text::caption_properties(app, ui, rect),
         PanelKind::Properties => effect_controls::properties_panel(app, ui, rect),

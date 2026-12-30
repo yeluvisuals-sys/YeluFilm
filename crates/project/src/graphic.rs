@@ -496,6 +496,7 @@ fn layer_instance(id: &str) -> EffectInstance {
         masks: Vec::new(),
         post_fader: false,
         essential: false,
+        label: None,
         layer: None,
         analysis: None,
     })

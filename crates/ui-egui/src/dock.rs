@@ -28,6 +28,7 @@ pub enum PanelKind {
     AudioMeters,
     AudioTrackMixer,
     LumetriColor,
+    ColorNodes,
     LumetriScopes,
     EssentialGraphics,
     EssentialSound,
@@ -46,7 +47,7 @@ pub enum PanelKind {
 }
 
 impl PanelKind {
-    pub const ALL: [PanelKind; 29] = [
+    pub const ALL: [PanelKind; 30] = [
         PanelKind::Project,
         PanelKind::MediaBrowser,
         PanelKind::Libraries,
@@ -64,6 +65,7 @@ impl PanelKind {
         PanelKind::AudioMeters,
         PanelKind::AudioTrackMixer,
         PanelKind::LumetriColor,
+        PanelKind::ColorNodes,
         PanelKind::LumetriScopes,
         PanelKind::EssentialGraphics,
         PanelKind::EssentialSound,
@@ -100,6 +102,7 @@ impl PanelKind {
             PanelKind::AudioMeters => "Audio Meters",
             PanelKind::AudioTrackMixer => "Audio Track Mixer",
             PanelKind::LumetriColor => "Color Grading",
+            PanelKind::ColorNodes => "Color Nodes",
             PanelKind::LumetriScopes => "Video Scopes",
             PanelKind::EssentialGraphics => "Essential Graphics",
             PanelKind::EssentialSound => "Essential Sound",
@@ -805,6 +808,8 @@ mod legacy {
     }
 }
 
+/// Height of the Color Nodes strip in the Color workspace: its rows, whatever the window size.
+const NODES_HEIGHT: f32 = 146.0;
 /// The width of the Tools panel in the built-in workspaces, in points: one column of tools, with the rail's padding
 /// on both sides.
 const TOOLS_WIDTH: f32 = 40.0;
@@ -843,9 +848,14 @@ fn workspace_root(name: &str) -> Node<PanelKind> {
         "Color" => hsplit(
             Ratio(0.79),
             vsplit(
-                Ratio(0.58),
+                Ratio(0.5),
                 hsplit(Ratio(0.42), tabs(&[LumetriScopes, Source, EffectControls], 0), tabs(&[Program], 0)),
-                hsplit(Ratio(0.3), tabs(&[Project, Info, Markers, History], 0), bottom_editing()),
+                // the nodes stand under the picture they change
+                vsplit(
+                    SplitSize::FixedFirst(NODES_HEIGHT),
+                    tabs(&[ColorNodes], 0),
+                    hsplit(Ratio(0.3), tabs(&[Project, Info, Markers, History], 0), bottom_editing()),
+                ),
             ),
             tabs(&[LumetriColor, Effects], 0),
         ),
@@ -1041,13 +1051,17 @@ mod tests {
     }
 
     /// In every built-in workspace Tools and the Audio Meters keep their widths as the window
-    /// resizes; every other group resizes with it.
+    /// resizes, and Color Nodes its height in Color; every other group resizes with it.
     #[test]
     fn workspaces_fix_only_tools_and_meters() {
         for w in WORKSPACES {
             let layout = workspace(w);
             let fixed = layout.root.as_ref().map(fixed_splits).unwrap_or_default();
-            assert_eq!(fixed, vec![SplitSize::FixedFirst(TOOLS_WIDTH), SplitSize::FixedSecond(METERS_WIDTH)], "{w}");
+            let mut expected = vec![SplitSize::FixedFirst(TOOLS_WIDTH), SplitSize::FixedSecond(METERS_WIDTH)];
+            if layout.contains(&PanelKind::ColorNodes) {
+                expected.insert(0, SplitSize::FixedFirst(NODES_HEIGHT));
+            }
+            assert_eq!(fixed, expected, "{w}");
         }
     }
 

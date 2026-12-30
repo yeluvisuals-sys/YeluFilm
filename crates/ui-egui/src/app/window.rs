@@ -142,6 +142,7 @@ impl FilmcraftApp {
                 | PanelKind::AudioClipMixer
                 | PanelKind::Metadata
                 | PanelKind::LumetriScopes
+                | PanelKind::ColorNodes
                 | PanelKind::AudioTrackMixer
                 | PanelKind::Text
                 | PanelKind::Script

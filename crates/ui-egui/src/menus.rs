@@ -203,6 +203,8 @@ pub const UI_COMMANDS: &[UiCommand] = &[
     uic!("help.github", "YeluFilm on GitHub", ["Help"], None),
     uic!("help.reportIssue", "Report an Issue…", ["Help"], None),
     uic!("help.basedOn", "Based on FilmCraft", ["Help"], None),
+    uic!("help.plugins", "Plug-ins…", ["Help"], None),
+    uic!("help.pluginsFolder", "Open Plug-ins Folder", ["Help"], None),
     uic!("help.revealLogFiles", "Reveal Log Files…", ["Help"], None),
     uic!("help.systemInfo", "System Info…", ["Help"], None),
     uic!("help.systemCompatibilityReport", "System Compatibility Report…", ["Help"], None),

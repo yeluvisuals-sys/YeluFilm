@@ -5,7 +5,7 @@
 //! and are looked up by `EffectDef::id`.
 
 use std::collections::BTreeMap;
-use std::sync::OnceLock;
+use std::sync::{PoisonError, RwLock};
 
 use filmcraft_geom::Vec2;
 use serde::{Deserialize, Serialize};
@@ -110,6 +110,7 @@ impl EffectDef {
             masks: Vec::new(),
             post_fader: false,
             essential: false,
+            label: None,
             layer: None,
             analysis: None,
         }
@@ -168,6 +169,9 @@ pub struct EffectInstance {
     /// Managed by the Essential Sound panel (see [`crate::essential`]).
     #[serde(default, skip_serializing_if = "std::ops::Not::not")]
     pub essential: bool,
+    /// The name the user gave this instance, such as a colour node's. Schema-optional.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub label: Option<String>,
     /// Graphic layers only: stable uid, per-character styles and responsive pin
     /// ([`crate::graphic_design::LayerExtra`]). Schema v12.
     #[serde(default, skip_serializing_if = "Option::is_none")]
@@ -1126,12 +1130,38 @@ fn build_effects() -> Vec<EffectDef> {
         }
     }
     vfx::apply_badges(&mut v);
+    v.extend(PLUGINS.read().unwrap_or_else(PoisonError::into_inner).iter().cloned());
     v
 }
 
+/// Effects of installed plug-ins, in the order they were found.
+static PLUGINS: RwLock<Vec<EffectDef>> = RwLock::new(Vec::new());
+static DEFS: RwLock<Option<&'static [EffectDef]>> = RwLock::new(None);
+
+/// List plug-ins' effects after YeluFilm's own. An id that is listed already keeps its first
+/// definition. The catalogue is made again when it exists; the old one stays valid for whoever holds
+/// it, so call this once for many plug-ins, not once for each.
+pub fn register_plugins(defs: Vec<EffectDef>) {
+    let mut catalogue = DEFS.write().unwrap_or_else(PoisonError::into_inner);
+    {
+        let mut plugins = PLUGINS.write().unwrap_or_else(PoisonError::into_inner);
+        for def in defs {
+            if plugins.iter().all(|d| d.id != def.id) {
+                plugins.push(def);
+            }
+        }
+    }
+    if catalogue.is_some() {
+        *catalogue = Some(Box::leak(build_effects().into_boxed_slice()));
+    }
+}
+
 pub fn effect_defs() -> &'static [EffectDef] {
-    static DEFS: OnceLock<Vec<EffectDef>> = OnceLock::new();
-    DEFS.get_or_init(build_effects)
+    if let Some(defs) = *DEFS.read().unwrap_or_else(PoisonError::into_inner) {
+        return defs;
+    }
+    let mut catalogue = DEFS.write().unwrap_or_else(PoisonError::into_inner);
+    catalogue.get_or_insert_with(|| Box::leak(build_effects().into_boxed_slice()))
 }
 
 pub fn find_effect(id: &str) -> Option<&'static EffectDef> {

@@ -83,6 +83,51 @@ pub(crate) fn proxy_results(app: &mut FilmcraftApp, ctx: &egui::Context, total: 
     }
 }
 
+/// The installed plug-ins, what is wrong with those that don't work, and where to put new ones.
+/// Returns the list; `show` opens it as a window too.
+pub(crate) fn open_plugins(app: &mut FilmcraftApp, ctx: &egui::Context, show: bool) -> Value {
+    let filmcraft_render::plugins::Found { plugins, waiting } = filmcraft_render::plugins::list();
+    if show {
+        let mut rows = vec![];
+        if waiting > 0 {
+            rows.push(Param::content_line("waiting", tlf!("Still reading new plug-ins: {count} to go.", count = waiting)).full_width());
+        } else if plugins.is_empty() {
+            rows.push(Param::content_line("none", tl!("No plug-ins found yet.")).full_width());
+        }
+        for (i, p) in plugins.iter().enumerate() {
+            let line = match &p.problem {
+                None => tlf!("{name}: works", name = p.name),
+                Some(why) => {
+                    // "name: reason" for one of several plug-ins in a file.
+                    let (which, reason) = why.rsplit_once(": ").unwrap_or(("", why.as_str()));
+                    let name = if which.is_empty() { p.name.clone() } else { format!("{} ({which})", p.name) };
+                    tlf!("{name}: can't be used. {why}", name = name, why = crate::i18n::t(reason))
+                }
+            };
+            rows.push(Param::content_line(format!("plugin.{i}"), line).full_width());
+        }
+        if plugins.iter().any(|p| p.problem.is_none()) {
+            rows.push(Param::content_line("where", tl!("You find them in Effects, in the Plug-ins folder of Video Effects or Audio Effects.")).full_width());
+        }
+        let folder = super::menu_commands::plugins_folder(app).map(|p| p.display().to_string()).unwrap_or_else(|e| e);
+        rows.push(Param::section(tl!("Adding a plug-in")));
+        rows.push(
+            Param::content_line(
+                "how",
+                tl!(
+                    "YeluFilm uses OpenFX plug-ins for video and VST3 plug-ins for sound. An installer puts them in the right place by itself. A loose .ofx.bundle or .vst3 goes here:"
+                ),
+            )
+            .full_width(),
+        );
+        rows.push(Param::content_line("folder", folder).full_width());
+        rows.push(Param::content_line("restart", tl!("Start YeluFilm again after adding one.")).full_width());
+        show_report(app, ctx, tl!("Plug-ins"), "plugins", tl!("Close"), rows);
+    }
+    let plugins: Vec<Value> = plugins.iter().map(|p| json!({"name": p.name, "effect": p.effect, "problem": p.problem})).collect();
+    json!({"plugins": plugins, "waiting": waiting})
+}
+
 /// Open the Properties dialog for `info`.
 pub(crate) fn open_properties(app: &mut FilmcraftApp, ctx: &egui::Context, info: &Value) {
     let mut rows = Vec::new();

@@ -376,6 +376,7 @@ fn absolute(path: &str) -> String {
 
 #[tokio::main]
 async fn main() {
+    filmcraft_platform::plugin_files::run_child();
     cli().await;
     if STDOUT_ERROR.load(Ordering::Relaxed) {
         std::process::exit(1);
@@ -408,6 +409,9 @@ async fn cli() {
         return;
     }
     register_hardware_decoders();
+    if let Some(root) = a.opt("--data-dir").map(std::path::PathBuf::from).or_else(filmcraft_engine::autosave::default_data_dir) {
+        filmcraft_platform::install_plug_ins(&root, true);
+    }
     register_gpu_frame_renderer();
     let Some(cmd) = a.pos(0) else { usage("missing subcommand") };
     match cmd {

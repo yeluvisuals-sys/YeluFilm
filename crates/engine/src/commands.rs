@@ -6295,8 +6295,26 @@ fn open_project(s: &mut Session, path: &str, discard: bool) -> Result<Value> {
         s.attach_folder(folder, baseline);
         return Ok(result);
     }
+    // a Premiere project becomes a new YeluFilm project; the file itself is never written to
+    if std::path::Path::new(path).extension().is_some_and(|ext| ext.eq_ignore_ascii_case("prproj")) {
+        return open_premiere(s, path, discard);
+    }
     let loaded = crate::project_import::read(&*s.services, path)?;
     install_loaded(s, path, discard, loaded, |_| {})
+}
+
+fn open_premiere(s: &mut Session, path: &str, discard: bool) -> Result<Value> {
+    // read it first: a file that can't be read must not close the open project
+    let bytes = s.services.read_file_bounded(path, filmcraft_format::MAX_PROJECT_BYTES).map_err(|e| EngineError::Other(format!("{path}: {e}")))?;
+    filmcraft_interchange::import(&bytes, filmcraft_interchange::Format::Prproj, None).map_err(|e| EngineError::Other(format!("{path}: {e}")))?;
+    let name = std::path::Path::new(path).file_stem().map_or_else(|| "Project".to_string(), |n| n.to_string_lossy().into_owned());
+    let replaced = s.execute("file.newProject", json!({"name": name, "force": discard}))?;
+    let mut out = s.execute("file.import", json!({"paths": [path]}))?;
+    out["snapshot"] = replaced["snapshot"].clone();
+    if let Some(seq) = s.state.active_sequence {
+        s.events.push(crate::Event::OpenSequence(seq));
+    }
+    Ok(out)
 }
 
 fn install_loaded(s: &mut Session, path: &str, discard: bool, loaded: filmcraft_format::Loaded, before_change: impl FnOnce(&Project)) -> Result<Value> {

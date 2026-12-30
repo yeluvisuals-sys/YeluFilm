@@ -221,6 +221,15 @@ pub(crate) fn mapping(id: &str) -> Option<Mapping> {
         "surround_reverb" => {
             Mapping { dsp: "surround_reverb", preroll: |e, t| (e.f64_at("decay", t) + e.f64_at("predelay", t) / 1000.0).clamp(0.12, 8.0), apply: direct }
         }
+        _ if id.starts_with(crate::plugins::AUDIO_PREFIX) => Mapping {
+            dsp: filmcraft_project::find_effect(id)?.id,
+            preroll: |e, _| filmcraft_audio_dsp::effects::plug_ins().map_or(0.0, |p| p.preroll(&e.effect)),
+            apply: |d, e, t| {
+                for (id, p) in &e.params {
+                    d.set_param(id, p.scalar_at(t) as f32);
+                }
+            },
+        },
         _ => {
             let &(_, dsp, _) = DIRECT.iter().find(|(p, _, _)| *p == id)?;
             Mapping { dsp, preroll: |e, _| direct_preroll(&e.effect), apply: direct }

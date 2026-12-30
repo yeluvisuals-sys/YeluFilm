@@ -58,17 +58,40 @@ pub(crate) fn commands() -> Vec<CommandSpec> {
         query("lut.list", "List LUTs", "{}", list),
         spec("lut.remove", "Remove LUT", &[], r#"{"id":str}"#, always, remove),
         query("lut.export", "Export LUT", r#"{"lut":"lib:<id>"|"builtin:<id>","path":str,"format":"cube"|"3dl"?}"#, export),
-        spec("lumetri.setInputLut", "Set Input LUT", &[], r#"{"clip":id?,"lut":"lib:<id>"|"builtin:<id>"|""?,"path":str?}"#, has_seq, |s, p| {
+        query("lut.saved", "List My LUTs", "{}", crate::color_nodes::saved),
+        query("lut.save", "Add to My LUTs", r#"{"paths":[str]}"#, crate::color_nodes::save),
+        query("lut.saveGrade", "Save Grade as LUT", r#"{"clip":id?,"name":str}"#, crate::color_nodes::save_grade),
+        query("lut.deleteSaved", "Delete from My LUTs", r#"{"name":str}"#, crate::color_nodes::delete_saved),
+        query("color.nodes", "List Color Nodes", r#"{"clip":id?}"#, crate::color_nodes::nodes),
+        spec(
+            "color.addNode",
+            "Add Color Node",
+            &[],
+            r#"{"clip":id?,"after":index?,"name":str?,"saved":str? (a name of lut.saved),"lut":"lib:<id>"|"builtin:<id>"?,"path":str?}"#,
+            has_seq,
+            crate::color_nodes::add,
+        ),
+        spec("color.moveNode", "Move Color Node", &[], r#"{"clip":id,"index":n,"by":-1|1}"#, has_seq, crate::color_nodes::shift),
+        spec("color.renameNode", "Rename Color Node", &[], r#"{"clip":id,"index":n,"name":str}"#, has_seq, crate::color_nodes::rename),
+        spec(
+            "color.copyNodes",
+            "Use Grade on Other Clips",
+            &[],
+            r#"{"clip":id?,"clips":[id]? (default: every video clip)}"#,
+            has_seq,
+            crate::color_nodes::copy,
+        ),
+        spec("lumetri.setInputLut", "Set Input LUT", &[], r#"{"clip":id?,"index":n?,"lut":"lib:<id>"|"builtin:<id>"|""?,"path":str?}"#, has_seq, |s, p| {
             set_lut(s, p, "input_lut")
         }),
-        spec("lumetri.setLook", "Set Creative Look", &[], r#"{"clip":id?,"lut":"lib:<id>"|"builtin:<id>"|""?,"path":str?}"#, has_seq, |s, p| {
+        spec("lumetri.setLook", "Set Creative Look", &[], r#"{"clip":id?,"index":n?,"lut":"lib:<id>"|"builtin:<id>"|""?,"path":str?}"#, has_seq, |s, p| {
             set_lut(s, p, "look_lut")
         }),
         spec(
             "lumetri.applyMatch",
             "Apply Match",
             &[],
-            r#"{"clip":id?,"referenceTime":ticks?|"referenceFrame":n?|"referenceTimecode":str?,"faceDetection":bool=true}"#,
+            r#"{"clip":id?,"index":n?,"referenceTime":ticks?|"referenceFrame":n?|"referenceTimecode":str?,"faceDetection":bool=true}"#,
             has_seq,
             apply_match,
         ),
@@ -77,14 +100,14 @@ pub(crate) fn commands() -> Vec<CommandSpec> {
             "lumetri.setSection",
             "Toggle Color Grading Section",
             &[],
-            r#"{"clip":id?,"section":"basic"|"creative"|"curves"|"wheels"|"hsl"|"vignette","on":bool?}"#,
+            r#"{"clip":id?,"index":n?,"section":"basic"|"creative"|"curves"|"wheels"|"hsl"|"vignette","on":bool?}"#,
             has_seq,
             set_section,
         ),
     ]
 }
 
-fn import_lut(s: &mut Session, path: &str, name: Option<&str>) -> Result<(String, Value)> {
+pub(crate) fn import_lut(s: &mut Session, path: &str, name: Option<&str>) -> Result<(String, Value)> {
     let text = std::fs::read_to_string(path).map_err(|e| bad("lut.import", format!("{path}: {e}")))?;
     if text.len() > filmcraft_project::MAX_LUT_TEXT_BYTES {
         return Err(bad("lut.import", format!("{path}: LUT source exceeds the {} byte limit", filmcraft_project::MAX_LUT_TEXT_BYTES)));
@@ -221,7 +244,13 @@ pub(crate) fn lumetri_clip(s: &mut Session, p: &Value, cmd: &str) -> Result<(Cli
         s.execute("effects.apply", json!({"clips": [clip.0], "effect": "lumetri"}))?;
     }
     let seq = s.active_sequence().ok_or_else(|| bad(cmd, "no active sequence"))?;
-    let idx = seq.find_item(clip).and_then(|(_, it)| it.effects.iter().position(|e| e.effect == "lumetri")).ok_or_else(|| bad(cmd, "no Color Grading"))?;
+    let (_, it) = seq.find_item(clip).ok_or_else(|| bad(cmd, "no such clip"))?;
+    let is_node = |i: &usize| it.effects.get(*i).is_some_and(|e| e.effect == "lumetri");
+    // `index`: which of the clip's colour nodes; the first without it
+    let idx = match p.get("index").filter(|v| !v.is_null()) {
+        Some(v) => v.as_u64().and_then(|i| usize::try_from(i).ok()).filter(is_node).ok_or_else(|| bad(cmd, "`index` is not a Color Grading effect"))?,
+        None => (0..it.effects.len()).find(is_node).ok_or_else(|| bad(cmd, "no Color Grading"))?,
+    };
     Ok((clip, idx))
 }
 

@@ -16,12 +16,19 @@ use serde_json::{Value, json};
 
 use crate::FilmcraftApp;
 
-fn selected(app: &FilmcraftApp) -> Option<(ClipId, filmcraft_project::TrackItem)> {
+pub(super) fn selected(app: &FilmcraftApp) -> Option<(ClipId, filmcraft_project::TrackItem)> {
     let seq = app.session.active_sequence()?;
     app.session.state.selection.iter().find_map(|c| {
         let (tid, it) = seq.find_item(*c)?;
         (seq.track(tid)?.kind == filmcraft_project::TrackKind::Video).then(|| (*c, it.clone()))
     })
+}
+
+/// The clip's node the panels show: the selected effect when it is a Color Grading, else the first one.
+pub(super) fn node_index(app: &FilmcraftApp, clip: ClipId, item: &filmcraft_project::TrackItem) -> Option<usize> {
+    let is_node = |i: &usize| item.effects.get(*i).is_some_and(|e| e.effect == "lumetri");
+    let picked = app.session.state.selected_effect.as_ref().filter(|sel| sel.clip == clip).and_then(|sel| sel.index(&item.effects)).filter(is_node);
+    picked.or_else(|| (0..item.effects.len()).find(is_node))
 }
 
 /// The shown video clip when it has an enabled Color Grading effect.
@@ -71,7 +78,7 @@ fn panel_body(app: &mut FilmcraftApp, ui: &mut egui::Ui) {
             .show(ui);
         return;
     };
-    let Some(idx) = it.effects.iter().position(|e| e.effect == "lumetri") else {
+    let Some(idx) = node_index(app, clip, &it) else {
         Text::new(tlf!("Master · {name}", name = it.name)).shade(Shade::Muted).elide(Elide::End).show(ui);
         if Button::new(tl!("Add Color Grading to clip")).automation_key("lumetri.add").show(ui).clicked()
             && let Err(err) = app.session.execute("effects.apply", json!({"clips": [clip.0], "effect": "lumetri"}))
@@ -100,8 +107,8 @@ fn panel_body(app: &mut FilmcraftApp, ui: &mut egui::Ui) {
         }
     });
     Stack::new().fill().scroll(Scroll::vertical()).show(ui, |ui, _| {
-        grade_section(ui, app, &e, ("Basic Correction", "basic_on", "basic"), clip, |ui, app| {
-            lut_select(ui, app, &e, "input_lut", tl!("Input LUT"), (true, clip));
+        grade_section(ui, app, &e, ("Basic Correction", "basic_on", "basic"), (clip, idx), |ui, app| {
+            lut_select(ui, app, &e, "input_lut", tl!("Input LUT"), (true, clip, idx));
             subheading(ui, tl!("Color"));
             param_slider(ui, app, (&e, mt), "temperature", tl!("Temperature"), Some(Ramp::Temp), (clip, idx));
             param_slider(ui, app, (&e, mt), "tint", tl!("Tint"), Some(Ramp::Tint), (clip, idx));
@@ -124,7 +131,7 @@ fn panel_body(app: &mut FilmcraftApp, ui: &mut egui::Ui) {
                 }
             }
         });
-        grade_section(ui, app, &e, ("Creative", "creative_on", "creative"), clip, |ui, app| {
+        grade_section(ui, app, &e, ("Creative", "creative_on", "creative"), (clip, idx), |ui, app| {
             let look = match e.param("look").map(|p| &p.value) {
                 Some(ParamValue::Choice(c)) => *c as usize,
                 _ => 0,
@@ -134,7 +141,7 @@ fn panel_body(app: &mut FilmcraftApp, ui: &mut egui::Ui) {
                 .and_then(|p| if let filmcraft_project::ParamKind::Choice(o) = p.kind { Some(o) } else { None })
                 .unwrap_or(&[]);
             choice(ui, app, (clip, idx), "look", tl!("Look"), look, &opts.iter().map(|s| crate::i18n::t(s).to_string()).collect::<Vec<_>>());
-            lut_select(ui, app, &e, "look_lut", tl!("Look LUT"), (false, clip));
+            lut_select(ui, app, &e, "look_lut", tl!("Look LUT"), (false, clip, idx));
             param_slider(ui, app, (&e, mt), "look_intensity", tl!("Intensity"), None, (clip, idx));
             subheading(ui, tl!("Adjustments"));
             for (id, label) in
@@ -143,7 +150,7 @@ fn panel_body(app: &mut FilmcraftApp, ui: &mut egui::Ui) {
                 param_slider(ui, app, (&e, mt), id, label, None, (clip, idx));
             }
         });
-        grade_section(ui, app, &e, ("Curves", "curves_on", "curves"), clip, |ui, app| {
+        grade_section(ui, app, &e, ("Curves", "curves_on", "curves"), (clip, idx), |ui, app| {
             subheading(ui, tl!("RGB Curves"));
             {
                 use craft::theme::Srgba;
@@ -182,7 +189,7 @@ fn panel_body(app: &mut FilmcraftApp, ui: &mut egui::Ui) {
                 curve_graph(ui, app, &e, (id, label, true), (clip, idx));
             }
         });
-        grade_section(ui, app, &e, ("Color Wheels & Match", "wheels_on", "wheels"), clip, |ui, app| {
+        grade_section(ui, app, &e, ("Color Wheels & Match", "wheels_on", "wheels"), (clip, idx), |ui, app| {
             // Three equal columns, each wheel as wide as its column lets it be: a narrow panel shrinks the wheels.
             Grid::new(THIRDS).gap(Gap::Section).show(ui, |ui, _| {
                 for (id, lid, label) in [
@@ -196,9 +203,9 @@ fn panel_body(app: &mut FilmcraftApp, ui: &mut egui::Ui) {
                     });
                 }
             });
-            match_controls(ui, app, clip);
+            match_controls(ui, app, (clip, idx));
         });
-        grade_section(ui, app, &e, ("HSL Secondary", "hsl_on", "hsl"), clip, |ui, app| {
+        grade_section(ui, app, &e, ("HSL Secondary", "hsl_on", "hsl"), (clip, idx), |ui, app| {
             subheading(ui, tl!("Key"));
             param_slider(ui, app, (&e, mt), "hsl_hue", tl!("Hue"), Some(Ramp::Hue), (clip, idx));
             for (id, label) in [
@@ -233,7 +240,7 @@ fn panel_body(app: &mut FilmcraftApp, ui: &mut egui::Ui) {
             param_slider(ui, app, (&e, mt), "hsl_sat", tl!("Saturation"), None, (clip, idx));
             param_slider(ui, app, (&e, mt), "hsl_hue_shift", tl!("Hue Shift"), Some(Ramp::Hue), (clip, idx));
         });
-        grade_section(ui, app, &e, ("Vignette", "vignette_on", "vignette"), clip, |ui, app| {
+        grade_section(ui, app, &e, ("Vignette", "vignette_on", "vignette"), (clip, idx), |ui, app| {
             for (id, label) in [
                 ("vignette_amount", tl!("Amount")),
                 ("vignette_midpoint", tl!("Midpoint")),
@@ -251,7 +258,7 @@ fn grade_section(
     app: &mut FilmcraftApp,
     e: &EffectInstance,
     names: (&str, &str, &str),
-    clip: ClipId,
+    (clip, idx): (ClipId, usize),
     mut body: impl FnMut(&mut egui::Ui, &mut FilmcraftApp),
 ) {
     use craft::ui::choice::Switch;
@@ -297,7 +304,7 @@ fn grade_section(
         }
     }
     if on != original_on
-        && let Err(err) = app.session.execute("lumetri.setSection", json!({"clip": clip.0, "section": engine_name}))
+        && let Err(err) = app.session.execute("lumetri.setSection", json!({"clip": clip.0, "section": engine_name, "index": idx}))
     {
         app.ui.status = err.to_string();
     }
@@ -320,12 +327,12 @@ fn choice(ui: &mut egui::Ui, app: &mut FilmcraftApp, target: (ClipId, usize), id
 }
 
 /// The LUT choice for one section.
-fn lut_select(ui: &mut egui::Ui, app: &mut FilmcraftApp, e: &EffectInstance, param: &str, label: &str, target: (bool, ClipId)) {
+fn lut_select(ui: &mut egui::Ui, app: &mut FilmcraftApp, e: &EffectInstance, param: &str, label: &str, target: (bool, ClipId, usize)) {
     use craft::ui::contract::{Bind, Props as _, Show as _, ShowContainer as _};
     use craft::ui::form::Field;
     use craft::ui::pickers::Select;
 
-    let (input, clip) = target;
+    let (input, clip, idx) = target;
     let current = match e.param(param).map(|p| &p.value) {
         Some(ParamValue::Text(s)) => s.clone(),
         _ => String::new(),
@@ -342,7 +349,7 @@ fn lut_select(ui: &mut egui::Ui, app: &mut FilmcraftApp, e: &EffectInstance, par
         let command = if input { "lumetri.setInputLut" } else { "lumetri.setLook" };
         match pick {
             LutPick::Lut(reference) => {
-                if let Err(err) = app.session.execute(command, json!({"lut": reference, "clip": clip.0})) {
+                if let Err(err) = app.session.execute(command, json!({"lut": reference, "clip": clip.0, "index": idx})) {
                     app.ui.status = err.to_string();
                 }
             }
@@ -350,7 +357,7 @@ fn lut_select(ui: &mut egui::Ui, app: &mut FilmcraftApp, e: &EffectInstance, par
                 let clip = clip.0;
                 app.pick_ui(craft::host::PickRequest::open("LUT").filter("LUT", &["cube", "3dl"]), move |app, picked| {
                     let Some(path) = picked.first_path() else { return };
-                    if let Err(err) = app.session.execute(command, json!({"path": path.to_string_lossy(), "clip": clip})) {
+                    if let Err(err) = app.session.execute(command, json!({"path": path.to_string_lossy(), "clip": clip, "index": idx})) {
                         app.ui.status = err.to_string();
                     }
                 });
@@ -402,7 +409,7 @@ fn subheading(ui: &mut egui::Ui, name: &str) {
 }
 
 #[derive(Clone, Copy)]
-enum Ramp {
+pub(super) enum Ramp {
     Temp,
     Tint,
     Hue,
@@ -414,6 +421,19 @@ fn param_slider(
     app: &mut FilmcraftApp,
     effect: (&EffectInstance, Tick),
     id: &str,
+    label: &str,
+    grad: Option<Ramp>,
+    target: (ClipId, usize),
+) -> Rect {
+    keyed_slider(ui, app, effect, (id, &format!("lumetri.param.{id}")), label, grad, target)
+}
+
+/// [`param_slider`] under an automation id of the caller's.
+pub(super) fn keyed_slider(
+    ui: &mut egui::Ui,
+    app: &mut FilmcraftApp,
+    effect: (&EffectInstance, Tick),
+    (id, automation): (&str, &str),
     label: &str,
     grad: Option<Ramp>,
     target: (ClipId, usize),
@@ -456,7 +476,7 @@ fn param_slider(
                 .field_look(FieldLook::Inline)
                 .field_decimals(FieldDecimals::Fixed(1))
                 .field_sizing(Sizing::Content)
-                .automation_key(format!("lumetri.param.{id}"));
+                .automation_key(automation.to_string());
             if !stops.is_empty() {
                 field = field.track_face(TrackFace::new(ToneRamp::new(&stops)));
             }
@@ -578,7 +598,7 @@ fn balance_wheel(ui: &mut egui::Ui, app: &mut FilmcraftApp, effect: (&EffectInst
 }
 
 /// Comparison and matching controls.
-fn match_controls(ui: &mut egui::Ui, app: &mut FilmcraftApp, clip: ClipId) {
+fn match_controls(ui: &mut egui::Ui, app: &mut FilmcraftApp, (clip, idx): (ClipId, usize)) {
     use craft::timeline::timecode::TimeFormat;
     use craft::timeline::ui::TimecodeField;
     use craft::ui::buttons::{Button, ToggleButton};
@@ -619,7 +639,7 @@ fn match_controls(ui: &mut egui::Ui, app: &mut FilmcraftApp, clip: ClipId) {
         .automation_key("lumetri.match.faceDetection")
         .show(ui);
     if Button::new(tl!("Apply Match")).automation_key("lumetri.match.apply").show(ui).clicked() {
-        let params = json!({"referenceTime": reference.0, "faceDetection": app.ui.lumetri.face_detection, "clip": clip.0});
+        let params = json!({"referenceTime": reference.0, "faceDetection": app.ui.lumetri.face_detection, "clip": clip.0, "index": idx});
         if let Err(err) = app.session.execute("lumetri.applyMatch", params) {
             app.ui.status = err.to_string();
         }
