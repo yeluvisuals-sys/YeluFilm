@@ -107,7 +107,7 @@ pub fn output_size(seq: &Sequence, scale: f32) -> (usize, usize) {
 /// to those bytes ([`VideoFrame::to_opaque_srgb8`]), without the float picture in between.
 pub fn render_sequence_rgba8(project: &Project, seq_id: ItemId, t: Tick, opts: RenderOptions, sources: &dyn SourceProvider) -> (usize, usize, Vec<u8>) {
     let Some(seq) = project.sequence(seq_id) else { return (1, 1, Image::new(1, 1).over_black_with_alpha_rgba8()) };
-    monitor_bytes(seq_canvas(project, seq, t, opts, sources, None))
+    monitor_bytes(seq_canvas(project, seq, t, opts, sources, None, usize::MAX))
 }
 
 /// Like [`render_sequence_rgba8`] for an interactive frame worker. A cancelled
@@ -118,7 +118,7 @@ pub fn try_monitor_rgba8(project: &Project, seq_id: ItemId, t: Tick, opts: Rende
         return None;
     }
     let Some(seq) = project.sequence(seq_id) else { return Some((1, 1, Image::new(1, 1).over_black_with_alpha_rgba8())) };
-    let canvas = seq_canvas(project, seq, t, opts, sources, None);
+    let canvas = seq_canvas(project, seq, t, opts, sources, None, usize::MAX);
     (!filmcraft_media::cancel::cancelled()).then(|| monitor_bytes(canvas))
 }
 
@@ -243,18 +243,23 @@ impl Layer {
 /// Render a sequence, or only its video track `only` (a multi-camera angle; drawn even when the
 /// track's output is off).
 pub(crate) fn render_seq_tracks(project: &Project, seq: &Sequence, t: Tick, opts: RenderOptions, sources: &dyn SourceProvider, only: Option<usize>) -> Image {
-    seq_canvas(project, seq, t, opts, sources, only).into_image()
+    seq_canvas(project, seq, t, opts, sources, only, usize::MAX).into_image()
+}
+
+/// The tracks of `seq` under track `end` at `t`, on an output-sized canvas.
+pub(crate) fn render_tracks_below(project: &Project, seq: &Sequence, t: Tick, opts: RenderOptions, sources: &dyn SourceProvider, end: usize) -> Image {
+    seq_canvas(project, seq, t, opts, sources, None, end).into_image()
 }
 
 /// [`render_seq_tracks`] before its frame is converted to an image.
-fn seq_canvas(project: &Project, seq: &Sequence, t: Tick, opts: RenderOptions, sources: &dyn SourceProvider, only: Option<usize>) -> Canvas {
+fn seq_canvas(project: &Project, seq: &Sequence, t: Tick, opts: RenderOptions, sources: &dyn SourceProvider, only: Option<usize>, end: usize) -> Canvas {
     let (w, h) = output_size(seq, opts.scale);
     let mut canvas = Canvas::new(w, h);
     if opts.depth > MAX_NEST_DEPTH {
         return canvas;
     }
     let tc = format_time(t, seq.settings.frame_rate, seq.settings.drop_frame, TimeDisplay::Timecode, seq.settings.sample_rate as i64);
-    for (ti, track) in seq.video_tracks.iter().enumerate() {
+    for (ti, track) in seq.video_tracks.iter().enumerate().take(end) {
         // A cancelled frame job (playback moved on) stops here; its result is discarded.
         if filmcraft_media::cancel::cancelled() {
             return canvas;
@@ -270,7 +275,7 @@ fn seq_canvas(project: &Project, seq: &Sequence, t: Tick, opts: RenderOptions, s
             // with its effects, so a dissolve fades the effects in or out.
             let layer = |i: &TrackItem, below: &Image| -> Option<(Image, Blend)> {
                 if is_adjustment(project, i) {
-                    return opts.effects.then(|| adjustment_layer(project, seq, i, t, opts, &tc, below));
+                    return opts.effects.then(|| adjustment_layer(project, seq, i, t, opts, sources, &tc, below, ti));
                 }
                 item_layer(project, seq, i, t, opts, sources, &tc).map(|(img, op, bl)| (with_opacity(img, op), bl))
             };
@@ -298,7 +303,7 @@ fn seq_canvas(project: &Project, seq: &Sequence, t: Tick, opts: RenderOptions, s
                 continue;
             }
             let below = canvas.snapshot();
-            let (adj, bl) = adjustment_layer(project, seq, item, t, opts, &tc, &below);
+            let (adj, bl) = adjustment_layer(project, seq, item, t, opts, sources, &tc, &below, ti);
             if bl == Blend::Normal {
                 // The adjusted picture already replaces the original (see `adjustment_layer`).
                 canvas.set(adj);
@@ -354,7 +359,21 @@ fn is_adjustment(project: &Project, item: &TrackItem) -> bool {
 /// An adjustment layer as a layer over `below` (the composite of the tracks under it): `below`
 /// with the layer's effects, faded by its opacity and opacity masks and limited to its
 /// (Motion-transformed) frame, and the blend mode it mixes with.
-fn adjustment_layer(project: &Project, seq: &Sequence, item: &TrackItem, t: Tick, opts: RenderOptions, tc: &str, below: &Image) -> (Image, Blend) {
+///
+/// `ti` is the layer's track: the effects that read other frames ([`vfx::reads_below`]) get those
+/// of the tracks under it.
+#[allow(clippy::too_many_arguments)]
+fn adjustment_layer(
+    project: &Project,
+    seq: &Sequence,
+    item: &TrackItem,
+    t: Tick,
+    opts: RenderOptions,
+    sources: &dyn SourceProvider,
+    tc: &str,
+    below: &Image,
+    ti: usize,
+) -> (Image, Blend) {
     let (w, h) = (below.w, below.h);
     let mt = item.effect_time_at(t);
     let mut adj = below.clone();
@@ -370,8 +389,14 @@ fn adjustment_layer(project: &Project, seq: &Sequence, item: &TrackItem, t: Tick
         frame_rate: seq.settings.frame_rate.as_f64(),
         working: seq.settings.color.working,
     };
+    let env =
+        vfx::ItemEnv { project, seq, item, t, opts, sources, want: opts.scale, layer_size: (w, h), layer_to_output: Affine::IDENTITY, tc, below: Some(ti) };
     let ss = &seq.settings;
     for e in item.effects.iter().filter(|e| e.def().is_some_and(|d| !d.intrinsic)) {
+        if vfx::reads_below(&e.effect) {
+            mask::apply_effect(&mut adj, e, &effects::FxCtx { env: Some(&env), ..cx });
+            continue;
+        }
         // no `env` here: a burn-in's Feet + Frames / Frames format comes as the sequence time in
         // the `timecode` string
         match vfx::film_time_format(e) {
@@ -660,7 +685,7 @@ pub(crate) fn item_layer_ex(
     let mask_scale = px_scale;
     let px_scale = px_scale.min(MAX_EFFECT_PX_SCALE);
     if opts.effects {
-        let env = vfx::ItemEnv { project, seq, item, t, opts, sources, want, layer_size: (layer.w, layer.h), layer_to_output: m, tc };
+        let env = vfx::ItemEnv { project, seq, item, t, opts, sources, want, layer_size: (layer.w, layer.h), layer_to_output: m, tc, below: None };
         let cx = effects::FxCtx {
             t: mt,
             px_scale,
@@ -727,7 +752,7 @@ fn media_frame(item: &TrackItem, t: Tick, sources: &dyn SourceProvider, want: f3
 /// showing one frame past the clip's source range and never its In (#318). Snapped down to the
 /// start of the `media_rate` frame that contains it, every reader shows that frame.
 pub(crate) fn video_source_time(item: &TrackItem, t: Tick, media_rate: filmcraft_time::FrameRate) -> Tick {
-    let ft = item.source_time_at(t);
+    let ft = item.source_time_at(item.picture_time_at(t));
     if !item.reverse || item.frame_hold.is_some() || media_rate.frame_duration().0 <= 0 {
         return ft;
     }
@@ -771,7 +796,7 @@ pub(crate) fn base_layer(
     want: f32,
 ) -> Option<Image> {
     // `ft`: the media time of the frame shown
-    let ft = item.source_time_at(t);
+    let ft = item.source_time_at(item.picture_time_at(t));
     let mt = item.effect_time_at(t);
     let src_size = source_size(project, item.item)?;
     let pi = project.item(item.item)?;
@@ -834,10 +859,10 @@ pub fn interpolation_blend(item: &TrackItem, t: Tick, src_rate: filmcraft_time::
     if item.time_interpolation == filmcraft_project::TimeInterpolation::FrameSampling || item.frame_hold.is_some() {
         return None;
     }
-    if (item.speed.abs() - 1.0).abs() < 1e-9 && src_rate.frame_duration() == seq_rate.frame_duration() {
+    if item.speed_ramp().is_none() && (item.speed.abs() - 1.0).abs() < 1e-9 && src_rate.frame_duration() == seq_rate.frame_duration() {
         return None;
     }
-    let mt = item.source_time_at(t);
+    let mt = item.source_time_at(item.picture_time_at(t));
     if src_rate.frame_duration().0 <= 0 {
         return None;
     }
@@ -852,7 +877,7 @@ pub fn interpolation_blend(item: &TrackItem, t: Tick, src_rate: filmcraft_time::
     // away. A reversed clip starts just before its source out and a forward one can end there;
     // both show their last frame alone.
     let next = src_rate.tick_of(f + 1);
-    if next >= item.source_out() {
+    if next >= item.picture_out() {
         return None;
     }
     // the mix depends only on the media position, so reversed clips blend the same pair

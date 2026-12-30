@@ -415,6 +415,7 @@ pub fn effect_cost_ms(id: &str) -> f64 {
         | "warp_stabilizer"
         | "auto_reframe"
         | "echo"
+        | "slow_shutter"
         | "echo_glow"
         | "glint"
         | "wonder_glow"
@@ -427,6 +428,7 @@ pub fn effect_cost_ms(id: &str) -> f64 {
         | "vr_glow"
         | "vr_denoise"
         | "vr_sharpen" => 50.0,
+        "speed_ramp" => 0.0,
         "vertical_flip" | "horizontal_flip" | "crop" | "timecode" | "black_white" | "extract" | "clip_name" | "strobe" | "mosaic" | "mirror"
         | "simple_text" | "track_matte" => 6.0,
         _ => 20.0,
