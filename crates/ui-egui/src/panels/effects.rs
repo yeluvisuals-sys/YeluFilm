@@ -11,6 +11,7 @@ use craft::ui::primitives::IconSpec;
 use craft::ui::text::TextField;
 use craft::ui::tile_grid::{CardText, GridZoom, Tile, TileGrid};
 use egui::{Rect, pos2};
+use filmcraft_project::effect::text_styles::{Family, TEXT_STYLE_LIST, TEXT_STYLES, TextStyle, text_style};
 use serde_json::json;
 
 #[derive(Clone, Debug, PartialEq, Eq, Hash)]
@@ -194,6 +195,9 @@ fn rows(app: &mut FilmcraftApp, ctx: &egui::Context, filter: &str) -> Vec<Row> {
                     }
                 }
                 row.accelerated = d.accelerated;
+                if let Some(style) = text_style(d.id) {
+                    row.texture = style_texture(app, ctx, style);
+                }
                 rows.push(row);
             }
         }
@@ -305,6 +309,8 @@ fn set_folder_open(app: &mut FilmcraftApp, key: &str, open: bool) {
     let prefix = format!("{}/", filmcraft_project::vtransition::COLOR_PRESETS_FOLDER_KEY);
     if let Some(folder) = key.strip_prefix(&prefix) {
         app.ui.lumetri_grid_folder = Some(folder.to_string());
+    } else if style_folder(key).is_some() {
+        app.ui.lumetri_grid_folder = Some(key.to_string());
     }
 }
 
@@ -420,7 +426,48 @@ fn list(app: &mut FilmcraftApp, ui: &mut egui::Ui, filter: &str) {
     }
 }
 
+/// The family of text styles a folder of the tree holds.
+fn style_folder(key: &str) -> Option<Family> {
+    let folder = key.strip_prefix(TEXT_STYLES)?.strip_prefix('/')?;
+    Family::ALL.into_iter().find(|f| f.name() == folder)
+}
+
+/// The open folder of text styles as pictures.
+fn style_grid(app: &mut FilmcraftApp, ui: &mut egui::Ui, family: Family) {
+    let styles: Vec<_> = TEXT_STYLE_LIST.iter().filter(|s| s.family == family).collect();
+    let textures: Vec<_> = styles.iter().map(|s| style_texture(app, ui.ctx(), s)).collect();
+    let keys: Vec<String> = styles.iter().map(|s| s.id.to_string()).collect();
+    let source = keyed(&keys, |key: &String| key.clone());
+    let out = TileGrid::new(tl!("Text Styles"))
+        .automation_key("effects.styleGrid")
+        .aspect(16.0 / 9.0)
+        .zoom(GridZoom::Fixed(1.0))
+        .card()
+        .card_text(CardText::Library)
+        .drag_payload(|drag: &ListDrag<String>| Some(crate::drag::DragPayload::Effect(drag.grabbed.clone())))
+        .show_items(ui, &source, &mut |_, cx| {
+            let texture = textures[cx.at];
+            Tile::new(crate::i18n::t(styles[cx.at].name).to_string()).automation_key(format!("effects.styleGrid.{}", styles[cx.at].id)).thumb(
+                ThumbAspect::new(16, 9),
+                move |cx, rect| {
+                    if let Some(texture) = texture {
+                        cx.picture(texture, rect, Rect::from_min_max(pos2(0.0, 0.0), pos2(1.0, 1.0)), 0.0);
+                    }
+                },
+            )
+        });
+    for event in out.response.events {
+        if let CollectionEvent::Activate(id) = event {
+            activate(app, ui.ctx(), &RowKind::Effect(id));
+        }
+    }
+}
+
 fn preset_grid(app: &mut FilmcraftApp, ui: &mut egui::Ui) {
+    if let Some(family) = app.ui.lumetri_grid_folder.as_deref().and_then(style_folder) {
+        style_grid(app, ui, family);
+        return;
+    }
     let presets: Vec<_> =
         filmcraft_render::lumetri_presets::presets().into_iter().filter(|p| app.ui.lumetri_grid_folder.as_deref() == Some(p.folder)).collect();
     let textures: Vec<_> = presets.iter().map(|p| preset_texture(app, ui.ctx(), p, 160)).collect();
@@ -489,6 +536,37 @@ fn preset_texture(app: &mut FilmcraftApp, ctx: &egui::Context, p: &filmcraft_ren
         draft: false,
     };
     app.texture_for(ctx, &name, key, &rgba)
+}
+
+/// How many text style pictures one frame may draw; the others follow in the next frames, so the panel never waits.
+const NEW_PICTURES: usize = 3;
+
+/// A text style's picture, drawn once; `None` while it has yet to be drawn.
+fn style_texture(app: &mut FilmcraftApp, ctx: &egui::Context, style: &TextStyle) -> Option<egui::TextureId> {
+    let name = format!("text-style-{}", style.id);
+    if let Some((id, _)) = app.texture_existing(&name) {
+        return Some(id);
+    }
+    let budget = egui::Id::new("text-style-pictures");
+    let frame = ctx.cumulative_pass_nr();
+    let (last, drawn) = ctx.data(|d| d.get_temp::<(u64, usize)>(budget)).unwrap_or((frame, 0));
+    let drawn = if last == frame { drawn } else { 0 };
+    if drawn >= NEW_PICTURES {
+        ctx.request_repaint();
+        return None;
+    }
+    ctx.data_mut(|d| d.insert_temp(budget, (frame, drawn + 1)));
+    let (w, h) = (160, 90);
+    let img = filmcraft_render::text_styles::thumbnail(style, w, h);
+    let rgba = crate::frames::Rgba { w: img.w, h: img.h, px: img.over_black_rgba8() };
+    let key = crate::frames::FrameKey {
+        target: crate::frames::Target::Item(filmcraft_project::ItemId(u64::MAX)),
+        frame: 0,
+        size: w as u32,
+        revision: 0,
+        draft: false,
+    };
+    Some(app.texture_for(ctx, &name, key, &rgba))
 }
 
 #[cfg(test)]
