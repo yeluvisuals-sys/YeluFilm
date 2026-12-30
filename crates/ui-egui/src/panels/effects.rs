@@ -547,7 +547,7 @@ fn style_texture(app: &mut FilmcraftApp, ctx: &egui::Context, style: &TextStyle)
     if let Some((id, _)) = app.texture_existing(&name) {
         return Some(id);
     }
-    let budget = egui::Id::new("text-style-pictures");
+    let budget = egui::Id::unique("text-style-pictures");
     let frame = ctx.cumulative_pass_nr();
     let (last, drawn) = ctx.data(|d| d.get_temp::<(u64, usize)>(budget)).unwrap_or((frame, 0));
     let drawn = if last == frame { drawn } else { 0 };
