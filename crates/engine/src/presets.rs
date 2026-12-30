@@ -242,7 +242,7 @@ impl PresetLibrary {
     }
 
     /// The folder the user's own files are kept in, once it is set.
-    pub(crate) fn data_dir(&self) -> Option<&Path> {
+    pub fn data_dir(&self) -> Option<&Path> {
         self.dir.as_deref()
     }
 

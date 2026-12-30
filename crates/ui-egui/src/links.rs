@@ -49,6 +49,8 @@ pub fn menu_hint(command: &str) -> Option<String> {
             "help.revealLogFiles" => tl!("Saves this session's log and shows it in your file manager."),
             "help.systemCompatibilityReport" => tl!("Shows a report on this computer."),
             "help.systemInfo" => tl!("Shows this computer's details to copy into a bug report."),
+            "help.plugins" => tl!("Shows which plug-ins YeluFilm found and where to put new ones."),
+            "help.pluginsFolder" => tl!("Opens the folder where you put loose plug-ins."),
             "app.about" => tl!("Shows the version, links and credits in a YeluFilm window."),
             "app.checkForUpdates" => tl!("Looks for a newer YeluFilm release and offers to update."),
             _ => return None,

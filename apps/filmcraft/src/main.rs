@@ -236,6 +236,8 @@ fn reject_nightly_cli_overrides(nightly: bool, launch: &Launch) {
 }
 
 fn main() -> eframe::Result {
+    // A copy of this program reads each new plug-in, so that a bad one can't end this one.
+    filmcraft_platform::plugin_files::run_child();
     let Some(arguments) = prepare_launch() else { return Ok(()) };
     let nightly = launch_profile::current().is_nightly();
     // Windows: the update helper is a copy of this program started with `--finish-update`. A
@@ -313,6 +315,10 @@ fn main() -> eframe::Result {
     // OS hardware video decoders (VideoToolbox on macOS) in front of our own; Settings ▸ Playback ▸
     // Hardware decoding switches them off. Unsupported streams and failures use our decoders.
     register_hardware_decoders();
+    // Installed plug-ins join the effect list; ones that are new to YeluFilm a little later.
+    if let Some(root) = &data_root {
+        filmcraft_platform::install_plug_ins(root, false);
+    }
     // Which graphics backends and adapter the window starts with: `--graphics`, else the saved
     // mode, which moves on after starts that died before their window painted (a driver crash),
     // see graphics.rs.

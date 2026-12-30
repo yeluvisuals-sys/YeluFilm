@@ -23,7 +23,7 @@ stijl, maar is een eigen programma met een eigen repository.
 - **Nederlands**: de interface volgt de taal van je systeem en is te wijzigen onder Bewerken ▸ Taal.
 
 YeluFilm is nog jong. Wat ontbreekt, staat in [docs/gaps.md](docs/gaps.md). De belangrijkste punten: een project
-uit Premiere Pro (`.prproj`) open je rechtstreeks, maar ondertitels, grafische lagen en sommige effecten komen niet mee. Plug-ins (VST3, OpenFX) werken nog niet. Kleurnodes staan achter elkaar; naast elkaar kan nog niet.
+uit Premiere Pro (`.prproj`) open je rechtstreeks, maar ondertitels, grafische lagen en sommige effecten komen niet mee. Plug-ins werken voor beeld (OpenFX) en geluid (VST3), met schuiven in YeluFilm zelf: eigen vensters van plug-ins en plug-ins die alleen op de grafische kaart rekenen, werken nog niet. Kleurnodes staan achter elkaar; naast elkaar kan nog niet.
 
 ## Installeren op Windows
 

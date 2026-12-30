@@ -105,6 +105,15 @@ pub(crate) fn route(app: &mut FilmcraftApp, ctx: &egui::Context, id: &str, param
             prefs.timeline.boost_quiet_waveforms = on;
             Some(app.session.set_prefs(prefs).map(|()| json!({"boostQuietWaveforms": on})).map_err(|e| format!("saving preferences: {e}")))
         }
+        "help.plugins" => {
+            let report = crate::panels::info_dialogs::open_plugins(app, ctx, dialogs);
+            Some(Ok(json!({"dialog": "plugins", "report": report})))
+        }
+        "help.pluginsFolder" => Some(plugins_folder(app).map(|path| {
+            let s = path.to_string_lossy().to_string();
+            request_open(ctx, OpenRequest::File(path));
+            json!({"path": s})
+        })),
         "help.revealLogFiles" => Some(write_session_log(app).map(|path| {
             let s = path.to_string_lossy().to_string();
             request_open(ctx, OpenRequest::Reveal(path));
@@ -204,4 +213,11 @@ pub(crate) fn route(app: &mut FilmcraftApp, ctx: &egui::Context, id: &str, param
         }
         _ => None,
     }
+}
+
+/// YeluFilm's own folder for plug-ins, made if it isn't there.
+pub(crate) fn plugins_folder(app: &FilmcraftApp) -> Result<std::path::PathBuf, String> {
+    let dir = app.session.presets.data_dir().ok_or_else(|| tl!("No plug-ins folder: the app has no data directory").to_string())?.join("Plug-ins");
+    std::fs::create_dir_all(&dir).map_err(|e| e.to_string())?;
+    Ok(dir)
 }

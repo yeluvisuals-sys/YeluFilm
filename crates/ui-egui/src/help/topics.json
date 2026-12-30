@@ -75,6 +75,31 @@
   }
  },
  {
+  "id": "plugins",
+  "action": "help.plugins",
+  "youtube": {
+   "nl": "OpenFX plug-ins installeren videobewerking",
+   "en": "how to install OpenFX plugins video editing"
+  },
+  "keywords": "plug-in plug-ins plugin plugins ofx openfx vst vst3 geluid audio sapphire boris neat extra effecten effect installeren toevoegen add install third party",
+  "nl": {
+   "title": "Een plug-in gebruiken",
+   "steps": [
+    "Installeer een plug-in met zijn eigen installatieprogramma en start YeluFilm opnieuw. Voor beeld werkt OpenFX, voor geluid VST3.",
+    "Zoek in {panel:Effects} de map Plug-ins, onder Video-effecten of Audio-effecten, en sleep de plug-in op een clip.",
+    "Staat hij er niet? Via {cmd:help.plugins} zie je waarom, en waar je een losse plug-in zet."
+   ]
+  },
+  "en": {
+   "title": "Use a plug-in",
+   "steps": [
+    "Install a plug-in with its own installer and start YeluFilm again. OpenFX works for video, VST3 for sound.",
+    "In {panel:Effects}, find the Plug-ins folder under Video Effects or Audio Effects, and drag the plug-in onto a clip.",
+    "Not there? {cmd:help.plugins} tells you why, and where a loose plug-in goes."
+   ]
+  }
+ },
+ {
   "id": "cut",
   "action": "tool.razor",
   "youtube": {

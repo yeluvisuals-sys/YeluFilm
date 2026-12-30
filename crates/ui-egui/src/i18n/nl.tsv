@@ -4638,3 +4638,25 @@ audio.volume	Level	Niveau
 	{saved}. Not in the LUT: {parts}	{saved}. Niet in de LUT: {parts}
 	YeluFilm or Premiere project	YeluFilm- of Premiere-project
 	My LUT {n}	Mijn LUT {n}
+	Plug-ins…	Plug-ins…
+	Open Plug-ins Folder	Map met plug-ins openen
+	No plug-ins folder: the app has no data directory	Geen map met plug-ins: de app heeft geen gegevensmap
+	No plug-ins found yet.	Nog geen plug-ins gevonden.
+	{name}: works	{name}: werkt
+	{name}: can't be used. {why}	{name}: niet bruikbaar. {why}
+	You find them in Effects, in the Plug-ins folder of Video Effects or Audio Effects.	Je vindt ze bij Effecten, in de map Plug-ins van Video-effecten of Audio-effecten.
+	Still reading new plug-ins: {count} to go.	Nieuwe plug-ins worden nog gelezen: nog {count} te gaan.
+	Adding a plug-in	Een plug-in toevoegen
+	YeluFilm uses OpenFX plug-ins for video and VST3 plug-ins for sound. An installer puts them in the right place by itself. A loose .ofx.bundle or .vst3 goes here:	YeluFilm gebruikt OpenFX-plug-ins voor beeld en VST3-plug-ins voor geluid. Een installatieprogramma zet ze zelf op de juiste plaats. Een losse .ofx.bundle of .vst3 zet je hier:
+	Start YeluFilm again after adding one.	Start YeluFilm opnieuw nadat je er een hebt toegevoegd.
+	Plug-ins	Plug-ins
+	Shows which plug-ins YeluFilm found and where to put new ones.	Toont welke plug-ins YeluFilm vond en waar je nieuwe zet.
+	It crashed when YeluFilm asked what it does.	Hij crashte toen YeluFilm vroeg wat hij doet.
+	It didn't answer when YeluFilm asked what it does.	Hij antwoordde niet toen YeluFilm vroeg wat hij doet.
+	It is an instrument, not an effect.	Het is een instrument, geen effect.
+	It only works on the graphics card, which YeluFilm can't give plug-ins yet.	Hij werkt alleen op de grafische kaart, en dat kan YeluFilm plug-ins nog niet geven.
+	It needs more than one picture.	Hij heeft meer dan één beeld nodig.
+	It is not an effect for a single clip.	Het is geen effect voor één clip.
+	It takes neither stereo nor mono sound.	Hij kan niet met stereo- of monogeluid werken.
+	It doesn't change sound that it is given.	Hij verandert geen geluid dat hij krijgt.
+	Opens the folder where you put loose plug-ins.	Opent de map waar je losse plug-ins zet.

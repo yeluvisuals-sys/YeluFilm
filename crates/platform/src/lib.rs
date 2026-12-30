@@ -54,6 +54,9 @@ pub mod memory;
 pub mod nvdec;
 #[cfg(any(target_os = "windows", all(target_os = "linux", target_pointer_width = "64")))]
 pub mod nvenc;
+#[allow(unsafe_code)]
+pub mod ofx;
+pub mod plugin_files;
 #[cfg(any(target_os = "windows", all(target_os = "linux", target_pointer_width = "64")))]
 pub mod qsv;
 #[cfg(target_os = "macos")]
@@ -68,8 +71,22 @@ pub mod videotoolbox;
 #[allow(unsafe_code)]
 pub mod videotoolbox_encode;
 
+#[allow(unsafe_code)]
+pub mod vst3;
+
 pub use hybrid::HybridDecoder;
 pub use memory::total_physical_memory;
+
+/// Find the installed plug-ins, for video (OpenFX) and for sound (VST3). `data` is YeluFilm's data
+/// folder; `wait` until new ones are read, instead of adding them when they are.
+pub fn install_plug_ins(data: &std::path::Path, wait: bool) {
+    let own = data.join("Plug-ins");
+    if let Err(e) = std::fs::create_dir_all(&own) {
+        log::warn!("no plug-in folder at {}: {e}", own.display());
+    }
+    ofx::install(data, wait);
+    vst3::install(data, wait);
+}
 
 /// What [`register`] made available.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]

@@ -26,7 +26,7 @@ platforms** G4, G9, G17; **performance** G16; **ecosystem** G11; **measurement**
 | G8 | UI fidelity: monitor handles, Effect Controls, docking | UI / UX | partly | 120–200 h |
 | G9 | Windows and Linux at run time | platforms | partly | 50–90 h |
 | G10 | Container and codec gaps on import | file format, codec | partly | 120–200 h |
-| G11 | No plugin hosting | ecosystem | no | 200–400 h |
+| G11 | Plug-in hosting is basic | ecosystem | no | 100–200 h |
 | G12 | AI features | AI | no | 150–300 h |
 | G13 | Delivery formats | file format | no | 60–110 h |
 | G14 | Localization: 3 of the 12 key languages missing | localization | no | 150–230 h |
@@ -255,12 +255,17 @@ platforms** G4, G9, G17; **performance** G16; **ecosystem** G11; **measurement**
 - **Have:** AVI / OpenDML import (#598; Motion JPEG, H.264, HEVC, uncompressed video; PCM, MP3,
   MP2, AC-3 audio) and FLAC audio in MP4 / MOV (#603; the decoder gets its STREAMINFO from `dfLa`).
 
-## G11. No plugin hosting
+## G11. Plug-in hosting is basic
 
-- **Missing:** VST3 / Audio Units, OpenFX, Premiere / After Effects plug-in APIs, UXP panels
-  (#325).
+- **There is:** OpenFX video effects (`crates/platform/src/ofx`) and VST3 audio effects
+  (`crates/platform/src/vst3`, Windows and Linux), listed under Plug-ins in the Effects panel. A second
+  copy of the program reads each new file, so a bad one is left out instead of ending the app.
+- **Missing:** plug-ins' own windows and on-screen handles, graphics-card rendering and curves for
+  OpenFX, side chains and saved states for VST3, instruments, Audio Units, VST3 on macOS,
+  Premiere / After Effects plug-in APIs, UXP panels. A plug-in that crashes while a clip uses it still
+  ends the app.
 - **Impact:** many professional editors depend on third-party effects and audio plug-ins.
-- **Needs:** an owner decision (FFI under the `unsafe` rule, AGENTS.md rule 13, `unsafe`). **200–400 h.**
+- **Needs:** the items above. **100–200 h.**
 
 ## G12. AI features
 
