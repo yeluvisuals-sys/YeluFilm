@@ -4611,3 +4611,30 @@ audio.volume	Level	Niveau
 	Pre-roll	Aanloop
 	YeluFilm Updates	YeluFilm-updates
 	Update check is not supported in the web browser.	Zoeken naar updates werkt niet in de webbrowser.
+	Color Nodes	Kleurnodes
+	Select a clip in the timeline to change its colors.	Selecteer een clip in de tijdlijn om de kleuren aan te passen.
+	New node	Nieuwe node
+	Adds a step after the selected one. Every step changes the picture a little more.	Voegt een stap toe na de geselecteerde. Elke stap past het beeld een beetje verder aan.
+	Normal picture	Gewoon beeld
+	Camera (log to Rec. 709)	Camera (log naar Rec. 709)
+	Choose files…	Bestanden kiezen…
+	Add LUT	LUT toevoegen
+	Added to My LUTs: {names}	Toegevoegd aan Mijn LUT's: {names}
+	Cold to warm	Koud naar warm
+	Colorful	Kleurrijk
+	Node on	Node aan
+	Earlier	Eerder
+	Later	Later
+	Only a part	Alleen een deel
+	Draws an oval on the picture: this node then only works inside it.	Tekent een ovaal op het beeld: deze node werkt dan alleen daarbinnen.
+	Delete node	Node verwijderen
+	Use on all clips	Op alle clips gebruiken
+	Gives every video clip in this sequence these nodes, in place of its own. You can undo this.	Geeft elke videoclip in deze sequentie deze nodes, in plaats van de eigen nodes. Je kunt dit ongedaan maken.
+	Used on {n} other clip(s)	Gebruikt op {n} andere clip(s)
+	Save as my LUT	Als mijn LUT bewaren
+	Name of your LUT	Naam van je LUT
+	Save LUT	LUT bewaren
+	Saved in My LUTs: {name}	Bewaard in Mijn LUT's: {name}
+	{saved}. Not in the LUT: {parts}	{saved}. Niet in de LUT: {parts}
+	YeluFilm or Premiere project	YeluFilm- of Premiere-project
+	My LUT {n}	Mijn LUT {n}

@@ -17,7 +17,7 @@ platforms** G4, G9, G17; **performance** G16; **ecosystem** G11; **measurement**
 | # | Gap | Kind | Blocks beta | Estimate |
 |---|---|---|---|---|
 | G1 | Nothing compares our output with Premiere's | measurement | no, but every ready number depends on it | 40–70 h |
-| G2 | Premiere's `.prproj` cannot be opened | file format | **yes** | 60–120 h |
+| G2 | Premiere's `.prproj` opens in part | file format | **yes** | 60–120 h |
 | G3 | Interlaced and 4:4:4 camera media needs hardware | codec | yes | not estimated yet |
 | G4 | Crashes at start-up, and no macOS test CI on pull requests | stability | yes | 40–80 h |
 | G5 | Hardware acceleration is partial | hardware | partly | 120–200 h |
@@ -52,14 +52,15 @@ platforms** G4, G9, G17; **performance** G16; **ecosystem** G11; **measurement**
   from one command; Premiere output stays local in `plan/premiere/` (gitignored). Owner runs
   Premiere (installed). **40–70 h.** Doc: [target-app-parity.md](target-app-parity.md).
 
-## G2. Premiere's `.prproj` cannot be opened
+## G2. Premiere's `.prproj` opens in part
 
 - **Have:** import through File ▸ Import, the Media Browser and `file.import`, on craft-libs'
   `craft-prproj`: sequences, bins, media, subclips, clips with speed and links, nested sequences,
   transitions, markers with their colours, Motion, audio levels and basic Color Grading. What an
   import leaves out, it reports.
   A folder import leaves Premiere projects out, so a job's auto-saves don't all import.
-- **Missing:** File ▸ Open; captions, graphics' layers, Opacity and blend modes, and effects
+  File ▸ Open takes a `.prproj` too: it starts a new project and imports into it.
+- **Missing:** captions, graphics' layers, Opacity and blend modes, and effects
   `craft-prproj` doesn't read; saving a `.prproj` ("Selection as Premiere Project"); measurement
   against real projects (G6).
 - **Impact:** the beta bar requires opening the target's main format; every switching editor's

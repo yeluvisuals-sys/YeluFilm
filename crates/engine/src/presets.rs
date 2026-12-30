@@ -241,6 +241,11 @@ impl PresetLibrary {
         filmcraft_format::atomic_write(&d.join(LIBRARY_INDEX), &bytes).map_err(|e| e.to_string())
     }
 
+    /// The folder the user's own files are kept in, once it is set.
+    pub(crate) fn data_dir(&self) -> Option<&Path> {
+        self.dir.as_deref()
+    }
+
     /// The preset library folder, creating it so users can drop files into it.
     pub fn library_dir(&self) -> Option<PathBuf> {
         let d = self.dir.as_ref()?.join(LIBRARY_DIR);
@@ -587,6 +592,7 @@ pub(crate) fn effect_instance(id: &str) -> EffectInstance {
         masks: Vec::new(),
         post_fader: false,
         essential: false,
+        label: None,
         layer: None,
         analysis: None,
     })

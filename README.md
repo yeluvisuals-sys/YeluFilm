@@ -13,7 +13,8 @@ stijl, maar is een eigen programma met een eigen repository.
 
 - **Pagina's onderaan**: Importeren, Assemblage, Montage, Effecten, Kleur, Audio en Exporteren.
 - **Montage**: bron- en programmamonitor, meerdere sporen, alle trimgereedschappen, multicam, titels en ondertitels.
-- **Kleur**: kleurwielen, curven, scopes en LUT's.
+- **Kleur**: eenvoudige nodes achter elkaar, kleurwielen, curven, scopes, log naar Rec. 709 door je camera te kiezen,
+  en je eigen LUT's bewaren (sleep een `.cube` in het venster of maak er een van je kleuren).
 - **Geluid**: mixer, effecten en luidheidsmeters.
 - **Hulp (F1)**: stel je vraag in gewone woorden. Je krijgt de stappen te zien, met de knop of het menu waar je moet
   zijn, en een YouTube-zoekopdracht die erbij past. Met een eigen API-sleutel kan Claude ook vrije vragen beantwoorden;
@@ -21,9 +22,8 @@ stijl, maar is een eigen programma met een eigen repository.
 - **Rustig**: het donkere, kalme thema van YeluStudio is de standaard. Andere thema's staan in Instellingen.
 - **Nederlands**: de interface volgt de taal van je systeem en is te wijzigen onder Bewerken ▸ Taal.
 
-YeluFilm is nog jong. Wat ontbreekt, staat in [docs/gaps.md](docs/gaps.md). De belangrijkste punten: projecten uit
-Premiere Pro openen lukt via FCP7 XML, AAF of OTIO en niet rechtstreeks, plug-ins (VST3, OpenFX) werken nog niet, en
-kleur werkt met lagen effecten en niet met een schema van nodes.
+YeluFilm is nog jong. Wat ontbreekt, staat in [docs/gaps.md](docs/gaps.md). De belangrijkste punten: een project
+uit Premiere Pro (`.prproj`) open je rechtstreeks, maar ondertitels, grafische lagen en sommige effecten komen niet mee. Plug-ins (VST3, OpenFX) werken nog niet. Kleurnodes staan achter elkaar; naast elkaar kan nog niet.
 
 ## Installeren op Windows
 

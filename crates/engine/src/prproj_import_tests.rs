@@ -98,3 +98,23 @@ fn a_damaged_premiere_project_is_reported_not_skipped() {
     assert_eq!(s.project.items.len(), before, "nothing half-imported");
     let _ = std::fs::remove_dir_all(&d);
 }
+
+#[test]
+fn opening_a_premiere_project_replaces_the_open_one_and_a_damaged_one_leaves_it_open() {
+    let d = tmp_dir("prproj-open");
+    let movie = d.join("example.mov");
+    make_movie(&movie, DemoScene::OceanSunset, 64, 36, 96);
+    let (good, bad) = (d.join("edit.prproj"), d.join("bad.prproj"));
+    std::fs::write(&good, linked_av_project(&movie.to_string_lossy())).unwrap();
+    std::fs::write(&bad, b"no project").unwrap();
+    let mut s = Session::default();
+    s.execute("file.openDemoProject", json!({})).unwrap();
+    let demo = s.project.name.clone();
+    assert!(s.execute("file.open", json!({"path": bad.to_string_lossy()})).is_err());
+    assert_eq!(s.project.name, demo);
+    s.execute("file.open", json!({"path": good.to_string_lossy()})).unwrap();
+    assert_eq!(s.project.name, "edit");
+    assert_eq!(s.active_sequence().unwrap().video_tracks[0].items.len(), 1, "its sequence is open");
+    assert!(s.path.is_none(), "saving asks for a new file instead of writing over the .prproj");
+    let _ = std::fs::remove_dir_all(&d);
+}

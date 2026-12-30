@@ -50,6 +50,31 @@
   }
  },
  {
+  "id": "premiere",
+  "action": "file.open",
+  "youtube": {
+   "nl": "premiere project exporteren xml",
+   "en": "move premiere project to another editor"
+  },
+  "keywords": "premiere prproj project openen overzetten adobe open migrate",
+  "nl": {
+   "title": "Een Premiere-project openen",
+   "steps": [
+    "Kies {cmd:file.open} en kies je .prproj-bestand. Het origineel blijft ongewijzigd.",
+    "Clips, tijdlijnen, overgangen, markeringen en basiskleur komen mee.",
+    "Ondertitels, grafische lagen en sommige effecten komen niet mee. YeluFilm meldt wat het overslaat."
+   ]
+  },
+  "en": {
+   "title": "Open a Premiere project",
+   "steps": [
+    "Choose {cmd:file.open} and pick your .prproj file. The original stays unchanged.",
+    "Clips, timelines, transitions, markers and basic colour come along.",
+    "Captions, graphic layers and some effects do not. YeluFilm reports what it leaves out."
+   ]
+  }
+ },
+ {
   "id": "cut",
   "action": "tool.razor",
   "youtube": {
@@ -393,14 +418,14 @@
    "nl": "kleurcorrectie video uitleg beginners",
    "en": "color correction for beginners video"
   },
-  "keywords": "kleur kleuren kleurcorrectie belichting witbalans contrast verzadiging donker licht color colour grading correction exposure white balance saturation lumetri",
+  "keywords": "kleur kleuren kleurcorrectie belichting witbalans contrast verzadiging donker licht color colour grading correction exposure white balance saturation",
   "nl": {
    "title": "Kleur en belichting verbeteren",
    "steps": [
     "Ga onderaan naar de pagina {t:Color} en selecteer de clip.",
     "Begin in {panel:LumetriColor} met {t:Exposure} en {t:Contrast}, en corrigeer daarna de witbalans.",
     "Kijk in {panel:LumetriScopes} of niets te donker of te licht wordt.",
-    "Zelfde kleur op meer clips? Kopieer de clip en kies {cmd:edit.pasteAttributes} op de andere."
+    "Zelfde kleur op alle clips? Klik in {panel:ColorNodes} op {t:Use on all clips}."
    ]
   },
   "en": {
@@ -409,32 +434,84 @@
     "Go to the {t:Color} page at the bottom and select the clip.",
     "In {panel:LumetriColor}, start with {t:Exposure} and {t:Contrast}, then correct the white balance.",
     "Watch {panel:LumetriScopes} to see that nothing gets too dark or too bright.",
-    "Same colour on more clips? Copy the clip and choose {cmd:edit.pasteAttributes} on the others."
+    "Same colour on every clip? In {panel:ColorNodes}, click {t:Use on all clips}."
+   ]
+  }
+ },
+ {
+  "id": "nodes",
+  "action": "window.panel.ColorNodes",
+  "youtube": {
+   "nl": "kleurbewerking met nodes uitleg beginners",
+   "en": "color grading nodes explained beginners"
+  },
+  "keywords": "node nodes knooppunt stap stappen kleurnodes masker deel volgorde step chain",
+  "nl": {
+   "title": "Kleuren aanpassen met nodes",
+   "steps": [
+    "Selecteer de clip en ga onderaan naar de pagina {t:Color}.",
+    "Klik in {panel:ColorNodes} op {t:New node}. Elke node is één stap, van links naar rechts.",
+    "Klik een node aan en schuif aan {t:Light}, {t:Contrast}, {t:Cold to warm} en {t:Colorful}.",
+    "Met {t:Only a part} werkt een node alleen binnen een ovaal op het beeld."
+   ]
+  },
+  "en": {
+   "title": "Change colours with nodes",
+   "steps": [
+    "Select the clip and go to the {t:Color} page at the bottom.",
+    "In {panel:ColorNodes}, click {t:New node}. Every node is one step, from left to right.",
+    "Click a node and move {t:Light}, {t:Contrast}, {t:Cold to warm} and {t:Colorful}.",
+    "{t:Only a part} makes a node work only inside an oval on the picture."
+   ]
+  }
+ },
+ {
+  "id": "log",
+  "action": "window.panel.ColorNodes",
+  "youtube": {
+   "nl": "log naar rec 709 omzetten uitleg",
+   "en": "convert log to rec 709"
+  },
+  "keywords": "log rec709 rec 709 slog s-log s-log3 vlog v-log clog c-log dlog grijs flets vaal omzetten convert flat grey camera kleurprofiel profile",
+  "nl": {
+   "title": "Log-beelden omzetten naar gewone kleuren",
+   "steps": [
+    "Selecteer de clip en ga onderaan naar de pagina {t:Color}.",
+    "Kies je camera bij {t:Camera (log to Rec. 709)}. Het beeld krijgt meteen gewone kleuren.",
+    "Dit geldt voor elke clip uit hetzelfde bestand. {t:Normal picture} zet het weer uit."
+   ]
+  },
+  "en": {
+   "title": "Turn log footage into normal colours",
+   "steps": [
+    "Select the clip and go to the {t:Color} page at the bottom.",
+    "Pick your camera at {t:Camera (log to Rec. 709)}. The picture gets normal colours at once.",
+    "This counts for every clip from the same file. {t:Normal picture} turns it off."
    ]
   }
  },
  {
   "id": "lut",
-  "action": "window.panel.LumetriColor",
+  "action": "window.panel.ColorNodes",
   "youtube": {
-   "nl": "LUT gebruiken log beelden uitleg",
-   "en": "how to use LUTs log footage"
+   "nl": "LUT gebruiken video uitleg",
+   "en": "how to use LUTs in video"
   },
-  "keywords": "lut look log cube filmlook s-log vlog kleurprofiel preset film look profile",
+  "keywords": "lut luts look cube 3dl filmlook preset film look uploaden upload eigen maken bewaren save own create",
   "nl": {
-   "title": "Een LUT of look gebruiken",
+   "title": "Een LUT toevoegen of zelf maken",
    "steps": [
-    "Selecteer de clip en open {panel:LumetriColor}.",
-    "Voor log-beelden kies je de LUT van je camera bij {t:Input LUT}.",
-    "Voor een sfeer kies je een {t:Look} en regel je hoe sterk die is met {t:Intensity}."
+    "Selecteer de clip en ga onderaan naar de pagina {t:Color}.",
+    "Klik in {panel:ColorNodes} op {t:Add LUT}, of sleep een .cube-bestand op het venster. Hij blijft bewaard voor al je projecten.",
+    "Zelf een LUT maken: stel de kleur in met nodes en klik op {t:Save as my LUT}."
    ]
   },
   "en": {
-   "title": "Use a LUT or look",
+   "title": "Add a LUT or make your own",
    "steps": [
-    "Select the clip and open {panel:LumetriColor}.",
-    "For log footage, pick your camera's LUT at {t:Input LUT}.",
-    "For a mood, pick a {t:Look} and set how strong it is with {t:Intensity}."
+    "Select the clip and go to the {t:Color} page at the bottom.",
+    "In {panel:ColorNodes}, click {t:Add LUT}, or drop a .cube file on the window. It stays available in all your projects.",
+    "To make your own, set the colour with nodes and click {t:Save as my LUT}."
    ]
   }
  },

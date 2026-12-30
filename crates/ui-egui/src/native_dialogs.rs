@@ -278,7 +278,7 @@ impl FileDialog {
                 if exts.iter().any(|ext| ext == "fcproj") { request.filter(tl!("All files"), &["*"]) } else { request }
             }
             Self::OpenFile { filter, exts } => with_filter(PickRequest::open("import"), &filter, &exts),
-            Self::OpenProject => PickRequest::open("project").filter(tl!("YeluFilm Project"), &["fcproj"]),
+            Self::OpenProject => PickRequest::open("project").filter(tl!("YeluFilm or Premiere project"), &["fcproj", "prproj"]),
             Self::SaveProject { name } => {
                 suggest_save_name(PickRequest::save("project").filter(tl!("YeluFilm Project"), &["fcproj"]), &name).suggested_extension("fcproj").save_as(true)
             }

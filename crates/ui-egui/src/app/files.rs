@@ -165,7 +165,10 @@ impl FilmcraftApp {
             "file.open" => {
                 // where the system's type database lacks `.fcproj`, "All files" keeps saved projects reachable
                 // By reference: a browser answers with the file's handle, which opens like a dropped project.
-                let request = PickRequest::open("project").filter(tl!("YeluFilm Project"), &["fcproj"]).filter(tl!("All files"), &["*"]).by_reference();
+                let request = PickRequest::open("project")
+                    .filter(tl!("YeluFilm or Premiere project"), &["fcproj", "prproj"])
+                    .filter(tl!("All files"), &["*"])
+                    .by_reference();
                 let ctx = ctx.clone();
                 self.pick_by_reference(
                     request,
