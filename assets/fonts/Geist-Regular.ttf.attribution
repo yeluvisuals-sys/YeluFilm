@@ -1,0 +1,8 @@
+asset:        Geist-Regular.ttf
+title:        Geist Regular (UI typeface)
+author:       The Geist Project Authors (Vercel, basement.studio)
+source:       https://github.com/vercel/geist-font
+license:      OFL-1.1
+license-file: assets/fonts/OFL-Geist.txt
+added:        2026-12-30 by Claude (agent) for Yelu Visuals
+notes:        Static instance of the variable font Geist[wght].ttf (fontTools varLib.instancer), embedded via include_bytes! in crates/text/src/fonts.rs for the interface.

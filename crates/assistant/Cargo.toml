@@ -1,0 +1,21 @@
+[package]
+name = "filmcraft-assistant"
+description = "YeluFilm's optional AI help: answers a how-to question with Claude and finds a YouTube video for it (native only)"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+# The official Claude SDK (MIT OR Apache-2.0; needs a C compiler for its TLS). It is async only: `ask` runs on its own thread.
+anthropic = { version = "0.5.0", default-features = false, features = ["rustls"] }
+tokio = { version = "1", default-features = false, features = ["rt", "net", "time"] }
+serde_json = { workspace = true }
+url = { workspace = true }
+
+[dev-dependencies]
+anthropic = { version = "0.5.0", default-features = false, features = ["rustls", "test-util"] }
+tempfile = "3.27"

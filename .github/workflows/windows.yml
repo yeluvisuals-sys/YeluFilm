@@ -1,0 +1,81 @@
+# Bouwt het Windows-installatiebestand op een Windows-machine van GitHub.
+# Bij elke push naar main en bij elke pull request: installatiebestand als download bij de run.
+# Bij een versielabel (v0.1.0, ...): installatiebestand ook bij de release.
+name: Windows-installatie
+
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: windows-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    timeout-minutes: 180
+    env:
+      CARGO_TERM_COLOR: always
+      CARGO_INCREMENTAL: 0
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Rust bijwerken
+        run: rustup update stable && rustup default stable
+      - uses: Swatinem/rust-cache@v2
+      - name: YeluFilm bouwen
+        run: cargo build --release --locked -p filmcraft -p filmcraft-cli
+      - name: Programmamap samenstellen
+        shell: pwsh
+        run: |
+          $dist = New-Item -ItemType Directory -Force dist\YeluFilm
+          Copy-Item target\release\yelufilm.exe, target\release\filmcraft-cli.exe $dist
+          Copy-Item LICENSE-MIT, LICENSE-APACHE, NOTICE, ATTRIBUTION.md $dist
+          Copy-Item assets\fonts\OFL-*.txt $dist
+      - name: Installatiebestand maken
+        shell: pwsh
+        run: |
+          $iscc = "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe"
+          if (!(Test-Path $iscc)) { choco install innosetup -y --no-progress }
+          $version = (cargo metadata --no-deps --format-version 1 | ConvertFrom-Json).packages.Where({ $_.name -eq 'filmcraft' })[0].version
+          & $iscc "/DAppVersion=$version" packaging\windows\installer.iss
+          if ($LASTEXITCODE -ne 0) { throw 'Installatiebestand maken mislukt' }
+      - name: Installeren en opstarttest
+        shell: pwsh
+        run: |
+          $setup = Get-ChildItem dist\YeluFilm-Setup-*.exe | Select-Object -First 1
+          $p = Start-Process $setup.FullName -ArgumentList '/VERYSILENT','/SUPPRESSMSGBOXES','/NORESTART' -Wait -PassThru
+          if ($p.ExitCode -ne 0) { throw "Installeren mislukt: $($p.ExitCode)" }
+          $exe = Join-Path $env:ProgramFiles 'YeluFilm\yelufilm.exe'
+          if (!(Test-Path $exe)) { throw "Niet geïnstalleerd: $exe" }
+          $app = Start-Process $exe -ArgumentList '--demo','--data-dir',"$env:RUNNER_TEMP\yelufilm" -PassThru
+          Start-Sleep -Seconds 20
+          if ($app.HasExited) { throw "YeluFilm bleef niet open: $($app.ExitCode)" }
+          Stop-Process -Id $app.Id
+      - uses: actions/upload-artifact@v6
+        with:
+          name: YeluFilm-Windows
+          path: dist/YeluFilm-Setup-*.exe
+          if-no-files-found: error
+
+  release:
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: windows
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v7
+        with:
+          name: YeluFilm-Windows
+      - uses: softprops/action-gh-release@v2
+        with:
+          files: YeluFilm-Setup-*.exe

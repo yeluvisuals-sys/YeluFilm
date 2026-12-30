@@ -1,0 +1,8 @@
+asset:        nl.tsv
+title:        Dutch interface translation catalog
+author:       YeluFilm contributors
+source:       original work
+license:      MIT OR Apache-2.0
+license-file: LICENSE-MIT and LICENSE-APACHE
+added:        2026-12-30 by Yelu Visuals
+notes:        Original English-to-Dutch interface translations using ordinary video-editing vocabulary.

@@ -1,0 +1,891 @@
+[
+ {
+  "id": "import",
+  "action": "file.import",
+  "youtube": {
+   "nl": "videomontage voor beginners beelden importeren",
+   "en": "video editing for beginners import footage"
+  },
+  "keywords": "importeren inladen toevoegen bestand video foto muziek beelden openen map import footage media add file load",
+  "nl": {
+   "title": "Beelden, foto's en muziek toevoegen",
+   "steps": [
+    "Kies {cmd:file.import} en selecteer je bestanden.",
+    "Je kunt bestanden ook gewoon in het venster slepen.",
+    "Ze staan daarna in {panel:Project}. Sleep ze van daar naar de tijdlijn."
+   ]
+  },
+  "en": {
+   "title": "Add footage, photos and music",
+   "steps": [
+    "Choose {cmd:file.import} and select your files.",
+    "You can also just drag files into the window.",
+    "They appear in {panel:Project}. Drag them from there to the timeline."
+   ]
+  }
+ },
+ {
+  "id": "newproject",
+  "action": "file.newProject",
+  "youtube": {
+   "nl": "videobewerking nieuw project instellingen beginners",
+   "en": "video editing new project settings beginners"
+  },
+  "keywords": "nieuw project beginnen starten opstarten maken new project start begin create",
+  "nl": {
+   "title": "Een nieuw project beginnen",
+   "steps": [
+    "Kies {cmd:file.newProject}, geef het een naam en bevestig.",
+    "Sleep je eerste clip naar de lege tijdlijn: YeluFilm maakt dan een sequentie die bij die clip past.",
+    "Wil je eerst rondkijken? Open {cmd:file.openDemoProject}."
+   ]
+  },
+  "en": {
+   "title": "Start a new project",
+   "steps": [
+    "Choose {cmd:file.newProject}, name it and confirm.",
+    "Drag your first clip to the empty timeline: YeluFilm makes a sequence that fits that clip.",
+    "Want to look around first? Open {cmd:file.openDemoProject}."
+   ]
+  }
+ },
+ {
+  "id": "cut",
+  "action": "tool.razor",
+  "youtube": {
+   "nl": "video knippen en monteren uitleg beginners",
+   "en": "how to cut video clips editing tutorial"
+  },
+  "keywords": "knippen snijden splitsen doorknippen scheermes mes delen cut split razor blade slice trim",
+  "nl": {
+   "title": "Een clip knippen",
+   "steps": [
+    "Zet de afspeelkop op de plek waar je wilt knippen.",
+    "Kies {cmd:sequence.addEdit}. De clip is nu in twee delen.",
+    "Met de muis knippen kan ook: pak {cmd:tool.razor} en klik op de clip.",
+    "Pak daarna {cmd:tool.selection} om weer te selecteren."
+   ]
+  },
+  "en": {
+   "title": "Cut a clip",
+   "steps": [
+    "Put the playhead where you want to cut.",
+    "Choose {cmd:sequence.addEdit}. The clip is now in two parts.",
+    "You can also cut with the mouse: take {cmd:tool.razor} and click the clip.",
+    "Then take {cmd:tool.selection} to select again."
+   ]
+  }
+ },
+ {
+  "id": "ripple",
+  "action": "edit.rippleDelete",
+  "youtube": {
+   "nl": "ripple delete uitleg gaten in tijdlijn verwijderen",
+   "en": "ripple delete timeline gaps tutorial"
+  },
+  "keywords": "verwijderen wissen weghalen gat gaten leeg sluiten ripple delete remove gap close empty",
+  "nl": {
+   "title": "Een stuk weghalen zonder gat",
+   "steps": [
+    "Klik op het stuk dat weg mag.",
+    "Kies {cmd:edit.rippleDelete}. Alles erachter schuift op.",
+    "Staat er al een gat? Kies {cmd:sequence.closeGap}."
+   ]
+  },
+  "en": {
+   "title": "Remove a part without leaving a gap",
+   "steps": [
+    "Click the part you want to remove.",
+    "Choose {cmd:edit.rippleDelete}. Everything after it moves up.",
+    "Is there already a gap? Choose {cmd:sequence.closeGap}."
+   ]
+  }
+ },
+ {
+  "id": "trim",
+  "action": "tool.ripple",
+  "youtube": {
+   "nl": "clips trimmen ripple en rolling edit uitleg",
+   "en": "ripple edit rolling edit trimming tutorial"
+  },
+  "keywords": "trimmen inkorten verlengen langer korter rand lengte trim shorten extend edge duration",
+  "nl": {
+   "title": "Een clip korter of langer maken",
+   "steps": [
+    "Sleep met {cmd:tool.selection} aan het begin of einde van de clip.",
+    "Moet de rest meeschuiven? Gebruik {cmd:tool.ripple}.",
+    "Snel tot aan de afspeelkop inkorten: {cmd:trim.ripplePrevious} voor het begin en {cmd:trim.rippleNext} voor het einde."
+   ]
+  },
+  "en": {
+   "title": "Make a clip shorter or longer",
+   "steps": [
+    "With {cmd:tool.selection}, drag the start or end of the clip.",
+    "Should the rest move along? Use {cmd:tool.ripple}.",
+    "To trim quickly up to the playhead: {cmd:trim.ripplePrevious} for the start and {cmd:trim.rippleNext} for the end."
+   ]
+  }
+ },
+ {
+  "id": "jcut",
+  "action": "clip.link",
+  "youtube": {
+   "nl": "J cut en L cut uitleg montage",
+   "en": "J cut and L cut explained"
+  },
+  "keywords": "j-cut l-cut jcut lcut geluid eerder later beeld los loskoppelen ontkoppelen unlink split edit audio before video",
+  "nl": {
+   "title": "Geluid eerder of later laten beginnen dan beeld",
+   "steps": [
+    "Selecteer de clip en kies {cmd:clip.link}: dat maakt een gekoppelde clip los. Beeld en geluid zitten dan los van elkaar.",
+    "Sleep alleen het begin of einde van het geluid voorbij de knip.",
+    "Koppel ze daarna weer met {cmd:clip.link}, zodat ze samen blijven."
+   ]
+  },
+  "en": {
+   "title": "Start the sound before or after the picture",
+   "steps": [
+    "Select the clip and choose {cmd:clip.link}: that separates a linked clip. Picture and sound are now separate.",
+    "Drag only the start or end of the sound past the cut.",
+    "Join them again with {cmd:clip.link} so they stay together."
+   ]
+  }
+ },
+ {
+  "id": "speed",
+  "action": "clip.speedDuration",
+  "youtube": {
+   "nl": "slow motion maken video bewerken uitleg",
+   "en": "slow motion speed duration editing tutorial"
+  },
+  "keywords": "snelheid sneller trager langzaam slowmotion slow motion versnellen vertragen omkeren achteruit speed faster slower reverse timelapse",
+  "nl": {
+   "title": "Sneller, trager of achteruit afspelen",
+   "steps": [
+    "Selecteer de clip en kies {cmd:clip.speedDuration}.",
+    "Vul bijvoorbeeld 50% in voor slow motion of 200% voor dubbel zo snel. Hier staat ook de keuze voor achteruit.",
+    "Met {cmd:tool.rateStretch} trek je een clip precies op lengte."
+   ]
+  },
+  "en": {
+   "title": "Play faster, slower or in reverse",
+   "steps": [
+    "Select the clip and choose {cmd:clip.speedDuration}.",
+    "Enter 50% for slow motion or 200% for twice as fast, for example. The choice for reverse is here too.",
+    "With {cmd:tool.rateStretch} you stretch a clip to an exact length."
+   ]
+  }
+ },
+ {
+  "id": "freeze",
+  "action": "clip.insertFrameHoldSegment",
+  "youtube": {
+   "nl": "freeze frame maken video uitleg",
+   "en": "freeze frame effect tutorial"
+  },
+  "keywords": "stilstaand bevriezen freeze frame stilzetten beeld vasthouden still hold pause",
+  "nl": {
+   "title": "Het beeld laten stilstaan",
+   "steps": [
+    "Zet de afspeelkop op het beeld dat je wilt vasthouden en selecteer de clip.",
+    "Kies {cmd:clip.insertFrameHoldSegment}.",
+    "Maak het stilstaande stuk langer of korter door aan de rand te slepen."
+   ]
+  },
+  "en": {
+   "title": "Freeze the picture",
+   "steps": [
+    "Put the playhead on the picture you want to hold and select the clip.",
+    "Choose {cmd:clip.insertFrameHoldSegment}.",
+    "Make the still part longer or shorter by dragging its edge."
+   ]
+  }
+ },
+ {
+  "id": "transition",
+  "action": "sequence.applyVideoTransition",
+  "youtube": {
+   "nl": "video overgangen toevoegen uitleg cross dissolve",
+   "en": "video transitions cross dissolve tutorial"
+  },
+  "keywords": "overgang overgangen vloeien overvloeien dissolve transitie transition crossfade blend between clips",
+  "nl": {
+   "title": "Een overgang tussen clips zetten",
+   "steps": [
+    "Zet de afspeelkop op de knip tussen twee clips.",
+    "Kies {cmd:sequence.applyVideoTransition}. Voor geluid: {cmd:sequence.applyAudioTransition}.",
+    "Andere overgangen staan in {panel:Effects}. Sleep er een op de knip.",
+    "Sleep aan de rand van de overgang om hem langer of korter te maken."
+   ]
+  },
+  "en": {
+   "title": "Put a transition between clips",
+   "steps": [
+    "Put the playhead on the cut between two clips.",
+    "Choose {cmd:sequence.applyVideoTransition}. For sound: {cmd:sequence.applyAudioTransition}.",
+    "More transitions are in {panel:Effects}. Drag one onto the cut.",
+    "Drag the edge of the transition to make it longer or shorter."
+   ]
+  }
+ },
+ {
+  "id": "effects",
+  "action": "window.panel.Effects",
+  "youtube": {
+   "nl": "video effecten toevoegen en aanpassen uitleg",
+   "en": "video effects editing tutorial"
+  },
+  "keywords": "effect effecten filter toevoegen blur wazig vervagen effects filter add gaussian mosaic",
+  "nl": {
+   "title": "Een effect toevoegen",
+   "steps": [
+    "Open {panel:Effects} en zoek het effect, bijvoorbeeld een vervaging.",
+    "Sleep het op je clip.",
+    "Pas het aan in {panel:EffectControls}."
+   ]
+  },
+  "en": {
+   "title": "Add an effect",
+   "steps": [
+    "Open {panel:Effects} and find the effect, a blur for example.",
+    "Drag it onto your clip.",
+    "Adjust it in {panel:EffectControls}."
+   ]
+  }
+ },
+ {
+  "id": "keyframes",
+  "action": "window.panel.EffectControls",
+  "youtube": {
+   "nl": "keyframes uitleg animatie video bewerken",
+   "en": "keyframes explained video editing"
+  },
+  "keywords": "keyframe keyframes animeren animatie bewegen inzoomen zoomen beweging animate animation zoom move motion pan",
+  "nl": {
+   "title": "Iets laten bewegen of inzoomen (keyframes)",
+   "steps": [
+    "Selecteer de clip en open {panel:EffectControls}.",
+    "Zet de afspeelkop aan het begin en klik op de stopwatch naast bijvoorbeeld {t:Scale} of {t:Position}.",
+    "Ga verder in de tijd en verander de waarde. YeluFilm zet zelf een tweede keyframe.",
+    "Rechtsklik op een keyframe om de beweging zachter te laten beginnen of eindigen."
+   ]
+  },
+  "en": {
+   "title": "Make something move or zoom in (keyframes)",
+   "steps": [
+    "Select the clip and open {panel:EffectControls}.",
+    "Put the playhead at the start and click the stopwatch next to {t:Scale} or {t:Position}, for example.",
+    "Move on in time and change the value. YeluFilm adds a second keyframe itself.",
+    "Right-click a keyframe to make the movement start or end more gently."
+   ]
+  }
+ },
+ {
+  "id": "resize",
+  "action": "window.panel.EffectControls",
+  "youtube": {
+   "nl": "video vergroten verplaatsen draaien bijsnijden uitleg",
+   "en": "scale position rotate crop video tutorial"
+  },
+  "keywords": "grootte vergroten verkleinen draaien roteren bijsnijden positie schalen beeld in beeld crop scale resize rotate position picture in picture pip",
+  "nl": {
+   "title": "Beeld vergroten, verplaatsen, draaien of bijsnijden",
+   "steps": [
+    "Selecteer de clip en open {panel:EffectControls}.",
+    "Verander {t:Scale}, {t:Position} of {t:Rotation}.",
+    "Bijsnijden: zoek {t:Crop} in {panel:Effects} en sleep dat op de clip.",
+    "Beeld in beeld maak je met twee clips boven elkaar, waarvan je de bovenste verkleint."
+   ]
+  },
+  "en": {
+   "title": "Resize, move, rotate or crop the picture",
+   "steps": [
+    "Select the clip and open {panel:EffectControls}.",
+    "Change {t:Scale}, {t:Position} or {t:Rotation}.",
+    "To crop: find {t:Crop} in {panel:Effects} and drag it onto the clip.",
+    "For picture in picture, stack two clips and make the top one smaller."
+   ]
+  }
+ },
+ {
+  "id": "title",
+  "action": "graphics.newText",
+  "youtube": {
+   "nl": "titels en tekst toevoegen video bewerken",
+   "en": "add titles and text to video tutorial"
+  },
+  "keywords": "tekst titel titels letters naam ondertitel lettertype schrijven text title titles lower third font caption write",
+  "nl": {
+   "title": "Tekst of een titel toevoegen",
+   "steps": [
+    "Zet de afspeelkop waar de tekst moet beginnen en kies {cmd:graphics.newText}.",
+    "Typ je tekst in het beeld.",
+    "Lettertype, kleur en plaats pas je aan in {panel:EssentialGraphics} of {panel:Properties}."
+   ]
+  },
+  "en": {
+   "title": "Add text or a title",
+   "steps": [
+    "Put the playhead where the text should start and choose {cmd:graphics.newText}.",
+    "Type your text in the picture.",
+    "Change font, colour and position in {panel:EssentialGraphics} or {panel:Properties}."
+   ]
+  }
+ },
+ {
+  "id": "captions",
+  "action": "window.panel.Text",
+  "youtube": {
+   "nl": "automatische ondertiteling maken video",
+   "en": "automatic captions subtitles video editing tutorial"
+  },
+  "keywords": "ondertitels ondertiteling ondertitelen automatisch transcriberen uitschrijven spraak captions subtitles srt transcribe speech",
+  "nl": {
+   "title": "Ondertitels maken",
+   "steps": [
+    "Open {panel:Text} en laat YeluFilm de spraak uitschrijven. De eerste keer moet je daarvoor een spraakmodel downloaden.",
+    "Kies daarna {cmd:transcript.createCaptions}.",
+    "Verbeter de tekst in hetzelfde paneel.",
+    "Heb je al een ondertitelbestand? Importeer dat zoals een gewoon bestand."
+   ]
+  },
+  "en": {
+   "title": "Make subtitles",
+   "steps": [
+    "Open {panel:Text} and let YeluFilm write out the speech. The first time you need to download a speech model for that.",
+    "Then choose {cmd:transcript.createCaptions}.",
+    "Correct the text in the same panel.",
+    "Already have a caption file? Import it like any other file."
+   ]
+  }
+ },
+ {
+  "id": "textedit",
+  "action": "window.panel.Text",
+  "youtube": {
+   "nl": "video monteren op basis van tekst transcript",
+   "en": "text based editing transcript tutorial"
+  },
+  "keywords": "transcript eh stopwoorden pauzes stiltes tekstgebaseerd uitschrijven filler words silence pauses text based editing",
+  "nl": {
+   "title": "Stiltes en stopwoorden verwijderen",
+   "steps": [
+    "Laat eerst de spraak uitschrijven in {panel:Text}.",
+    "Kies {cmd:transcript.removePauses} voor stiltes.",
+    "Kies {cmd:transcript.removeFillers} voor stopwoorden.",
+    "Bekijk het resultaat. Ongedaan maken kan met {cmd:edit.undo}."
+   ]
+  },
+  "en": {
+   "title": "Remove silences and filler words",
+   "steps": [
+    "First have the speech written out in {panel:Text}.",
+    "Choose {cmd:transcript.removePauses} for silences.",
+    "Choose {cmd:transcript.removeFillers} for filler words.",
+    "Check the result. You can undo with {cmd:edit.undo}."
+   ]
+  }
+ },
+ {
+  "id": "color",
+  "action": "window.workspace.color",
+  "youtube": {
+   "nl": "kleurcorrectie video uitleg beginners",
+   "en": "color correction for beginners video"
+  },
+  "keywords": "kleur kleuren kleurcorrectie belichting witbalans contrast verzadiging donker licht color colour grading correction exposure white balance saturation lumetri",
+  "nl": {
+   "title": "Kleur en belichting verbeteren",
+   "steps": [
+    "Ga onderaan naar de pagina {t:Color} en selecteer de clip.",
+    "Begin in {panel:LumetriColor} met {t:Exposure} en {t:Contrast}, en corrigeer daarna de witbalans.",
+    "Kijk in {panel:LumetriScopes} of niets te donker of te licht wordt.",
+    "Zelfde kleur op meer clips? Kopieer de clip en kies {cmd:edit.pasteAttributes} op de andere."
+   ]
+  },
+  "en": {
+   "title": "Improve colour and exposure",
+   "steps": [
+    "Go to the {t:Color} page at the bottom and select the clip.",
+    "In {panel:LumetriColor}, start with {t:Exposure} and {t:Contrast}, then correct the white balance.",
+    "Watch {panel:LumetriScopes} to see that nothing gets too dark or too bright.",
+    "Same colour on more clips? Copy the clip and choose {cmd:edit.pasteAttributes} on the others."
+   ]
+  }
+ },
+ {
+  "id": "lut",
+  "action": "window.panel.LumetriColor",
+  "youtube": {
+   "nl": "LUT gebruiken log beelden uitleg",
+   "en": "how to use LUTs log footage"
+  },
+  "keywords": "lut look log cube filmlook s-log vlog kleurprofiel preset film look profile",
+  "nl": {
+   "title": "Een LUT of look gebruiken",
+   "steps": [
+    "Selecteer de clip en open {panel:LumetriColor}.",
+    "Voor log-beelden kies je de LUT van je camera bij {t:Input LUT}.",
+    "Voor een sfeer kies je een {t:Look} en regel je hoe sterk die is met {t:Intensity}."
+   ]
+  },
+  "en": {
+   "title": "Use a LUT or look",
+   "steps": [
+    "Select the clip and open {panel:LumetriColor}.",
+    "For log footage, pick your camera's LUT at {t:Input LUT}.",
+    "For a mood, pick a {t:Look} and set how strong it is with {t:Intensity}."
+   ]
+  }
+ },
+ {
+  "id": "adjustment",
+  "action": "file.newAdjustmentLayer",
+  "youtube": {
+   "nl": "adjustment layer uitleg video bewerken",
+   "en": "adjustment layer tutorial video editing"
+  },
+  "keywords": "aanpassingslaag laag alles tegelijk hele video adjustment layer all clips at once",
+  "nl": {
+   "title": "Een effect op meerdere clips tegelijk zetten",
+   "steps": [
+    "Kies {cmd:file.newAdjustmentLayer}.",
+    "Sleep de laag vanuit {panel:Project} naar een videospoor boven je clips.",
+    "Zet het effect of de kleur op die laag. Alles eronder verandert mee."
+   ]
+  },
+  "en": {
+   "title": "Put one effect on several clips at once",
+   "steps": [
+    "Choose {cmd:file.newAdjustmentLayer}.",
+    "Drag the layer from {panel:Project} to a video track above your clips.",
+    "Put the effect or colour on that layer. Everything below it changes too."
+   ]
+  }
+ },
+ {
+  "id": "greenscreen",
+  "action": "window.panel.Effects",
+  "youtube": {
+   "nl": "green screen verwijderen video uitleg",
+   "en": "green screen chroma key tutorial"
+  },
+  "keywords": "greenscreen groen scherm achtergrond verwijderen key keying chroma green screen background remove",
+  "nl": {
+   "title": "Een greenscreen weghalen",
+   "steps": [
+    "Zet de clip met greenscreen op een spoor boven de nieuwe achtergrond.",
+    "Zoek in {panel:Effects} naar een effect in de groep {t:Keying} en sleep het op de clip.",
+    "Kies in {panel:EffectControls} de groene kleur met het pipet en stel bij tot de randen schoon zijn."
+   ]
+  },
+  "en": {
+   "title": "Remove a green screen",
+   "steps": [
+    "Put the green screen clip on a track above the new background.",
+    "In {panel:Effects}, find an effect in the {t:Keying} group and drag it onto the clip.",
+    "In {panel:EffectControls}, pick the green with the eyedropper and adjust until the edges are clean."
+   ]
+  }
+ },
+ {
+  "id": "stabilize",
+  "action": "window.panel.Effects",
+  "youtube": {
+   "nl": "schokkerige video stabiliseren uitleg",
+   "en": "stabilize shaky video tutorial"
+  },
+  "keywords": "stabiliseren schokkerig trillen bewogen shaky stabilize stabilise warp shake",
+  "nl": {
+   "title": "Schokkerige beelden rustiger maken",
+   "steps": [
+    "Zoek {t:Warp Stabilizer} in {panel:Effects} en sleep het op de clip.",
+    "Wacht tot de analyse klaar is. Je kunt ondertussen verder werken.",
+    "Ziet het er vervormd uit? Maak het effect zachter in {panel:EffectControls}."
+   ]
+  },
+  "en": {
+   "title": "Steady shaky footage",
+   "steps": [
+    "Find {t:Warp Stabilizer} in {panel:Effects} and drag it onto the clip.",
+    "Wait for the analysis to finish. You can keep working meanwhile.",
+    "Does it look warped? Lower the effect in {panel:EffectControls}."
+   ]
+  }
+ },
+ {
+  "id": "volume",
+  "action": "clip.audioGain",
+  "youtube": {
+   "nl": "geluid volume aanpassen video bewerken",
+   "en": "adjust audio volume levels video editing"
+  },
+  "keywords": "volume geluid harder zachter luider stiller niveau audio gain loud quiet level db",
+  "nl": {
+   "title": "Geluid harder of zachter zetten",
+   "steps": [
+    "Selecteer de clip en kies {cmd:clip.audioGain}.",
+    "Voor losse stukken sleep je de volumelijn op de clip in de tijdlijn omhoog of omlaag.",
+    "Houd de {panel:AudioMeters} in de gaten: rood is te hard."
+   ]
+  },
+  "en": {
+   "title": "Make sound louder or quieter",
+   "steps": [
+    "Select the clip and choose {cmd:clip.audioGain}.",
+    "For parts of a clip, drag the volume line on the clip in the timeline up or down.",
+    "Watch the {panel:AudioMeters}: red is too loud."
+   ]
+  }
+ },
+ {
+  "id": "sound",
+  "action": "window.workspace.audio",
+  "youtube": {
+   "nl": "stem verbeteren ruis verwijderen video geluid",
+   "en": "improve voice audio remove noise video editing"
+  },
+  "keywords": "ruis brom stem spraak verbeteren dialoog echo galm opschonen noise hum voice dialogue clean reverb enhance",
+  "nl": {
+   "title": "Spraak verstaanbaarder maken en ruis verminderen",
+   "steps": [
+    "Ga onderaan naar de pagina {t:Audio} en selecteer de clip.",
+    "Kies in {panel:EssentialSound} dat het om een dialoog gaat.",
+    "Verminder daar ruis, brom of galm, en luister na elke stap."
+   ]
+  },
+  "en": {
+   "title": "Make speech clearer and reduce noise",
+   "steps": [
+    "Go to the {t:Audio} page at the bottom and select the clip.",
+    "In {panel:EssentialSound}, set the clip as dialogue.",
+    "Reduce noise, hum or reverb there, and listen after each step."
+   ]
+  }
+ },
+ {
+  "id": "ducking",
+  "action": "window.panel.EssentialSound",
+  "youtube": {
+   "nl": "muziek zachter tijdens spraak audio ducking",
+   "en": "audio ducking music under voice tutorial"
+  },
+  "keywords": "muziek zachter onder stem spraak ducking achtergrondmuziek automatisch music lower under voice background duck",
+  "nl": {
+   "title": "Muziek zachter zetten als er iemand praat",
+   "steps": [
+    "Selecteer de spraak en geef die in {panel:EssentialSound} het type dialoog.",
+    "Selecteer de muziek en geef die het type muziek.",
+    "Zet bij de muziek ducking aan en laat de keyframes maken."
+   ]
+  },
+  "en": {
+   "title": "Lower the music when someone speaks",
+   "steps": [
+    "Select the speech and set it to dialogue in {panel:EssentialSound}.",
+    "Select the music and set it to music.",
+    "Turn on ducking for the music and generate the keyframes."
+   ]
+  }
+ },
+ {
+  "id": "voiceover",
+  "action": "voiceover.settingsDialog",
+  "youtube": {
+   "nl": "voice-over opnemen video bewerken",
+   "en": "record voice over video editing"
+  },
+  "keywords": "voice-over voiceover inspreken opnemen microfoon stem record microphone narration",
+  "nl": {
+   "title": "Een voice-over inspreken",
+   "steps": [
+    "Kies je microfoon bij {cmd:voiceover.settingsDialog}.",
+    "Zet de afspeelkop waar je wilt beginnen.",
+    "Klik op de microfoon van het audiospoor om op te nemen, en nog eens om te stoppen.",
+    "Liever niet zelf praten? {panel:TextToSpeech} leest een tekst voor."
+   ]
+  },
+  "en": {
+   "title": "Record a voice-over",
+   "steps": [
+    "Pick your microphone in {cmd:voiceover.settingsDialog}.",
+    "Put the playhead where you want to start.",
+    "Click the microphone on the audio track to record, and again to stop.",
+    "Rather not speak yourself? {panel:TextToSpeech} reads a text aloud."
+   ]
+  }
+ },
+ {
+  "id": "multicam",
+  "action": "clip.createMulticam",
+  "youtube": {
+   "nl": "multicam montage uitleg",
+   "en": "multicam editing tutorial"
+  },
+  "keywords": "multicam meerdere camera camera's hoeken synchroniseren wisselen multi camera angles sync switch",
+  "nl": {
+   "title": "Met meerdere camera's monteren",
+   "steps": [
+    "Selecteer de opnames van alle camera's in {panel:Project} en kies {cmd:clip.createMulticam}.",
+    "Laat ze gelijkzetten op geluid.",
+    "Sleep het resultaat naar de tijdlijn en zet {cmd:multicam.toggleView} aan.",
+    "Speel af en klik op de camera die je wilt zien."
+   ]
+  },
+  "en": {
+   "title": "Edit with several cameras",
+   "steps": [
+    "Select the footage of all cameras in {panel:Project} and choose {cmd:clip.createMulticam}.",
+    "Have them lined up by sound.",
+    "Drag the result to the timeline and turn on {cmd:multicam.toggleView}.",
+    "Play and click the camera you want to see."
+   ]
+  }
+ },
+ {
+  "id": "nest",
+  "action": "clip.nest",
+  "youtube": {
+   "nl": "nested sequence uitleg video bewerken",
+   "en": "nested sequences explained"
+  },
+  "keywords": "nesten samenvoegen groeperen combineren samengestelde nest group combine compound sequence",
+  "nl": {
+   "title": "Meerdere clips als één clip behandelen",
+   "steps": [
+    "Selecteer de clips en kies {cmd:clip.nest}.",
+    "Ze staan nu als één clip in de tijdlijn.",
+    "Dubbelklik erop om de losse clips weer te bewerken."
+   ]
+  },
+  "en": {
+   "title": "Treat several clips as one",
+   "steps": [
+    "Select the clips and choose {cmd:clip.nest}.",
+    "They are now one clip in the timeline.",
+    "Double-click it to edit the separate clips again."
+   ]
+  }
+ },
+ {
+  "id": "markers",
+  "action": "markers.add",
+  "youtube": {
+   "nl": "markers gebruiken video montage uitleg",
+   "en": "using markers video editing tutorial"
+  },
+  "keywords": "markering markeren marker notitie hoofdstuk hoofdstukken marker chapter note mark beat",
+  "nl": {
+   "title": "Een plek markeren of hoofdstukken maken",
+   "steps": [
+    "Zet de afspeelkop op de plek en kies {cmd:markers.add}.",
+    "Voor een hoofdstuk kies je {cmd:markers.addChapter}.",
+    "Spring van marker naar marker met {cmd:markers.goNext}."
+   ]
+  },
+  "en": {
+   "title": "Mark a spot or make chapters",
+   "steps": [
+    "Put the playhead on the spot and choose {cmd:markers.add}.",
+    "For a chapter, choose {cmd:markers.addChapter}.",
+    "Jump from marker to marker with {cmd:markers.goNext}."
+   ]
+  }
+ },
+ {
+  "id": "vertical",
+  "action": "window.workspace.vertical",
+  "youtube": {
+   "nl": "verticale video maken reels tiktok shorts bewerken",
+   "en": "edit vertical video reels shorts tiktok"
+  },
+  "keywords": "verticaal staand reels tiktok shorts instagram formaat 9:16 vierkant vertical portrait aspect ratio square",
+  "nl": {
+   "title": "Een staande video maken voor Reels, TikTok of Shorts",
+   "steps": [
+    "Kies {cmd:sequence.settings} en zet het beeldformaat op 1080 bij 1920.",
+    "Zoek {t:Auto Reframe} in {panel:Effects} en sleep het op je clips, zodat het onderwerp in beeld blijft.",
+    "De werkruimte {cmd:window.workspace.vertical} geeft je een groot staand voorbeeld."
+   ]
+  },
+  "en": {
+   "title": "Make a vertical video for Reels, TikTok or Shorts",
+   "steps": [
+    "Choose {cmd:sequence.settings} and set the frame size to 1080 by 1920.",
+    "Find {t:Auto Reframe} in {panel:Effects} and drag it onto your clips, so the subject stays in the picture.",
+    "The workspace {cmd:window.workspace.vertical} gives you a large vertical preview."
+   ]
+  }
+ },
+ {
+  "id": "export",
+  "action": "mode.export",
+  "youtube": {
+   "nl": "video exporteren beste instellingen youtube",
+   "en": "best export settings youtube video"
+  },
+  "keywords": "exporteren opslaan als video mp4 renderen uitvoeren delen youtube h264 export render save share deliver output",
+  "nl": {
+   "title": "Je video exporteren",
+   "steps": [
+    "Ga onderaan naar de pagina {t:Export} of kies {cmd:mode.export}.",
+    "Kies een voorinstelling, een plek en een naam. Voor YouTube en sociale media is H.264 een goede keuze.",
+    "Controleer de lengte en start de export."
+   ]
+  },
+  "en": {
+   "title": "Export your video",
+   "steps": [
+    "Go to the {t:Export} page at the bottom or choose {cmd:mode.export}.",
+    "Pick a preset, a place and a name. H.264 is a good choice for YouTube and social media.",
+    "Check the length and start the export."
+   ]
+  }
+ },
+ {
+  "id": "frame",
+  "action": "file.exportFrame",
+  "youtube": {
+   "nl": "stilstaand beeld uit video opslaan",
+   "en": "export still frame from video"
+  },
+  "keywords": "screenshot stilstaand beeld foto thumbnail frame opslaan still image picture export frame",
+  "nl": {
+   "title": "Een foto uit je video opslaan",
+   "steps": [
+    "Zet de afspeelkop op het beeld.",
+    "Kies {cmd:file.exportFrame} en geef een naam op."
+   ]
+  },
+  "en": {
+   "title": "Save a still from your video",
+   "steps": [
+    "Put the playhead on the picture.",
+    "Choose {cmd:file.exportFrame} and give it a name."
+   ]
+  }
+ },
+ {
+  "id": "slow",
+  "action": "view.playbackRes.half",
+  "youtube": {
+   "nl": "video bewerken hapert afspelen soepeler maken proxy",
+   "en": "smooth playback laggy timeline proxy editing"
+  },
+  "keywords": "hapert haperen traag schokt afspelen langzaam lag proxy render soepel stutter slow playback laggy smooth choppy",
+  "nl": {
+   "title": "Het afspelen hapert",
+   "steps": [
+    "Zet de weergavekwaliteit lager, bijvoorbeeld op {cmd:view.playbackRes.half}. Je export blijft gewoon scherp.",
+    "Kies {cmd:sequence.renderEffectsInToOut} om zware stukken vooraf te berekenen."
+   ]
+  },
+  "en": {
+   "title": "Playback stutters",
+   "steps": [
+    "Lower the playback quality, to {cmd:view.playbackRes.half} for example. Your export stays sharp.",
+    "Choose {cmd:sequence.renderEffectsInToOut} to calculate heavy parts beforehand."
+   ]
+  }
+ },
+ {
+  "id": "offline",
+  "action": "media.linkMedia",
+  "youtube": {
+   "nl": "media offline opnieuw koppelen video bewerken",
+   "en": "relink offline media tutorial"
+  },
+  "keywords": "offline media kwijt ontbreekt rood koppelen verplaatst bestand niet gevonden missing relink lost moved file not found",
+  "nl": {
+   "title": "Een bestand wordt niet gevonden",
+   "steps": [
+    "Selecteer de clip in {panel:Project} en kies {cmd:media.linkMedia}.",
+    "Wijs het bestand op de nieuwe plek aan.",
+    "Voorkom dit door de map met je beelden niet te verplaatsen of hernoemen."
+   ]
+  },
+  "en": {
+   "title": "A file is missing",
+   "steps": [
+    "Select the clip in {panel:Project} and choose {cmd:media.linkMedia}.",
+    "Point to the file in its new place.",
+    "Avoid this by not moving or renaming the folder with your footage."
+   ]
+  }
+ },
+ {
+  "id": "save",
+  "action": "file.save",
+  "youtube": {
+   "nl": "videoproject opslaan en back-up maken",
+   "en": "video project autosave backup"
+  },
+  "keywords": "opslaan bewaren back-up autosave herstellen crash kwijt terughalen save backup recover restore undo ongedaan",
+  "nl": {
+   "title": "Opslaan en werk terughalen",
+   "steps": [
+    "Kies {cmd:file.save} om op te slaan.",
+    "YeluFilm bewaart ook zelf kopieën. Hoe vaak stel je in bij {cmd:app.settings.autoSave}.",
+    "Een vergissing? Kies {cmd:edit.undo}, of ga verder terug in {panel:History}."
+   ]
+  },
+  "en": {
+   "title": "Save and get work back",
+   "steps": [
+    "Choose {cmd:file.save} to save.",
+    "YeluFilm also keeps copies itself. Set how often in {cmd:app.settings.autoSave}.",
+    "Made a mistake? Choose {cmd:edit.undo}, or go further back in {panel:History}."
+   ]
+  }
+ },
+ {
+  "id": "shortcuts",
+  "action": "app.keyboardShortcuts",
+  "youtube": {
+   "nl": "sneltoetsen video bewerken tips",
+   "en": "video editing keyboard shortcuts tips"
+  },
+  "keywords": "sneltoets sneltoetsen toetsenbord toetsen premiere resolve davinci final cut keyboard shortcut keys hotkey",
+  "nl": {
+   "title": "Sneltoetsen bekijken of aanpassen",
+   "steps": [
+    "Kies {cmd:app.keyboardShortcuts}.",
+    "Zoek een opdracht en geef die je eigen toets.",
+    "Je kunt daar ook een kant-en-klare set kiezen als je een ander montageprogramma gewend bent."
+   ]
+  },
+  "en": {
+   "title": "See or change keyboard shortcuts",
+   "steps": [
+    "Choose {cmd:app.keyboardShortcuts}.",
+    "Find a command and give it your own key.",
+    "You can also pick a ready-made set there if you are used to another editor."
+   ]
+  }
+ },
+ {
+  "id": "layout",
+  "action": "window.workspace.reset",
+  "youtube": {
+   "nl": "werkruimte aanpassen videobewerking",
+   "en": "customize workspace video editor"
+  },
+  "keywords": "paneel panelen venster kwijt weg indeling werkruimte layout herstellen reset panel missing workspace window arrange",
+  "nl": {
+   "title": "Een paneel is weg of de indeling klopt niet",
+   "steps": [
+    "Kies {cmd:window.workspace.reset} om de standaardindeling terug te zetten.",
+    "Een los paneel open je via het menu {t:Window}.",
+    "Bevalt je eigen indeling? Bewaar die met {cmd:window.workspace.saveAs}."
+   ]
+  },
+  "en": {
+   "title": "A panel is gone or the layout is wrong",
+   "steps": [
+    "Choose {cmd:window.workspace.reset} to bring back the standard layout.",
+    "Open a single panel from the {t:Window} menu.",
+    "Happy with your own layout? Keep it with {cmd:window.workspace.saveAs}."
+   ]
+  }
+ }
+]
