@@ -110,13 +110,18 @@ mod tests {
             })
             .collect();
         let mut img = Image::filled(2, 1, [0.25 * 0.5, 0.25 * 0.5, 0.25 * 0.5, 0.5]);
-        assert!(run(&mut img, nodes.iter(), || false, |img, e| {
-            let change = changes[e.label.as_ref().unwrap().parse::<usize>().unwrap()];
-            for p in img.px.as_chunks_mut::<4>().0 {
-                // like exposure: a node's change depends on the picture it gets
-                (0..3).for_each(|k| p[k] *= change[k]);
+        assert!(run(
+            &mut img,
+            nodes.iter(),
+            || false,
+            |img, e| {
+                let change = changes[e.label.as_ref().unwrap().parse::<usize>().unwrap()];
+                for p in img.px.as_chunks_mut::<4>().0 {
+                    // like exposure: a node's change depends on the picture it gets
+                    (0..3).for_each(|k| p[k] *= change[k]);
+                }
             }
-        }));
+        ));
         [img.px[0] / 0.5, img.px[1] / 0.5, img.px[2] / 0.5]
     }
 

@@ -374,17 +374,22 @@ fn adjustment_layer(project: &Project, seq: &Sequence, item: &TrackItem, t: Tick
     };
     let ss = &seq.settings;
     let effects = item.effects.iter().filter(|e| e.def().is_some_and(|d| !d.intrinsic));
-    beside::run(&mut adj, effects, || false, |adj, e| {
-        // no `env` here: a burn-in's Feet + Frames / Frames format comes as the sequence time in
-        // the `timecode` string
-        match vfx::film_time_format(e) {
-            Some(display) => {
-                let own = format_time(t, ss.frame_rate, ss.drop_frame, display, ss.sample_rate as i64);
-                mask::apply_effect(adj, e, &effects::FxCtx { timecode: &own, ..cx });
+    beside::run(
+        &mut adj,
+        effects,
+        || false,
+        |adj, e| {
+            // no `env` here: a burn-in's Feet + Frames / Frames format comes as the sequence time in
+            // the `timecode` string
+            match vfx::film_time_format(e) {
+                Some(display) => {
+                    let own = format_time(t, ss.frame_rate, ss.drop_frame, display, ss.sample_rate as i64);
+                    mask::apply_effect(adj, e, &effects::FxCtx { timecode: &own, ..cx });
+                }
+                None => mask::apply_effect(adj, e, &cx),
             }
-            None => mask::apply_effect(adj, e, &cx),
-        }
-    });
+        },
+    );
     let (op, bl) = opacity_blend(item, mt);
     // Adjustment layer opacity (and opacity masks, in sequence pixels) weigh adjusted against original.
     let mut weight = Image::filled(w, h, [op; 4]);

@@ -211,7 +211,9 @@ fn controls(app: &mut FilmcraftApp, ui: &mut egui::Ui, (clip, item): (ClipId, &T
         if Button::new(tl!("Node beside it"))
             .icon(IconId::new("plus"))
             .variant(Variant::GHOST)
-            .tooltip(tl!("Adds a node next to this one. Both get the same picture and what they change is added up, so one can do the sky and the other a face."))
+            .tooltip(tl!(
+                "Adds a node next to this one. Both get the same picture and what they change is added up, so one can do the sky and the other a face."
+            ))
             .automation_key("nodes.beside")
             .show(ui)
             .clicked()

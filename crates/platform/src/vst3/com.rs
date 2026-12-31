@@ -6,11 +6,13 @@ use std::sync::Mutex;
 use std::sync::atomic::{AtomicBool, Ordering};
 
 use vst3::Steinberg::Vst::{
-    Event, IAttributeList, IAttributeList_, IAttributeList_iid, IAttributeListTrait, IComponentHandler, IComponentHandler2, IComponentHandler2Trait, IComponentHandlerTrait, IEventList, IEventListTrait,
-    IHostApplication, IHostApplicationTrait, IMessage, IMessage_iid, IMessageTrait, IParamValueQueue, IParamValueQueueTrait, IParameterChanges,
-    IParameterChangesTrait, ParamID, ParamValue, String128, TChar,
+    Event, IAttributeList, IAttributeList_, IAttributeList_iid, IAttributeListTrait, IComponentHandler, IComponentHandler2, IComponentHandler2Trait,
+    IComponentHandlerTrait, IEventList, IEventListTrait, IHostApplication, IHostApplicationTrait, IMessage, IMessage_iid, IMessageTrait, IParamValueQueue,
+    IParamValueQueueTrait, IParameterChanges, IParameterChangesTrait, ParamID, ParamValue, String128, TChar,
 };
-use vst3::Steinberg::{FIDString, IBStream, IBStreamTrait, TBool, TUID, int32, int64, kInvalidArgument, kNoInterface, kResultFalse, kResultOk, tresult, uint32};
+use vst3::Steinberg::{
+    FIDString, IBStream, IBStreamTrait, TBool, TUID, int32, int64, kInvalidArgument, kNoInterface, kResultFalse, kResultOk, tresult, uint32,
+};
 use vst3::{Class, ComWrapper, Interface};
 
 use crate::ofx::lock;

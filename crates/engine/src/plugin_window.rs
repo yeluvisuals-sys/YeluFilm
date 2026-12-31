@@ -20,17 +20,8 @@ pub struct OpenWindow {
 }
 
 pub fn commands() -> Vec<CommandSpec> {
-    let spec = |id, label, params, run| CommandSpec {
-        id,
-        label,
-        menu: &[],
-        shortcut: None,
-        params,
-        enabled: has_seq,
-        run,
-        journal: false,
-        named: NamedKeys::NONE,
-    };
+    let spec =
+        |id, label, params, run| CommandSpec { id, label, menu: &[], shortcut: None, params, enabled: has_seq, run, journal: false, named: NamedKeys::NONE };
     vec![
         spec("effects.openPlugInWindow", "Open Plug-in Window", r#"{"clip":id,"effect":index}"#, open),
         spec("effects.closePlugInWindow", "Close Plug-in Window", "{}", |s, _| {

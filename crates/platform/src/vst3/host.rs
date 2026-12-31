@@ -22,8 +22,8 @@ use vst3::Steinberg::{
 };
 use vst3::{ComPtr, ComWrapper, Interface};
 
-use super::editor;
 use super::com::{App, Changes, NoEvents, Stream, wide};
+use super::editor;
 use crate::ofx::lock;
 
 /// The longest block a plug-in is given.
