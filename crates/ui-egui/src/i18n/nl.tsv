@@ -996,6 +996,8 @@
 	Reset Parameter	Waarde terugzetten
 	Save Preset…	Voorinstelling opslaan…
 	Custom Setup	Aangepaste instelling
+	Open Window	Venster openen
+	Opens the plug-in's own window. What you change there is saved with the clip.	Opent het eigen venster van de plug-in. Wat je daar verandert, wordt bij de clip bewaard.
 	Edit…	Bewerken…
 	Show graphs	Grafieken tonen
 	Toggle animation	Animatie aan/uit
@@ -2965,6 +2967,7 @@
 	Send to Queue	Naar wachtrij
 	Exporting {path}	{path} exporteren
 	Added to the export queue	Toegevoegd aan de exportwachtrij
+	Preparing the scopes…	Scopes klaarzetten…
 	Preset Manager	Voorinstellingen beheren
 	Search presets	Voorinstellingen zoeken
 	Favorites only	Alleen favorieten
@@ -4662,8 +4665,29 @@ audio.volume	Level	Niveau
 	It takes neither stereo nor mono sound.	Hij kan niet met stereo- of monogeluid werken.
 	It doesn't change sound that it is given.	Hij verandert geen geluid dat hij krijgt.
 	Opens the folder where you put loose plug-ins.	Opent de map waar je losse plug-ins zet.
-	Open Window	Venster openen
-	Opens the plug-in's own window. What you change there is saved with the clip.	Opent het eigen venster van de plug-in. Wat je daar verandert, wordt bij de clip bewaard.
+	App Guides	Hulplijnen van apps
+	TikTok	TikTok
+	Instagram Reels	Instagram Reels
+	YouTube Shorts	YouTube Shorts
+	TikTok (9:16)	TikTok (9:16)
+	Instagram Reels (9:16)	Instagram Reels (9:16)
+	YouTube Shorts (9:16)	YouTube Shorts (9:16)
+	Instagram Post (4:5)	Instagram-post (4:5)
+	Instagram Square (1:1)	Instagram vierkant (1:1)
+	YouTube (16:9)	YouTube (16:9)
+	Make this video for TikTok, Instagram or YouTube	Deze video maken voor TikTok, Instagram of YouTube
+	Animated Captions	Bewegende ondertitels
+	Color the Spoken Word	Gesproken woord kleuren
+	Box Around the Spoken Word	Vak om het gesproken woord
+	Pop Up the Spoken Word	Gesproken woord laten opspringen
+	Word by Word	Woord voor woord
+	No Animation	Geen beweging
+	Color of the spoken word	Kleur van het gesproken woord
+	Beat	Beat
+	Mark Beats	Beats markeren
+	Cut Clips on Every Beat	Clips knippen op elke beat
+	Cut Clips on Every 2nd Beat	Clips knippen op elke 2e beat
+	Cut Clips on Every 4th Beat	Clips knippen op elke 4e beat
 	Speed Ramp	Speedramp
 	Fast – Slow – Fast	Snel – langzaam – snel
 	Slow – Fast – Slow	Langzaam – snel – langzaam
@@ -4855,3 +4879,244 @@ audio.volume	Level	Niveau
 	Worn Poster	Versleten
 	Wrinkles	Kreukels
 	Y2K Chrome	Chroom blauw
+
+# YeluFilm's own effects and transitions, second set
+	Time & Glitch	Tijd en storing
+	Film & Retro	Film en retro
+	Drawing & Print	Tekening en druk
+	Beat & Movement	Beat en beweging
+	Light & Weather	Licht en weer
+	Screens & Frames	Schermen en kaders
+	Green Handheld	Groene spelcomputer
+	Pink & Blue	Roze en blauw
+	Picture Colors	Kleuren van het beeld
+	Four-Color Print	Vierkleurendruk
+	One Ink	Eén inkt
+	Green on Black	Groen op zwart
+	White on Black	Wit op zwart
+	Heat Camera	Warmtecamera
+	Night Vision	Nachtzicht
+	X-Ray	Röntgen
+	Blue & Orange	Blauw en oranje
+	Purple & Pink	Paars en roze
+	Own Colors	Eigen kleuren
+	Pencil	Potlood
+	Comic	Strip
+	Neon Lines	Neonlijnen
+	Blueprint	Blauwdruk
+	Negative	Negatief
+	Snow	Sneeuw
+	Rain	Regen
+	Confetti	Confetti
+	Embers	Vonken
+	Dust	Stof
+	Blinds	Jaloezie
+	Leaves	Bladeren
+	Beats per Minute	Beats per minuut
+	First Beat (seconds)	Eerste beat (seconden)
+	Video Tape	Videoband
+	Color Bleed	Uitlopende kleuren
+	Tracking Stripe	Storingsstreep
+	Faded Colors	Verbleekte kleuren
+	Old Film	Oude film
+	Sepia	Sepia
+	Scratches	Krassen
+	Film Look	Filmlook
+	Red Glow around Lights	Rode gloed rond lichten
+	Lifted Blacks	Lichter zwart
+	Soft Contrast	Zacht contrast
+	Warmth	Warmte
+	Tube Television	Beeldbuis
+	Curved Glass	Bol glas
+	Color Dots	Kleurstippen
+	Rolling Band	Rollende band
+	Dark Edges	Donkere randen
+	Color Camera	Kleurencamera
+	Dark Color	Donkere kleur
+	Drawing	Tekening
+	Line Width	Lijndikte
+	Print Dots	Drukpunten
+	Pixel Art	Pixelkunst
+	Pixel Size	Pixelgrootte
+	Colors	Kleuren
+	Dither	Rastering
+	Text Characters	Teksttekens
+	Character Size	Tekengrootte
+	Pixel Streaks	Pixelstrepen
+	Start from Brightness	Vanaf helderheid
+	Broken Glass	Gebroken glas
+	Shift	Verschuiving
+	Bright Edges	Lichte randen
+	Turn	Draaiing
+	Beat Pulse	Beatpuls
+	Fade-Out Time	Uitdooftijd
+	Beat Flash	Beatflits
+	Slow Zoom	Langzame zoom
+	Start Size	Begingrootte
+	Zoom per Second	Zoom per seconde
+	Turn per Second	Draaiing per seconde
+	Dizzy	Duizelig
+	Sway	Wiegen
+	Double Vision	Dubbel zien
+	Prism	Prisma
+	Copies	Kopieën
+	Mirror Shapes	Spiegelvormen
+	Endless Tunnel	Eindeloze tunnel
+	Size of the Next Picture	Grootte van het volgende beeld
+	Darker in the Distance	Donkerder in de verte
+	Time Slices	Tijdstroken
+	Lens Streaks	Lensstrepen
+	Club Lights	Clublichten
+	Window Shadow	Raamschaduw
+	Pattern	Patroon
+	Particles	Deeltjes
+	Wind	Wind
+	Fog	Mist
+	Density	Dichtheid
+	Underwater	Onder water
+	Light Play	Lichtspel
+	Blue Water	Blauw water
+	Water Ripples	Waterrimpels
+	Heat Haze	Trillende lucht
+	Camera Viewfinder	Camerazoeker
+	Margin	Marge
+	Recording Light	Opnamelampje
+	Cinema Bars	Bioscoopbalken
+	Picture Shape	Beeldvorm
+	Slide In (seconds)	Inschuiven (seconden)
+	Blurred Frame	Vervaagd kader
+	Picture Size	Beeldgrootte
+	Round Corners	Ronde hoeken
+	Darken Background	Achtergrond donkerder
+	Echo Grid	Echoraster
+	Miniature	Miniatuur
+	Sharp Area	Scherp gebied
+	Sharp Area Height	Hoogte van het scherpe gebied
+	Bright Colors	Felle kleuren
+	Delay (seconds)	Vertraging (seconden)
+	Camera Transitions	Camera-overgangen
+	Paper & Paint Transitions	Papier- en verfovergangen
+	Shape Transitions	Vormovergangen
+	Light & Nature Transitions	Licht- en natuurovergangen
+	Shake Cut	Schudovergang
+	Zoom Through	Doorzoomen
+	Spiral Zoom	Spiraalzoom
+	Punch In	Inzoomen in stappen
+	Steps	Stappen
+	Fly Over	Overvliegen
+	Lens Bulge	Lensbolling
+	Color Split Zoom	Zoom met kleursplitsing
+	Eye Blink	Oogknipper
+	Blinks	Knippers
+	Camera Shutter	Camerasluiter
+	Blades	Lamellen
+	Paper Tear	Papierscheur
+	Ink Spread	Inktvlek
+	Drops	Druppels
+	Ink Edge	Inktrand
+	Strokes	Streken
+	Paint Waves	Verfgolven
+	Melting Picture	Smeltend beeld
+	Color Bars	Kleurbalken
+	Bars	Balken
+	Stagger	Na elkaar
+	Color Circles	Kleurcirkels
+	Spacing	Tussenruimte
+	Honeycomb	Honingraat
+	Growing Tiles	Groeiende tegels
+	Spiral Wipe	Spiraalveeg
+	Turns	Windingen
+	Zigzag Wipe	Zigzagveeg
+	Teeth	Tanden
+	Band Width	Bandbreedte
+	Band Color	Bandkleur
+	Falling Tiles	Vallende tegels
+	Card Swipe	Kaart wegvegen
+	Card Size	Kaartgrootte
+	Stage Curtain	Theatergordijn
+	Folds	Plooien
+	Speed Lines	Snelheidslijnen
+	Film Burn	Filmbrand
+	Smoke	Rook
+	Rise	Opstijgen
+	Paint Strokes	Verfstreken
+	Shattering Glass	Brekend glas
+	Gravity	Zwaartekracht
+	Whirlpool	Draaikolk
+	Dream Waves	Droomgolven
+	Blown to Dust	Tot stof verwaaid
+	Lightning Strike	Blikseminslag
+	Bolts	Bliksemschichten
+	Worn-Out Tape	Versleten band
+	A tape that has been played too often	Een band die te vaak is afgespeeld
+	Silent Film	Stomme film
+	Black and white with dust, scratches and flicker	Zwart-wit met stof, krassen en flikkering
+	Family Film	Familiefilm
+	Warm and brown, with a little dust	Warm en bruin, met een beetje stof
+	Night Lights	Nachtlichten
+	A strong red glow around every lamp	Een sterke rode gloed rond elke lamp
+	Warm colors for what is bright, cold ones for what is dark	Warme kleuren voor wat licht is, koude voor wat donker is
+	Green picture of a night camera	Groen beeld van een nachtcamera
+	Blue-white negative	Blauwwit negatief
+	Blue shadows and orange light	Blauwe schaduwen en oranje licht
+	Purple shadows and pink light	Paarse schaduwen en roze licht
+	Pencil Drawing	Potloodtekening
+	Gray pencil lines on paper	Grijze potloodlijnen op papier
+	Flat colors with black outlines	Vlakke kleuren met zwarte randen
+	Glowing outlines on black	Gloeiende randen op zwart
+	White lines on blue paper	Witte lijnen op blauw papier
+	One ink on gray paper	Eén inkt op grijs papier
+	Red Poster	Rode affiche
+	Large red dots on cream paper	Grote rode punten op crèmekleurig papier
+	Handheld Game	Spelcomputer
+	Four shades of green in large pixels	Vier tinten groen in grote pixels
+	Pixel Game	Pixelspel
+	Large pixels in a few colors	Grote pixels in weinig kleuren
+	Color Characters	Gekleurde tekens
+	The picture as letters in its own colors	Het beeld als letters in zijn eigen kleuren
+	Pulse Softly	Zachte puls
+	A small push on every beat	Een klein duwtje op elke beat
+	Pulse Hard	Harde puls
+	Zoom, shake and flash on every beat	Zoom, schudden en flits op elke beat
+	White Flashes	Witte flitsen
+	A white flash on every beat	Een witte flits op elke beat
+	Black Flashes	Zwarte flitsen
+	A short black picture on every beat	Heel even zwart beeld op elke beat
+	Negative Flashes	Negatieve flitsen
+	The picture turns negative on every beat	Het beeld wordt negatief op elke beat
+	Zoom In Slowly	Langzaam inzoomen
+	A calm move towards the middle	Een rustige beweging naar het midden
+	Zoom Out Slowly	Langzaam uitzoomen
+	A calm move away from the middle	Een rustige beweging weg van het midden
+	Endless Spiral	Eindeloze spiraal
+	The picture inside itself, turning	Het beeld in zichzelf, terwijl het draait
+	Warm Lens Streaks	Warme lensstrepen
+	Long golden lines from bright lights	Lange gouden lijnen uit felle lichten
+	Shadow of Blinds	Schaduw van jaloezieën
+	Light through half-open blinds	Licht door halfopen jaloezieën
+	Shadow of a Window	Schaduw van een raam
+	Light through a window frame	Licht door een raamkozijn
+	Shadow of Leaves	Schaduw van bladeren
+	Light through moving leaves	Licht door bewegende bladeren
+	Falling snow	Vallende sneeuw
+	Falling rain	Vallende regen
+	Falling confetti in many colors	Vallende confetti in veel kleuren
+	Glowing sparks that rise	Gloeiende vonken die opstijgen
+	Floating Dust	Zwevend stof
+	Fine dust in the light	Fijn stof in het licht
+	Bubbles that rise	Bellen die opstijgen
+	Low Fog	Lage mist
+	Fog that hangs over the ground	Mist die boven de grond hangt
+	Thick Fog	Dikke mist
+	Fog over the whole picture	Mist over het hele beeld
+	Wide Cinema Bars	Brede bioscoopbalken
+	Black bars of a wide cinema film	Zwarte balken van een brede bioscoopfilm
+	Old Television Shape	Vorm van een oude televisie
+	Bars at the sides, as in old programs	Balken aan de zijkanten, zoals in oude programma's
+	Bars that leave a square picture	Balken die een vierkant beeld overlaten
+	Upright Phone Shape	Staand telefoonbeeld
+	Bars that leave an upright picture	Balken die een staand beeld overlaten
+	Bars Slide In	Balken schuiven in
+	Cinema bars that slide in during the first second	Bioscoopbalken die in de eerste seconde inschuiven
+	Four Echoes	Vier echo's
+	Four pictures, each a little later	Vier beelden, elk iets later

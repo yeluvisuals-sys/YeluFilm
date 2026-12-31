@@ -50,47 +50,63 @@ fn has_builtin(node: &PresetNode, presets: &[EffectPreset]) -> bool {
     node.presets.iter().any(|&i| presets.get(i).is_some_and(|p| p.builtin)) || node.folders.values().any(|child| has_builtin(child, presets))
 }
 
-/// Visible rows below the Presets folder, in tree order; with `own`, those of YeluFilm's own
-/// presets, which stand in the panel's YeluFilm folder instead.
-pub(super) fn preset_rows(app: &FilmcraftApp, filter: &str, own: bool) -> Vec<super::effects::Row> {
+/// Adds the visible rows of `node` and the folders in it.
+fn append(rows: &mut Vec<super::effects::Row>, node: &PresetNode, presets: &[EffectPreset], app: &FilmcraftApp, filter: &str, prefix: &str, depth: usize) {
     use super::effects::{Row, RowKind};
-    fn append(rows: &mut Vec<Row>, node: &PresetNode, presets: &[EffectPreset], app: &FilmcraftApp, filter: &str, prefix: &str, depth: usize) {
-        for (name, child) in &node.folders {
-            let path = if prefix.is_empty() { name.clone() } else { format!("{prefix} ▸ {name}") };
-            let key = format!("Presets/{path}");
-            let open = super::effects::is_open(app, &key, filter);
-            let mut row = Row::folder(key, name.clone(), depth, open, true);
-            row.translate = has_builtin(child, presets);
-            rows.push(row);
-            if open {
-                append(rows, child, presets, app, filter, &path, depth + 1);
-            }
-        }
-        for &index in &node.presets {
-            if let Some(preset) = presets.get(index) {
-                // inside its folder a preset shows the last part of its `Folder ▸ Name` path; the tooltip keeps it whole
-                let shown = preset.name.rsplit(" ▸ ").next().map(str::trim).filter(|leaf| !leaf.is_empty()).unwrap_or(&preset.name);
-                let mut row = Row::leaf(RowKind::Preset(preset.name.clone()), shown.to_owned(), depth);
-                row.tip = Some(if preset.description.is_empty() { preset.name.clone() } else { preset.description.clone() });
-                row.accent = !preset.builtin;
-                row.translate = preset.builtin;
-                rows.push(row);
-            }
+    for (name, child) in &node.folders {
+        let path = if prefix.is_empty() { name.clone() } else { format!("{prefix} ▸ {name}") };
+        let key = format!("Presets/{path}");
+        let open = super::effects::is_open(app, &key, filter);
+        let mut row = Row::folder(key, name.clone(), depth, open, true);
+        row.translate = has_builtin(child, presets);
+        rows.push(row);
+        if open {
+            append(rows, child, presets, app, filter, &path, depth + 1);
         }
     }
+    for &index in &node.presets {
+        if let Some(preset) = presets.get(index) {
+            // inside its folder a preset shows the last part of its `Folder ▸ Name` path; the tooltip keeps it whole
+            let shown = preset.name.rsplit(" ▸ ").next().map(str::trim).filter(|leaf| !leaf.is_empty()).unwrap_or(&preset.name);
+            let mut row = Row::leaf(RowKind::Preset(preset.name.clone()), shown.to_owned(), depth);
+            row.tip = Some(if preset.description.is_empty() { preset.name.clone() } else { preset.description.clone() });
+            row.accent = !preset.builtin;
+            row.translate = preset.builtin;
+            rows.push(row);
+        }
+    }
+}
+
+/// Visible rows of the Presets folder, in tree order. YeluFilm's own presets are not in it: see
+/// [`own_preset_rows`].
+pub(super) fn preset_rows(app: &FilmcraftApp, filter: &str) -> Vec<super::effects::Row> {
+    use super::effects::{Row, RowKind};
     let presets = app.session.presets.all();
     let mut tree = preset_tree(&presets, filter);
-    let ours = tree.folders.remove(YELU_PRESETS);
+    tree.folders.remove(YELU_PRESETS);
     let mut rows = Vec::new();
-    if own {
-        append(&mut rows, &ours.unwrap_or_default(), &presets, app, filter, YELU_PRESETS, 1);
-        return rows;
-    }
     if filter.is_empty() {
         rows.push(Row::leaf(RowKind::Action("presets.import".into()), tl!("Import Presets…").into(), 1));
         rows.push(Row::leaf(RowKind::Action("presets.scan".into()), tl!("Scan Presets Folder").into(), 1));
     }
     append(&mut rows, &tree, &presets, app, filter, "", 1);
+    rows
+}
+
+/// Rows of YeluFilm's own presets, which stand in the panel's YeluFilm folder: those inside
+/// `folder`, or every folder but the ones of `effects`, which show their presets among the effects.
+pub(super) fn own_preset_rows(app: &FilmcraftApp, filter: &str, folder: Option<&str>, effects: &[&str]) -> Vec<super::effects::Row> {
+    let presets = app.session.presets.all();
+    let mut ours = preset_tree(&presets, filter).folders.remove(YELU_PRESETS).unwrap_or_default();
+    let mut rows = Vec::new();
+    if let Some(folder) = folder {
+        if let Some(node) = ours.folders.get(folder) {
+            append(&mut rows, node, &presets, app, filter, &format!("{YELU_PRESETS} ▸ {folder}"), 2);
+        }
+        return rows;
+    }
+    ours.folders.retain(|name, _| !effects.contains(&name.as_str()));
+    append(&mut rows, &ours, &presets, app, filter, YELU_PRESETS, 1);
     rows
 }
 

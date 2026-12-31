@@ -42,6 +42,7 @@ use egui::{Rect, Response};
 use filmcraft_scopes::{self as sc, Brightness, ColorSpace, ParadeType, Params, Scale, ScopeKind, Signal, Targets, WaveformType};
 
 use crate::FilmcraftApp;
+use crate::app::gpu_scopes::GpuScopesState;
 use crate::frames::{FrameKey, Target};
 use crate::panels::panel_state::{SCOPE_PRESETS, ScopesState};
 use crate::scope_worker::Done;
@@ -219,6 +220,8 @@ pub(super) struct ScopePicture {
     space: ColorSpace,
     pq: bool,
     gpu_unavailable: bool,
+    /// The GPU's scopes are still being prepared.
+    preparing: bool,
     software: Option<ScopeFrame>,
     textures: Vec<egui::TextureId>,
 }
@@ -236,17 +239,23 @@ pub(super) fn scope_picture(
 ) -> ScopePicture {
     let hdr = app.session.active_sequence().is_some_and(|q| q.settings.color.working.is_hdr());
     let space = st.color_space.resolve(hdr);
-    let mut picture = ScopePicture { space, pq: hdr && space == ColorSpace::Rec2100, gpu_unavailable: false, software: None, textures: Vec::new() };
+    let mut picture =
+        ScopePicture { space, pq: hdr && space == ColorSpace::Rec2100, gpu_unavailable: false, preparing: false, software: None, textures: Vec::new() };
     if let Some(frame) = frame
         && !shown.is_empty()
     {
         if app.gpu.is_none() || crate::panels::menu_commands::software_renderer(app) {
             picture.software = frame_signal(app, ctx, slot, frame, st, prio);
-        } else if app.supports_gpu_scopes() {
-            picture.textures = live::textures(app, ctx, slot, frame, shown, st, prio).unwrap_or_default();
         } else {
-            // Some adapters support compositing but lack compute or storage textures.
-            picture.gpu_unavailable = true;
+            match app.gpu_scopes_state() {
+                GpuScopesState::Ready => picture.textures = live::textures(app, ctx, slot, frame, shown, st, prio).unwrap_or_default(),
+                GpuScopesState::Preparing => {
+                    picture.preparing = true;
+                    ctx.request_repaint_after(std::time::Duration::from_millis(100));
+                }
+                // Some adapters support compositing but lack compute or storage textures.
+                GpuScopesState::Unsupported => picture.gpu_unavailable = true,
+            }
         }
     }
     picture
@@ -676,6 +685,8 @@ pub(super) fn show_scopes(
     // With no sequence there is nothing to scope: one line in place of the cells, as production's panel said it.
     if app.session.state.active_sequence.is_none() {
         scopes = scopes.status(tl!("(no sequence)"));
+    } else if picture.preparing {
+        scopes = scopes.status(tl!("Preparing the scopes…"));
     } else if picture.gpu_unavailable {
         scopes = scopes.status(format!("{}{}", tl!("GPU Rendering"), tl!(" (unavailable)")));
     }

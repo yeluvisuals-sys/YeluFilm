@@ -153,6 +153,7 @@ pub(crate) fn captions(document: &Document, project: &mut film::Project, sequenc
                     speaker: None,
                     cue_id: None,
                     settings: String::new(),
+                    words: Vec::new(),
                 });
             }
             if !track.captions.is_empty()

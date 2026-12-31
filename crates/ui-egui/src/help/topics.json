@@ -393,19 +393,119 @@
   "nl": {
    "title": "Een wipe tussen clips maken",
    "steps": [
-    "Open in {panel:Effects} de map YeluFilm en dan Overgangen.",
+    "Open in {panel:Effects} de map YeluFilm en dan Camera-overgangen.",
     "Sleep Flits-wipe op de knip voor een snelle montage. Hij duurt maar 6 beelden.",
-    "Sleep Passerend voorwerp op de knip als er iets langs de lens moet komen dat de knip verbergt. Met Uitgeknipte stukken vallen stukken van de volgende clip één voor één in beeld.",
+    "Sleep Passerend voorwerp op de knip als er iets langs de lens moet komen dat de knip verbergt. Met Uitgeknipte stukken (bij Papier- en verfovergangen) vallen stukken van de volgende clip één voor één in beeld.",
     "Klik op de overgang in de tijdlijn om richting, vervaging en flits te kiezen in {panel:EffectControls}."
    ]
   },
   "en": {
    "title": "Make a wipe between clips",
    "steps": [
-    "In {panel:Effects} open the YeluFilm folder, then Transitions.",
+    "In {panel:Effects} open the YeluFilm folder, then Camera Transitions.",
     "Drag Flash Wipe onto the cut for a fast montage. It lasts only 6 frames.",
-    "Drag Passing Object onto the cut to let something pass the lens and hide it. With Cutout Stack, pieces of the next clip land one by one.",
+    "Drag Passing Object onto the cut to let something pass the lens and hide it. With Cutout Stack (under Paper & Paint Transitions), pieces of the next clip land one by one.",
     "Click the transition in the timeline to choose direction, blur and flash in {panel:EffectControls}."
+   ]
+  }
+ },
+ {
+  "id": "more_transitions",
+  "action": "window.panel.Effects",
+  "youtube": {
+   "nl": "creatieve overgangen video bewerken",
+   "en": "creative video transitions tutorial"
+  },
+  "keywords": "overgang transitie transition papier scheur inkt verf rook film burn filmbrand honingraat tegels zoom schud spiraal gordijn glas breken bliksem water stof knipper sluiter kleurbalken vormen creatief",
+  "nl": {
+   "title": "Een opvallende overgang kiezen",
+   "steps": [
+    "Open in {panel:Effects} de map YeluFilm. Er zijn overgangen met camerabeweging, papier en verf, vormen, en licht en natuur.",
+    "Sleep er een op de knip tussen twee clips. Zet je hem op een andere overgang, dan vervangt hij die.",
+    "Klik op de overgang in de tijdlijn om kleur, richting en grootte te kiezen in {panel:EffectControls}. Een andere Startwaarde voor willekeur geeft dezelfde overgang met een andere vorm."
+   ]
+  },
+  "en": {
+   "title": "Choose a striking transition",
+   "steps": [
+    "In {panel:Effects} open the YeluFilm folder. There are transitions with camera movement, paper and paint, shapes, and light and nature.",
+    "Drag one onto the cut between two clips. Dropped on another transition, it replaces that one.",
+    "Click the transition in the timeline to choose color, direction and size in {panel:EffectControls}. Another Random Seed gives the same transition in another shape."
+   ]
+  }
+ },
+ {
+  "id": "film_and_drawing_looks",
+  "action": "window.panel.Effects",
+  "youtube": {
+   "nl": "vhs effect video bewerken",
+   "en": "vhs and retro effect editing tutorial"
+  },
+  "keywords": "vhs videoband retro oude film super 8 filmlook korrel halation beeldbuis televisie warmtecamera nachtzicht röntgen tekening strip comic neon halftone pixel ascii krant kaleidoscoop caleidoscoop prisma look stijl",
+  "nl": {
+   "title": "Je video een oude, getekende of vreemde look geven",
+   "steps": [
+    "Selecteer de clip, of een aanpassingslaag boven meerdere clips.",
+    "Open in {panel:Effects} de map YeluFilm en dan Film en retro, of Tekening en druk. Dubbelklik op een stijl.",
+    "In {panel:EffectControls} maak je de look sterker of zachter."
+   ]
+  },
+  "en": {
+   "title": "Give your video an old, drawn or odd look",
+   "steps": [
+    "Select the clip, or an adjustment layer above several clips.",
+    "In {panel:Effects} open the YeluFilm folder, then Film & Retro, or Drawing & Print. Double-click a style.",
+    "In {panel:EffectControls} you make the look stronger or softer."
+   ]
+  }
+ },
+ {
+  "id": "weather_and_light",
+  "action": "window.panel.Effects",
+  "youtube": {
+   "nl": "sneeuw regen mist effect video bewerken",
+   "en": "snow rain fog overlay editing tutorial"
+  },
+  "keywords": "sneeuw regen mist confetti vonken stof bellen deeltjes schaduw raam jaloezie clublicht lensstrepen onder water weer licht snow rain fog overlay",
+  "nl": {
+   "title": "Sneeuw, regen, mist of licht toevoegen",
+   "steps": [
+    "Selecteer de clip en open in {panel:Effects} de map YeluFilm en dan Licht en weer.",
+    "Dubbelklik op bijvoorbeeld Sneeuw, Lage mist of Schaduw van een raam.",
+    "In {panel:EffectControls} kies je hoeveel, hoe groot en hoe snel."
+   ]
+  },
+  "en": {
+   "title": "Add snow, rain, fog or light",
+   "steps": [
+    "Select the clip, and in {panel:Effects} open the YeluFilm folder, then Light & Weather.",
+    "Double-click Snow, Low Fog or Shadow of a Window, for example.",
+    "In {panel:EffectControls} you choose how many, how large and how fast."
+   ]
+  }
+ },
+ {
+  "id": "beat_effects",
+  "action": "window.panel.Effects",
+  "youtube": {
+   "nl": "video op de beat bewerken zoom flits",
+   "en": "beat sync zoom and flash editing tutorial"
+  },
+  "keywords": "beat muziek puls pulse flits flash bpm ritme zoom schudden shake synchroon",
+  "nl": {
+   "title": "Je beeld op de beat laten bewegen",
+   "steps": [
+    "Zoek het aantal beats per minuut van je muziek op.",
+    "Selecteer de clip en open in {panel:Effects} de map YeluFilm en dan Beat en beweging. Dubbelklik op Zachte puls, Harde puls of Witte flitsen.",
+    "Vul in {panel:EffectControls} de beats per minuut in. Bij Eerste beat geef je op hoeveel seconden na het begin van de clip de eerste beat valt."
+   ]
+  },
+  "en": {
+   "title": "Move your picture to the beat",
+   "steps": [
+    "Look up the beats per minute of your music.",
+    "Select the clip, and in {panel:Effects} open the YeluFilm folder, then Beat & Movement. Double-click Pulse Softly, Pulse Hard or White Flashes.",
+    "Enter the beats per minute in {panel:EffectControls}. First Beat is how many seconds after the start of the clip the first beat falls."
    ]
   }
  },
@@ -539,6 +639,33 @@
     "Then choose {cmd:transcript.createCaptions}.",
     "Correct the text in the same panel.",
     "Already have a caption file? Import it like any other file."
+   ]
+  }
+ },
+ {
+  "id": "animcaptions",
+  "action": "captions.animate.highlight",
+  "youtube": {
+   "nl": "bewegende ondertitels tiktok stijl maken",
+   "en": "animated word by word captions tiktok style tutorial"
+  },
+  "keywords": "bewegende ondertitels woord voor woord oplichten karaoke animatie animated captions word by word highlight karaoke",
+  "nl": {
+   "title": "Bewegende ondertitels maken",
+   "steps": [
+    "Laat eerst de spraak uitschrijven in {panel:Text}.",
+    "Kies {cmd:captions.animate.highlight}. Het woord dat gezegd wordt, krijgt dan een kleur. Heb je nog geen ondertitels? Dan maakt YeluFilm ze meteen.",
+    "Andere stijlen zijn {cmd:captions.animate.box}, {cmd:captions.animate.pop} en {cmd:captions.animate.reveal}.",
+    "Stijl, kleur, grootte en lettertype wissel je bij de ondertitels in {panel:Text}."
+   ]
+  },
+  "en": {
+   "title": "Make animated captions",
+   "steps": [
+    "First let YeluFilm write out the speech in {panel:Text}.",
+    "Choose {cmd:captions.animate.highlight}. The word being spoken then gets a colour. No captions yet? YeluFilm makes them right away.",
+    "Other looks are {cmd:captions.animate.box}, {cmd:captions.animate.pop} and {cmd:captions.animate.reveal}.",
+    "Change the look, colour, size and font with the captions in {panel:Text}."
    ]
   }
  },
@@ -930,26 +1057,59 @@
   }
  },
  {
+  "id": "beat",
+  "action": "clip.beat.cutEvery2",
+  "youtube": {
+   "nl": "knippen op de beat van de muziek video montage",
+   "en": "cut video to the beat of the music tutorial"
+  },
+  "keywords": "beat maat ritme muziek knippen monteren op de beat tempo beat sync rhythm music cut to the beat",
+  "nl": {
+   "title": "Knippen op de beat van de muziek",
+   "steps": [
+    "Zet je muziek op een geluidsspoor en je videoclips erboven op één videospoor, achter elkaar.",
+    "Selecteer de muziek en de clips.",
+    "Kies {cmd:clip.beat.cutEvery2}. Elke clip wordt dan zo ingekort dat de volgende op een beat begint.",
+    "Wil je rustiger knippen? Kies {cmd:clip.beat.cutEvery4}.",
+    "Liever zelf knippen? {cmd:clip.beat.mark} zet alleen een markering op elke beat."
+   ]
+  },
+  "en": {
+   "title": "Cut to the beat of the music",
+   "steps": [
+    "Put your music on an audio track and your video clips above it on one video track, one after the other.",
+    "Select the music and the clips.",
+    "Choose {cmd:clip.beat.cutEvery2}. Each clip is then shortened so that the next one starts on a beat.",
+    "Want calmer cuts? Choose {cmd:clip.beat.cutEvery4}.",
+    "Rather cut yourself? {cmd:clip.beat.mark} only puts a marker on every beat."
+   ]
+  }
+ },
+ {
   "id": "vertical",
-  "action": "window.workspace.vertical",
+  "action": "sequence.format.tiktok",
   "youtube": {
    "nl": "verticale video maken reels tiktok shorts bewerken",
    "en": "edit vertical video reels shorts tiktok"
   },
-  "keywords": "verticaal staand reels tiktok shorts instagram formaat 9:16 vierkant vertical portrait aspect ratio square",
+  "keywords": "verticaal staand reels tiktok shorts instagram formaat 9:16 vierkant vertical portrait aspect ratio square youtube post kopie knippen hulplijnen knoppen format resize guides buttons",
   "nl": {
    "title": "Een staande video maken voor Reels, TikTok of Shorts",
    "steps": [
-    "Kies {cmd:sequence.settings} en zet het beeldformaat op 1080 bij 1920.",
-    "Zoek {t:Auto Reframe} in {panel:Effects} en sleep het op je clips, zodat het onderwerp in beeld blijft.",
+    "Klik onder het beeld in {panel:Program} op de knop met het formaat, bijvoorbeeld 16:9, en kies waar je video heen gaat: TikTok, Reels, Shorts, Instagram of YouTube.",
+    "YeluFilm maakt een kopie van je montage in dat formaat en houdt je onderwerp in beeld. Je eerste montage blijft zoals ze was.",
+    "De donkere randen tonen waar de knoppen en tekst van de app ongeveer komen. Zet je eigen tekst daarbinnen. De randen komen niet in je video.",
+    "Wil je ze niet zien? Kies {cmd:view.appGuides.off}.",
     "De werkruimte {cmd:window.workspace.vertical} geeft je een groot staand voorbeeld."
    ]
   },
   "en": {
    "title": "Make a vertical video for Reels, TikTok or Shorts",
    "steps": [
-    "Choose {cmd:sequence.settings} and set the frame size to 1080 by 1920.",
-    "Find {t:Auto Reframe} in {panel:Effects} and drag it onto your clips, so the subject stays in the picture.",
+    "Below the picture in {panel:Program}, click the button with the shape, such as 16:9, and choose where your video goes: TikTok, Reels, Shorts, Instagram or YouTube.",
+    "YeluFilm makes a copy of your sequence in that shape and keeps your subject in the picture. Your first sequence stays as it was.",
+    "The dark edges show roughly where the app's buttons and words will be. Keep your own text inside them. The edges are not in your video.",
+    "Don't want to see them? Choose {cmd:view.appGuides.off}.",
     "The workspace {cmd:window.workspace.vertical} gives you a large vertical preview."
    ]
   }

@@ -1,9 +1,11 @@
-//! YeluFilm's own effects (Effects panel ▸ YeluFilm ▸ Effects): Speed Ramp, Slow Shutter and
+//! YeluFilm's own effects (Effects panel ▸ YeluFilm ▸ Time & Glitch): Speed Ramp, Slow Shutter and
 //! Digital Glitch, and the timing of a speed ramp.
 //!
 //! A Speed Ramp keeps the clip's length and its first and last picture: it only divides the time
 //! between them differently, so nothing on the timeline moves and linked audio stays in step at
 //! both ends. The pixels of the other two live in `filmcraft_render::vfx::yelu`.
+
+mod looks;
 
 use filmcraft_time::Tick;
 
@@ -11,9 +13,9 @@ use super::{EffectDef, EffectInstance, Param, ParamDef, ParamValue, b, ch, f, fs
 use crate::track::TrackItem;
 
 /// Effects panel folder of our own effects.
-pub const YELU_EFFECTS: &[&str] = &["YeluFilm", "Effects"];
-/// Effects panel folder of our own transitions.
-pub const YELU_TRANSITIONS: &[&str] = &["YeluFilm", "Transitions"];
+pub const YELU_EFFECTS: &[&str] = &["YeluFilm", "Time & Glitch"];
+/// Effects panel folder (top level) of everything of our own.
+pub const YELU_TOP: &str = "YeluFilm";
 
 pub const RAMP: &str = "speed_ramp";
 /// The media range (seconds) a ramp was laid out over, kept by both pieces when its clip is cut.
@@ -26,7 +28,7 @@ fn still(mut p: ParamDef) -> ParamDef {
 }
 
 pub(super) fn defs() -> Vec<EffectDef> {
-    vec![
+    let mut v = vec![
         video(
             RAMP,
             "Speed Ramp",
@@ -66,7 +68,9 @@ pub(super) fn defs() -> Vec<EffectDef> {
                 fs("seed", "Random Seed", 0.0, (0.0, 10000.0), (0.0, 1000.0), "", 0),
             ],
         ),
-    ]
+    ];
+    v.extend(looks::defs());
+    v
 }
 
 fn step(edge: f64, soft: f64, x: f64) -> f64 {

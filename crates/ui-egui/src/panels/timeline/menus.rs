@@ -268,7 +268,7 @@ pub(crate) const CLIP_MENU: &[&[(&str, &str)]] = &[
     ],
     &[("Label", "edit.label")],
     &[("Add Marker", "markers.add")],
-    &[("Speed/Duration…", "clip.speedDuration"), ("Scene Edit Detection…", "clip.sceneEditDetection")],
+    &[("Speed/Duration…", "clip.speedDuration"), ("Beat", "clip.beat"), ("Scene Edit Detection…", "clip.sceneEditDetection")],
     &[
         ("Frame Hold Options…", "clip.frameHoldOptions"),
         ("Add Frame Hold", "clip.frameHold"),
@@ -298,6 +298,7 @@ fn clip_nodes(app: &FilmcraftApp, clip: Option<ClipId>) -> Vec<Node> {
                 .iter()
                 .map(|&(label, cmd)| match cmd {
                     "edit.label" => label_node(app, label, any),
+                    "clip.beat" => beat_node(app, label, any),
                     "clip.multicam" => multicam_nodes(app, label, &picked),
                     _ => {
                         let key = format!("timeline.clipMenu.{cmd}");
@@ -322,6 +323,13 @@ fn clip_nodes(app: &FilmcraftApp, clip: Option<ClipId>) -> Vec<Node> {
         })
         .collect();
     separated(groups)
+}
+
+/// The Beat submenu: markers on the beats of the music, and the clips cut to them.
+fn beat_node(app: &FilmcraftApp, label: &str, enabled: bool) -> Node {
+    let rows = filmcraft_engine::command_specs().iter().filter(|c| c.id.starts_with("clip.beat."));
+    let children = rows.map(|c| Node::from(plain(c.id, c.label, format!("timeline.clipMenu.{}", c.id)).enabled(app.session.is_enabled(c.id)))).collect();
+    Node::submenu(I18N.t(lang(), label).to_string(), children).keyed("timeline.clipMenu.clip.beat").enabled(enabled)
 }
 
 /// The Label submenu: the user's label names and colours, then the custom colours.
