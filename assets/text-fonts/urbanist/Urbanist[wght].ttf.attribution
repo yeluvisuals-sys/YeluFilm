@@ -1,0 +1,8 @@
+asset:        Urbanist[wght].ttf
+title:        Urbanist (variable, weight 100 900, normal)
+author:       Copyright 2021 The Urbanist Project Authors (https://github.com/coreyhu/Urbanist)
+source:       https://github.com/google/fonts/tree/main/ofl/urbanist
+license:      OFL-1.1
+license-file: assets/text-fonts/urbanist/OFL.txt
+added:        2026-12-30 by Claude (agent) for Yelu Visuals
+notes:        Unmodified, copied from YeluStudio's font library; shipped beside the program and read at run time (crates/text/src/library.rs).

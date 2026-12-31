@@ -1,0 +1,8 @@
+asset:        MissFajardose-Regular.ttf
+title:        Miss Fajardose (weight 400, normal)
+author:       Copyright (c) 2004 Alejandro Paul (sudtipos@sudtipos.com), with Reserved Font Name "MissFajardose"
+source:       https://github.com/google/fonts/tree/main/ofl/missfajardose
+license:      OFL-1.1
+license-file: assets/text-fonts/missfajardose/OFL.txt
+added:        2026-12-30 by Claude (agent) for Yelu Visuals
+notes:        Unmodified, copied from YeluStudio's font library; shipped beside the program and read at run time (crates/text/src/library.rs).

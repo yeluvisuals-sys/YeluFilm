@@ -1,0 +1,8 @@
+asset:        WixMadeforText-SemiBold.ttf
+title:        Wix Madefor Text (variable, weight 400 800, normal)
+author:       Copyright 2021 The Wix Madefor Project Authors (https://github.com/wix/wixmadefor/)
+source:       https://github.com/google/fonts/tree/main/ofl/wixmadefortext
+license:      OFL-1.1
+license-file: assets/text-fonts/wixmadefortext/OFL.txt
+added:        2026-12-30 by Claude (agent) for Yelu Visuals
+notes:        Unmodified, copied from YeluStudio's font library; shipped beside the program and read at run time (crates/text/src/library.rs).

@@ -1,0 +1,8 @@
+asset:        Puritan-BoldItalic.ttf
+title:        Puritan (weight 700, italic)
+author:       Copyright 1999-2010 Ben Weiner. Licensed under the Open Font License v1.1 (http://scripts.sil.org/OFL)
+source:       https://github.com/google/fonts/tree/main/ofl/puritan
+license:      OFL-1.1
+license-file: assets/text-fonts/puritan/OFL.txt
+added:        2026-12-30 by Claude (agent) for Yelu Visuals
+notes:        Unmodified, copied from YeluStudio's font library; shipped beside the program and read at run time (crates/text/src/library.rs).

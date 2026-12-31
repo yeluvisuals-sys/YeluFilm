@@ -1,0 +1,8 @@
+asset:        Poly-Italic.ttf
+title:        Poly (weight 400, italic)
+author:       Copyright (c) 2010 by Jos Nicols Silva Schwarzenberg.<info@nsilva.com>, with Reserved Font Names "Poly".
+source:       https://github.com/google/fonts/tree/main/ofl/poly
+license:      OFL-1.1
+license-file: assets/text-fonts/poly/OFL.txt
+added:        2026-12-30 by Claude (agent) for Yelu Visuals
+notes:        Unmodified, copied from YeluStudio's font library; shipped beside the program and read at run time (crates/text/src/library.rs).

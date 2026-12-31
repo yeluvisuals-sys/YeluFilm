@@ -1,0 +1,8 @@
+asset:        GildaDisplay-Regular.ttf
+title:        Gilda Display (weight 400, normal)
+author:       Copyright 2012 The Gilda Display Project Authors (https://github.com/etunni/gilda-display) with Reserved Font Name 'Gilda'.
+source:       https://github.com/google/fonts/tree/main/ofl/gildadisplay
+license:      OFL-1.1
+license-file: assets/text-fonts/gildadisplay/OFL.txt
+added:        2026-12-30 by Claude (agent) for Yelu Visuals
+notes:        Unmodified, copied from YeluStudio's font library; shipped beside the program and read at run time (crates/text/src/library.rs).

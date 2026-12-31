@@ -1,0 +1,8 @@
+asset:        Mulish[wght].ttf
+title:        Mulish (variable, weight 200 1000, normal)
+author:       Copyright 2016 The Mulish Project Authors (https://github.com/googlefonts/mulish)
+source:       https://github.com/google/fonts/tree/main/ofl/mulish
+license:      OFL-1.1
+license-file: assets/text-fonts/mulish/OFL.txt
+added:        2026-12-30 by Claude (agent) for Yelu Visuals
+notes:        Unmodified, copied from YeluStudio's font library; shipped beside the program and read at run time (crates/text/src/library.rs).

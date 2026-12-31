@@ -1,0 +1,8 @@
+asset:        PlusJakartaSans[wght].ttf
+title:        Plus Jakarta Sans (variable, weight 200 800, normal)
+author:       Copyright 2020 The Plus Jakarta Sans Project Authors (https://github.com/tokotype/PlusJakartaSans)
+source:       https://github.com/google/fonts/tree/main/ofl/plusjakartasans
+license:      OFL-1.1
+license-file: assets/text-fonts/plusjakartasans/OFL.txt
+added:        2026-12-30 by Claude (agent) for Yelu Visuals
+notes:        Unmodified, copied from YeluStudio's font library; shipped beside the program and read at run time (crates/text/src/library.rs).

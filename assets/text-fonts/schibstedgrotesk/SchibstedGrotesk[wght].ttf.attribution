@@ -1,0 +1,8 @@
+asset:        SchibstedGrotesk[wght].ttf
+title:        Schibsted Grotesk (variable, weight 400 900, normal)
+author:       Copyright 2023 The Schibsted-Grotesk Project Authors (https://github.com/schibsted/schibsted-grotesk)
+source:       https://github.com/google/fonts/tree/main/ofl/schibstedgrotesk
+license:      OFL-1.1
+license-file: assets/text-fonts/schibstedgrotesk/OFL.txt
+added:        2026-12-30 by Claude (agent) for Yelu Visuals
+notes:        Unmodified, copied from YeluStudio's font library; shipped beside the program and read at run time (crates/text/src/library.rs).
