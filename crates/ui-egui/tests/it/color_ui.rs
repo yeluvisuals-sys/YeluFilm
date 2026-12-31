@@ -500,6 +500,8 @@ fn lumetri_presets_in_the_effects_panel() {
     d.ok("ui.panel.show", json!({"panel": "Effects"}));
     d.frames(3);
     let clip = select_first_clip(&mut d);
+    // the YeluFilm folder above starts open; closed, the whole list fits the panel
+    d.click("effects.folder.YeluFilm");
     d.click("effects.folder.Lumetri Presets");
     d.click("effects.folder.Lumetri Presets/Monochrome");
     let rows = d.ids("effects.lumetriPreset.");
@@ -537,6 +539,8 @@ fn lumetri_presets_drag_onto_a_timeline_clip() {
     let selected = select_first_clip(&mut d);
     let seq = d.exec("sequence.inspect", json!({}));
     let target = seq["video"][0]["items"][1]["clip"].as_u64().unwrap_or_else(|| panic!("no second clip: {seq}"));
+    // the YeluFilm folder above starts open; closed, the whole list fits the panel
+    d.click("effects.folder.YeluFilm");
     d.click("effects.folder.Lumetri Presets");
     d.click("effects.folder.Lumetri Presets/Monochrome");
     d.frames(2);

@@ -24,6 +24,10 @@ mod stylize;
 mod temporal;
 mod text;
 mod yelu;
+mod yelu_frames;
+mod yelu_light;
+mod yelu_looks;
+mod yelu_motion;
 
 #[cfg(test)]
 mod tests;
@@ -109,12 +113,12 @@ fn resize(img: Image, w: usize, h: usize) -> Image {
 
 /// Effects that read other frames (skipped when rendering another frame for one of them).
 pub fn is_temporal(id: &str) -> bool {
-    matches!(id, "posterize_time" | "echo" | "warp_stabilizer" | "auto_reframe" | "slow_shutter")
+    matches!(id, "posterize_time" | "echo" | "warp_stabilizer" | "auto_reframe" | "slow_shutter" | "time_slices" | "time_grid")
 }
 
 /// Effects that work on an adjustment layer by reading other frames of the tracks under it.
 pub(crate) fn reads_below(id: &str) -> bool {
-    matches!(id, "posterize_time" | "echo" | "slow_shutter")
+    matches!(id, "posterize_time" | "echo" | "slow_shutter" | "time_slices" | "time_grid")
 }
 
 /// Whether `item` has an enabled Auto Reframe on the sequence's aspect, with no mask. Rendering with
@@ -630,6 +634,15 @@ pub fn apply(img: &mut Image, e: &EffectInstance, cx: &FxCtx) -> bool {
         "speed_ramp" => {}
         "slow_shutter" => yelu::slow_shutter(img, e, cx),
         "digital_glitch" => yelu::digital_glitch(img, e, cx),
+        "tape_look" | "old_film" | "film_look" | "tube_screen" | "color_map" | "drawing_look" | "print_dots" | "pixel_dither" | "character_art"
+        | "pixel_streaks" | "broken_glass" => yelu_looks::apply(img, e, cx),
+        "beat_pulse" | "beat_flash" | "slow_zoom" | "dizzy" | "slow_prism" | "mirror_shapes" | "endless_tunnel" | "time_slices" | "time_grid" => {
+            yelu_motion::apply(img, e, cx)
+        }
+        "light_streaks" | "club_lights" | "cast_shadow" | "falling_particles" | "drifting_fog" | "underwater" | "water_ripples" | "heat_haze" => {
+            yelu_light::apply(img, e, cx)
+        }
+        "camera_viewfinder" | "cinema_bars" | "blurred_frame" | "miniature" => yelu_frames::apply(img, e, cx),
         "warp_stabilizer" => temporal::warp_stabilizer(img, e, cx),
         "auto_reframe" => temporal::auto_reframe(img, e, cx),
         // Text
