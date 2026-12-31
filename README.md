@@ -34,8 +34,8 @@ uit Premiere Pro (`.prproj`) open je rechtstreeks, maar ondertitels, grafische l
 
 ## Installeren op Windows
 
-Elke bouw op GitHub maakt een installatiebestand: open **Actions ▸ Windows-installatie**, kies de laatste run en
-download **YeluFilm-Windows**. Het bestand is niet ondertekend, dus Windows toont de eerste keer een waarschuwing.
+Download `YeluFilm-Setup-….exe` bij de [laatste versie](https://github.com/yeluvisuals-sys/YeluFilm/releases/latest). GitHub
+publiceert een nieuwe versie zelf zodra het versienummer op `main` omhooggaat. Het bestand is niet ondertekend, dus Windows toont de eerste keer een waarschuwing.
 
 ## Zelf bouwen
 
