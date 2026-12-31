@@ -21,6 +21,10 @@ fn resident_program_scopes_draw_native_texture_without_cpu_frame_requests() {
     let ctx = harness.ctx.clone();
     ctx.enable_accesskit();
     let app = harness.state_mut();
+    // the first question answers at once, however long the shaders take
+    while app.gpu_scopes_state() == GpuScopesState::Preparing {
+        std::thread::sleep(std::time::Duration::from_millis(5));
+    }
     assert!(app.supports_gpu_scopes(), "the required adapter must support GPU scopes");
     let target = Target::SequencePlan(app.session.state.active_sequence.expect("active sequence"), DeviceCaps::ALL);
     let key = FrameKey { target, frame: 5, revision: app.session.render_revision(), size: 250, draft: false };

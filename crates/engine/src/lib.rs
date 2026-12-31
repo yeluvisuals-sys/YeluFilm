@@ -40,6 +40,7 @@ pub mod media_browser;
 pub mod media_pool;
 
 use media_pool::OfflineChange;
+mod beats;
 #[cfg(not(target_arch = "wasm32"))]
 mod media_queue;
 pub mod media_watch;
@@ -72,6 +73,7 @@ pub mod settings;
 pub mod shortcut_presets;
 pub mod shortcuts;
 pub mod slip;
+pub mod social;
 pub mod sound_library;
 pub mod source_monitor;
 pub mod speech_models;

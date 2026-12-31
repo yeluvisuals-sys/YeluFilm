@@ -429,6 +429,8 @@ pub struct CaptionBlock {
     pub speaker: Option<String>,
     /// The word index range it shows.
     pub words: std::ops::Range<usize>,
+    /// When each word of `text` starts (sequence time).
+    pub starts: Vec<Tick>,
 }
 
 /// Lay words out as caption blocks: words fill lines of at most `max_chars` (a longer single word
@@ -497,7 +499,9 @@ pub fn caption_blocks(words: &[SeqWord], rules: &CaptionRules, rate: FrameRate) 
         if end < words[g.end - 1].end {
             end += fd;
         }
-        out.push(CaptionBlock { start, end: end.max(start + fd), text: text_lines.join("\n"), speaker: words[g.start].speaker.clone(), words: g });
+        // a transcript word can hold several written words: they start together
+        let starts = words[g.clone()].iter().flat_map(|w| w.text.split_whitespace().map(|_| w.start)).collect();
+        out.push(CaptionBlock { start, end: end.max(start + fd), text: text_lines.join("\n"), speaker: words[g.start].speaker.clone(), words: g, starts });
     }
     // no overlaps, minimum duration (into the silence after a block, never over the next one)
     for i in 0..out.len() {
@@ -537,6 +541,7 @@ pub fn blocks_to_captions(blocks: &[CaptionBlock], ctx: &mut EditCtx) -> Vec<Cap
             speaker: b.speaker.clone(),
             cue_id: None,
             settings: String::new(),
+            words: b.starts.iter().map(|s| *s - b.start).collect(),
         })
         .collect()
 }

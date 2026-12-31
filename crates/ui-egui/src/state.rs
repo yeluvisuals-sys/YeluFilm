@@ -411,6 +411,9 @@ pub struct MonitorView {
     pub center_grid: bool,
     /// Centering Grid pattern (rule of thirds, centre cross, golden ratio or diagonals).
     pub center_grid_pattern: CenterGridPattern,
+    /// App Guides: what the app of this platform (an id of `social::PLATFORMS`) covers of the picture is
+    /// shaded; empty = off.
+    pub app_guides: String,
     /// Transparency Grid: a checkerboard behind the picture shows its transparent areas.
     pub transparency_grid: bool,
     pub show_transport: bool,
@@ -442,6 +445,7 @@ impl Default for MonitorView {
             safe_margins: false,
             center_grid: false,
             center_grid_pattern: CenterGridPattern::Thirds,
+            app_guides: String::new(),
             transparency_grid: false,
             show_transport: true,
             // Optional buttons (Loop, Go to Previous/Next Edit Point) are available from the editor

@@ -128,7 +128,7 @@ fn rows(app: &mut FilmcraftApp, ctx: &egui::Context, filter: &str) -> Vec<Row> {
             let open = is_open(app, top, filter);
             rows.push(Row::folder(top.into(), top.into(), 0, open, true));
             if open {
-                rows.extend(super::presets::preset_rows(app, filter, false));
+                rows.extend(super::presets::preset_rows(app, filter));
             }
             continue;
         }
@@ -175,10 +175,6 @@ fn rows(app: &mut FilmcraftApp, ctx: &egui::Context, filter: &str) -> Vec<Row> {
         if !open {
             continue;
         }
-        // ready-made ones first: they need no settings
-        if own {
-            rows.extend(super::presets::preset_rows(app, filter, true));
-        }
         let mut subs = Vec::new();
         for d in &items {
             let sub = d.category.get(1).copied().unwrap_or("");
@@ -187,6 +183,10 @@ fn rows(app: &mut FilmcraftApp, ctx: &egui::Context, filter: &str) -> Vec<Row> {
             }
         }
         subs.sort_by_key(|s| s.is_empty());
+        // ready-made ones first: they need no settings
+        if own {
+            rows.extend(super::presets::own_preset_rows(app, filter, None, &subs));
+        }
         for sub in subs {
             if !sub.is_empty() {
                 let key = format!("{top}/{sub}");
@@ -194,6 +194,9 @@ fn rows(app: &mut FilmcraftApp, ctx: &egui::Context, filter: &str) -> Vec<Row> {
                 rows.push(Row::folder(key, sub.into(), 1, open, false));
                 if !open {
                     continue;
+                }
+                if own {
+                    rows.extend(super::presets::own_preset_rows(app, filter, Some(sub), &[]));
                 }
             }
             for d in items.iter().filter(|d| d.category.get(1).copied().unwrap_or("") == sub) {
@@ -584,6 +587,25 @@ fn style_texture(app: &mut FilmcraftApp, ctx: &egui::Context, style: &TextStyle)
 mod tests {
     use super::*;
 
+    /// A folder with both effects and ready-made styles stands in the YeluFilm folder once, with the
+    /// styles in front; every style can be found by its name.
+    #[test]
+    fn own_folders_hold_their_presets_and_effects_once() {
+        let ctx = egui::Context::default();
+        let mut app = FilmcraftApp::new(filmcraft_engine::Session::default(), &ctx);
+        app.ui.expanded_fx = vec!["YeluFilm".into(), "YeluFilm/Light & Weather".into()];
+        let list = rows(&mut app, &ctx, "");
+        assert_eq!(list.iter().filter(|r| r.label == "Light & Weather").count(), 1);
+        let at = |kind: RowKind| list.iter().position(|r| r.kind == kind).unwrap();
+        let style = at(RowKind::Preset("YeluFilm ▸ Light & Weather ▸ Snow".into()));
+        assert!(style < at(RowKind::Effect("falling_particles".into())));
+        for p in app.session.presets.all().iter().filter(|p| own_preset(p)) {
+            let leaf = p.name.rsplit(" ▸ ").next().unwrap();
+            let found = rows(&mut app, &ctx, leaf);
+            assert!(found.iter().any(|r| r.kind == RowKind::Preset(p.name.clone())), "{} is not in the list", p.name);
+        }
+    }
+
     /// #1868: the search still finds Color Grading by the names it used to have, so someone who
     /// types "Lumetri" is not left with an empty panel.
     #[test]
@@ -801,7 +823,7 @@ mod tests {
         assert_eq!(label_of("effects.presetFolder.Presets/Export").as_deref(), Some("Export"));
         assert_eq!(label_of("effects.preset.Blur In").as_deref(), Some("Entrée floue"));
 
-        let preset_rows = crate::panels::presets::preset_rows(&app, "", false);
+        let preset_rows = crate::panels::presets::preset_rows(&app, "");
         let imported = preset_rows.iter().find(|r| r.kind == RowKind::Preset("Client ▸ Export".into())).unwrap();
         assert!(!imported.translate, "imported preset row must not translate its leaf or tooltip");
         let builtin = preset_rows.iter().find(|r| r.kind == RowKind::Preset("Blur In".into())).unwrap();

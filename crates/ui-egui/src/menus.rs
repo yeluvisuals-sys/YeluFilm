@@ -132,6 +132,10 @@ pub const UI_COMMANDS: &[UiCommand] = &[
     uic!("view.centerGrid.cross", "Centre Cross", ["View", "Centering Grid Pattern"], None),
     uic!("view.centerGrid.goldenRatio", "Golden Ratio", ["View", "Centering Grid Pattern"], None),
     uic!("view.centerGrid.diagonals", "Diagonals", ["View", "Centering Grid Pattern"], None),
+    uic!("view.appGuides.off", "Off", ["View", "App Guides"], None),
+    uic!("view.appGuides.tiktok", "TikTok", ["View", "App Guides"], None),
+    uic!("view.appGuides.reels", "Instagram Reels", ["View", "App Guides"], None),
+    uic!("view.appGuides.shorts", "YouTube Shorts", ["View", "App Guides"], None),
     uic!("view.showGuides", "Show Guides", ["View"], None),
     uic!("view.lockGuides", "Lock Guides", ["View"], None),
     uic!("view.addGuide", "Add Guide…", ["View"], None),
@@ -732,6 +736,13 @@ fn route(
     }
     one_theme_choice(id, &params)?;
     let result = route_command(app, ctx, id, params, pasted);
+    // A sequence made for a platform shows what that platform's app covers.
+    if let Some(name) = id.strip_prefix("sequence.format.")
+        && result.is_ok()
+    {
+        let guides = filmcraft_engine::social::platform(name).is_some_and(|p| p.covered.is_some());
+        app.ui.program.app_guides = if guides { name.to_owned() } else { String::new() };
+    }
     // Closing the project shows Home with no project open; a save prompt does the same once it is answered.
     if matches!(id, "file.closeProject" | "file.closeAllProjects") && result.as_ref().is_ok_and(|reply| reply.get("dialog").is_none()) {
         app.show_home_without_project();

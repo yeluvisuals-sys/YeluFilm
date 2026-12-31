@@ -201,6 +201,15 @@ pub(crate) fn route(app: &mut FilmcraftApp, ctx: &egui::Context, id: &str, param
         v.center_grid_pattern = *pattern;
         return Some(Ok(json!({"monitor": pfx, "centerGrid": true, "pattern": pattern.label()})));
     }
+    if let Some(name) = rest.strip_prefix("appGuides.") {
+        let off = name == "off";
+        if !off && filmcraft_engine::social::platform(name).is_none_or(|p| p.covered.is_none()) {
+            return None;
+        }
+        // the Source monitor shows a clip as it was filmed: the app's buttons lie over the finished picture
+        app.ui.program.app_guides = if off { String::new() } else { name.to_owned() };
+        return Some(Ok(json!({"monitor": "program", "appGuides": name})));
+    }
     let r = match rest {
         "highQualityPlayback" => {
             let v = view_mut(app, w);
@@ -498,6 +507,10 @@ pub fn checked(app: &FilmcraftApp, id: &str) -> Option<bool> {
     if let Some(pattern) = rest.strip_prefix("centerGrid.") {
         return CENTER_GRID_NAMES.iter().find(|(key, _)| *key == pattern).map(|(_, pattern)| v.center_grid && v.center_grid_pattern == *pattern);
     }
+    if let Some(name) = rest.strip_prefix("appGuides.") {
+        let on = app.ui.program.app_guides.as_str();
+        return Some(if name == "off" { on.is_empty() } else { on == name });
+    }
     match rest {
         "highQualityPlayback" => Some(v.high_quality),
         "safeMargins" => Some(v.safe_margins),
@@ -581,6 +594,56 @@ pub fn center_grid(p: &egui::Painter, pic: egui::Rect, pattern: CenterGridPatter
     }
 }
 
+/// The part of `pic` the platform's app leaves free. `None` when the picture isn't upright: the app then shows it
+/// smaller, beside its buttons.
+pub fn free_of_app(pic: egui::Rect, covered: [f32; 4]) -> Option<egui::Rect> {
+    if !pic.is_positive() || !pic.is_finite() || pic.width() / pic.height() > 0.7 {
+        return None;
+    }
+    let [left, top, right, bottom] = covered;
+    Some(egui::Rect::from_min_max(
+        pic.min + egui::vec2(left * pic.width(), top * pic.height()),
+        pic.max - egui::vec2(right * pic.width(), bottom * pic.height()),
+    ))
+}
+
+/// Shade what the app of platform `id` covers of the picture `pic`, with stand-ins for its buttons and words.
+pub fn paint_app_guides(p: &egui::Painter, pic: egui::Rect, id: &str) {
+    let Some(platform) = filmcraft_engine::social::platform(id) else { return };
+    let Some(free) = platform.covered.and_then(|c| free_of_app(pic, c)) else { return };
+    let p = p.with_clip_rect(pic);
+    let shade = egui::Color32::from_black_alpha(110);
+    let rect = |x0, y0, x1, y1| egui::Rect::from_min_max(egui::pos2(x0, y0), egui::pos2(x1, y1));
+    for part in [
+        rect(pic.left(), pic.top(), pic.right(), free.top()),
+        rect(pic.left(), free.bottom(), pic.right(), pic.bottom()),
+        rect(pic.left(), free.top(), free.left(), free.bottom()),
+        rect(free.right(), free.top(), pic.right(), free.bottom()),
+    ] {
+        p.rect_filled(part, 0.0, shade);
+    }
+    let line = egui::Stroke::new(1.0, egui::Color32::from_white_alpha(170));
+    p.extend(egui::Shape::dashed_line(&[free.left_top(), free.right_top(), free.right_bottom(), free.left_bottom(), free.left_top()], line, 6.0, 4.0));
+    let mark = egui::Color32::from_white_alpha(150);
+    let u = pic.width() / 1080.0;
+    // the column of round buttons, from the bottom up, and the name and words under the picture
+    let x = (free.right() + pic.right()) / 2.0;
+    for i in 0..4 {
+        p.circle_filled(egui::pos2(x, free.bottom() - (60.0 + 150.0 * i as f32) * u), 34.0 * u, mark);
+    }
+    for (i, width) in [300.0, 620.0, 460.0].into_iter().enumerate() {
+        let at = egui::pos2(pic.left() + 48.0 * u, free.bottom() + (50.0 + 60.0 * i as f32) * u);
+        p.rect_filled(egui::Rect::from_min_size(at, egui::vec2(width, 22.0) * u), 11.0 * u, mark);
+    }
+    p.text(
+        egui::pos2(free.center().x, (pic.top() + free.top()) / 2.0),
+        egui::Align2::CENTER_CENTER,
+        platform.name,
+        egui::FontId::proportional((44.0 * u).max(9.0)),
+        egui::Color32::from_white_alpha(210),
+    );
+}
+
 /// The displays Full Screen on Monitor's form offers.
 struct Displays {
     /// The option id of the first one. Displays listed again get new ids, so a choice from an older list fits none of them.
@@ -658,6 +721,19 @@ impl FormOwner for ChooseDisplay {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    /// The free part lies inside an upright picture, and a wide picture has no guides.
+    #[test]
+    fn app_guides_fit_upright_pictures() {
+        let upright = egui::Rect::from_min_size(egui::pos2(10.0, 20.0), egui::vec2(270.0, 480.0));
+        let covered: Vec<[f32; 4]> = filmcraft_engine::social::PLATFORMS.iter().filter_map(|p| p.covered).collect();
+        assert!(!covered.is_empty());
+        for c in covered {
+            let free = free_of_app(upright, c).unwrap();
+            assert!(upright.contains_rect(free) && free.area() > 0.5 * upright.area() && free.bottom() < upright.bottom());
+            assert_eq!(free_of_app(egui::Rect::from_min_size(egui::Pos2::ZERO, egui::vec2(640.0, 360.0)), c), None);
+        }
+    }
 
     #[test]
     fn auto_discloses_full_only_on_the_gpu_compositor_path() {
