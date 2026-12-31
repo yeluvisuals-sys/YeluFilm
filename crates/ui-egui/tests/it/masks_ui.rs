@@ -349,6 +349,8 @@ fn presets_bin_drag_and_save_dialog() {
     d.exec("playhead.set", json!({"time": start + dur / 2}));
     d.exec("timeline.select", json!({"clips": [id]}));
     // Presets bin: open the folder, double-click a built-in preset
+    // (the YeluFilm folder above it starts open; closed, the whole list fits the panel)
+    d.ok("ui.click", json!({"id": "effects.folder.YeluFilm"}));
     d.ok("ui.click", json!({"id": "effects.folder.Presets"}));
     d.frames(2);
     d.rect("effects.preset.Soft Vignette");

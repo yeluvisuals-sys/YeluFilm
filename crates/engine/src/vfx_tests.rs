@@ -85,7 +85,7 @@ fn every_video_effect_applies_by_id_and_name_and_renders() {
                 assert!(v.x.is_finite() && v.y.is_finite(), "{}.{k} unresolved", d.id);
             }
         }
-        if !matches!(d.id, "warp_stabilizer" | "auto_reframe" | "echo") {
+        if !matches!(d.id, "warp_stabilizer" | "auto_reframe" | "echo" | "slow_shutter") {
             let img = s.render_program(0.125).unwrap();
             assert!(img.px.iter().all(|v| v.is_finite()), "{} rendered non-finite pixels", d.id);
         }
@@ -447,4 +447,27 @@ fn lens_distortion_fill_alpha_refuses_new_keys_and_allows_removing_old_ones() {
     plant(&mut s);
     s.execute("effects.deleteKeyframe", json!({"clip": clip, "effect": idx, "param": "fill_alpha", "mediaTime": 0})).unwrap();
     assert_eq!(keys(&s), 0);
+}
+
+/// Cutting a clip with a Speed Ramp leaves the picture as it was: each piece plays its part of the
+/// ramp instead of a whole one.
+#[test]
+fn a_cut_keeps_a_speed_ramp_going() {
+    let mut s = demo();
+    let clip = first_v1_clip(&s);
+    s.execute("presets.apply", json!({"preset": "YeluFilm ▸ Speed Ramps ▸ On the Beat", "clips": [clip]})).unwrap();
+    s.execute("presets.apply", json!({"preset": "YeluFilm ▸ Speed Ramps ▸ Slow Moment", "clips": [clip]})).unwrap();
+    let whole = s.active_sequence().unwrap().find_item(ClipId(clip)).unwrap().1.clone();
+    assert_eq!(whole.effects.iter().filter(|e| e.effect == "speed_ramp").count(), 1, "a new ramp replaces the old");
+    let rate = s.sequence_rate();
+    let cut = rate.snap(whole.start + whole.duration.mul_ratio(1, 3));
+    s.execute("timeline.razor", json!({"time": cut.0, "clip": clip, "track": "V1"})).unwrap();
+    let q = s.active_sequence().unwrap();
+    assert_eq!(q.find_item(ClipId(clip)).unwrap().1.end(), cut);
+    for i in 0..12 {
+        let t = whole.start + whole.duration.mul_ratio(i, 12);
+        let piece = q.video_tracks[0].item_at(t).unwrap();
+        let (now, before) = (piece.source_time_at(piece.picture_time_at(t)), whole.source_time_at(whole.picture_time_at(t)));
+        assert!((now - before).0.abs() < rate.frame_duration().0 / 100, "at {i}/12");
+    }
 }

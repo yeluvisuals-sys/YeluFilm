@@ -936,7 +936,7 @@ impl Default for UiState {
             program: MonitorView::default(),
             source: MonitorView::default(),
             effects_search: String::new(),
-            expanded_fx: vec!["Video Transitions".into(), "Video Transitions/Dissolve".into()],
+            expanded_fx: vec!["YeluFilm".into(), "Video Transitions".into(), "Video Transitions/Dissolve".into()],
             lumetri_grid_folder: None,
             collapsed_fx: vec![],
             essential_sound_presets: Default::default(),

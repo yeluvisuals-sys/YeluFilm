@@ -110,20 +110,25 @@ pub(super) fn is_open(app: &FilmcraftApp, key: &str, filter: &str) -> bool {
     !filter.is_empty() || app.ui.expanded_fx.iter().any(|saved| folder_key_matches(saved, key))
 }
 
+/// One of YeluFilm's own presets, shown in the YeluFilm folder.
+fn own_preset(p: &filmcraft_engine::presets::EffectPreset) -> bool {
+    p.name.starts_with(filmcraft_engine::presets::YELU_PRESETS) && p.name.contains(" ▸ ")
+}
+
 fn rows(app: &mut FilmcraftApp, ctx: &egui::Context, filter: &str) -> Vec<Row> {
     use filmcraft_render::lumetri_presets as lp;
     let mut rows = Vec::new();
     let defs = filmcraft_project::effect_defs();
     for &top in filmcraft_project::vtransition::EFFECT_TOP_FOLDERS {
         if top == "Presets" {
-            let matching = app.session.presets.all().iter().any(|p| crate::i18n::matches_query(&p.name, filter));
+            let matching = app.session.presets.all().iter().any(|p| !own_preset(p) && crate::i18n::matches_query(&p.name, filter));
             if !filter.is_empty() && !matching {
                 continue;
             }
             let open = is_open(app, top, filter);
             rows.push(Row::folder(top.into(), top.into(), 0, open, true));
             if open {
-                rows.extend(super::presets::preset_rows(app, filter));
+                rows.extend(super::presets::preset_rows(app, filter, false));
             }
             continue;
         }
@@ -160,13 +165,19 @@ fn rows(app: &mut FilmcraftApp, ctx: &egui::Context, filter: &str) -> Vec<Row> {
         if top == "Video Effects" || top == "Legacy" {
             items.sort_by_key(|d| (d.category.get(1) == Some(&"Obsolete"), d.category.get(1).copied().unwrap_or(""), d.name.to_ascii_lowercase()));
         }
-        if !filter.is_empty() && items.is_empty() {
+        let own = top == filmcraft_engine::presets::YELU_PRESETS;
+        let presets = own && app.session.presets.all().iter().any(|p| own_preset(p) && crate::i18n::matches_query(&p.name, filter));
+        if !filter.is_empty() && items.is_empty() && !presets {
             continue;
         }
         let open = is_open(app, top, filter);
         rows.push(Row::folder(top.into(), filmcraft_project::vtransition::effect_folder_label(top).into(), 0, open, false));
         if !open {
             continue;
+        }
+        // ready-made ones first: they need no settings
+        if own {
+            rows.extend(super::presets::preset_rows(app, filter, true));
         }
         let mut subs = Vec::new();
         for d in &items {
@@ -790,7 +801,7 @@ mod tests {
         assert_eq!(label_of("effects.presetFolder.Presets/Export").as_deref(), Some("Export"));
         assert_eq!(label_of("effects.preset.Blur In").as_deref(), Some("Entrée floue"));
 
-        let preset_rows = crate::panels::presets::preset_rows(&app, "");
+        let preset_rows = crate::panels::presets::preset_rows(&app, "", false);
         let imported = preset_rows.iter().find(|r| r.kind == RowKind::Preset("Client ▸ Export".into())).unwrap();
         assert!(!imported.translate, "imported preset row must not translate its leaf or tooltip");
         let builtin = preset_rows.iter().find(|r| r.kind == RowKind::Preset("Blur In".into())).unwrap();

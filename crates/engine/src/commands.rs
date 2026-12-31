@@ -5911,6 +5911,8 @@ pub fn preview_transition(s: &Session, p: &Value, kind: TrackKind) -> Result<(Tr
     // Settings ▸ Timeline ▸ Video / Audio Transition Default Duration
     let dur = match p.get("frames").and_then(Value::as_i64) {
         Some(frames) => rate.tick_of(frames),
+        // a wipe for fast montages is a matter of frames, not of a second
+        None if def.id == "flash_wipe" => s.prefs.timeline.video_transition_duration(rate).min(rate.tick_of(6)),
         None if kind == TrackKind::Video => s.prefs.timeline.video_transition_duration(rate),
         None => s.prefs.timeline.audio_transition_duration(rate),
     };
