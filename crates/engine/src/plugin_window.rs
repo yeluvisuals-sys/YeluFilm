@@ -5,7 +5,7 @@
 use filmcraft_project::{ClipId, EffectInstance, Param, ParamValue};
 use filmcraft_render::plugins::{self, AUDIO_PREFIX, STATE, WindowNews};
 use filmcraft_time::Tick;
-use serde_json::{Value, json};
+use serde_json::Value;
 
 use crate::commands::{CommandSpec, NamedKeys, bad, clip_p, has_seq};
 use crate::{EngineError, Result, Session};
@@ -144,6 +144,8 @@ mod tests {
     use std::sync::Mutex;
 
     use filmcraft_project::effect::{EffectDef, EffectKind, ParamDef, ParamKind};
+
+    use serde_json::json;
 
     use super::*;
 

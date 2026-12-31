@@ -79,7 +79,7 @@ fn chain(app: &mut FilmcraftApp, ui: &mut egui::Ui, (clip, item): (ClipId, &Trac
                 node_button(app, ui, (clip, item), index, number, picked);
             } else {
                 Stack::new().gap(Gap::Tight).show(ui, |ui, _| {
-                    for index in step {
+                    for &index in &step {
                         number += 1;
                         node_button(app, ui, (clip, item), index, number, picked);
                     }
