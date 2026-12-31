@@ -60,6 +60,13 @@ fn max_diff(a: &Image, b: &Image) -> f32 {
     a.px.iter().zip(&b.px).map(|(x, y)| (x - y).abs()).fold(0.0, f32::max)
 }
 
+/// [`NEW_IDS`] and everything of YeluFilm's own.
+fn new_ids() -> impl Iterator<Item = &'static str> {
+    let own =
+        filmcraft_project::effect_defs().iter().filter(|d| d.kind == EffectKind::Video && d.category.first() == Some(&"YeluFilm") && !NEW_IDS.contains(&d.id));
+    NEW_IDS.iter().copied().chain(own.map(|d| d.id))
+}
+
 /// The ids this milestone added or rebuilt.
 const NEW_IDS: &[&str] = &[
     "speed_ramp",
@@ -150,7 +157,7 @@ const NEW_IDS: &[&str] = &[
 
 #[test]
 fn every_new_effect_is_defined_as_video() {
-    for id in NEW_IDS {
+    for id in new_ids() {
         let d = find_effect(id).unwrap_or_else(|| panic!("{id}"));
         assert_eq!(d.kind, EffectKind::Video, "{id}");
         assert!(!d.category.is_empty(), "{id}");
@@ -181,7 +188,7 @@ fn pushed(id: &str) -> EffectInstance {
 fn every_effect_is_finite_in_range_and_deterministic() {
     let img = picture(40, 28);
     let c = FxCtx { seconds: 0.4, ..cx() };
-    for id in NEW_IDS {
+    for id in new_ids() {
         for e in [inst(id), pushed(id)] {
             let a = run(id, &e, &img, &c);
             let b = run(id, &e, &img, &c);
@@ -199,7 +206,7 @@ fn every_effect_is_finite_in_range_and_deterministic() {
 #[test]
 fn every_choice_value_runs() {
     let img = picture(24, 16);
-    for id in NEW_IDS {
+    for id in new_ids() {
         let def = find_effect(id).unwrap();
         for p in &def.params {
             if let ParamKind::Choice(opts) = p.kind {
@@ -210,6 +217,82 @@ fn every_choice_value_runs() {
                     assert!(o.px.iter().all(|v| v.is_finite()), "{id}.{}={i}", p.id);
                 }
             }
+        }
+    }
+}
+
+/// Each of our own effects does something at its defaults, and every parameter of it does too.
+#[test]
+fn every_own_effect_and_parameter_shows() {
+    let img = picture(480, 270);
+    let mut idle = Vec::new();
+    // Speed Ramp and the ones made of several moments need a clip around them
+    let own = new_ids().filter(|id| !is_temporal(id) && *id != "speed_ramp");
+    for def in own.map(|id| find_effect(id).unwrap()).filter(|d| d.category.first() == Some(&"YeluFilm")) {
+        // lengths are for a 1080-line picture; an effect in pixels must show in this small one
+        let shown = |e: &EffectInstance| [0.1, 0.52, 1.3, 2.05, 5.3, 9.1].map(|s| run(def.id, e, &img, &FxCtx { seconds: s, ..cx() }));
+        let differs = |a: &[Image; 6], b: &[Image; 6]| a.iter().zip(b).any(|(a, b)| max_diff(a, b) > 1e-3);
+        let mut base = def.instance();
+        if def.id == "color_map" {
+            set(&mut base, "map", ParamValue::Choice(5));
+        }
+        if def.id == "print_dots" {
+            set(&mut base, "style", ParamValue::Choice(1));
+        }
+        if def.id == "blurred_frame" {
+            setf(&mut base, "scale", 60.0);
+        }
+        let normal = shown(&base);
+        if !differs(&normal, &std::array::from_fn(|_| img.clone())) {
+            idle.push(def.id.to_owned());
+        }
+        for p in &def.params {
+            let to = match &p.kind {
+                ParamKind::Float { soft_min, soft_max, .. } => {
+                    let v = p.default.as_f64().unwrap();
+                    ParamValue::Float(if v > (soft_min + soft_max) / 2.0 { *soft_min } else { *soft_max })
+                }
+                // a full turn is no turn
+                ParamKind::Angle => ParamValue::Float(p.default.as_f64().unwrap() + 10.0),
+                ParamKind::Bool => ParamValue::Bool(!p.default.as_bool().unwrap()),
+                ParamKind::Choice(_) => ParamValue::Choice(if base.params[p.id].value == ParamValue::Choice(1) { 0 } else { 1 }),
+                ParamKind::Color => ParamValue::Color([0.1, 0.9, 0.3, 1.0]),
+                _ => ParamValue::Vec2(Vec2::new(5.0, 5.0)),
+            };
+            let mut e = base.clone();
+            set(&mut e, p.id, to);
+            if !differs(&normal, &shown(&e)) {
+                idle.push(format!("{}.{}", def.id, p.id));
+            }
+        }
+    }
+    assert!(idle.is_empty(), "no visible effect: {idle:?}");
+}
+
+/// Look at our own effects: `YELU_SHEETS=dir YELU_PICTURE=a.png cargo test -p filmcraft-render --lib
+/// own_effect_sheets -- --ignored` writes each one at its defaults over the picture.
+#[test]
+#[ignore]
+fn own_effect_sheets() {
+    let (Some(dir), Some(picture)) = (std::env::var_os("YELU_SHEETS"), std::env::var_os("YELU_PICTURE")) else { return };
+    let src = ::image::open(picture).unwrap().to_rgba8();
+    let mut img = Image::new(src.width() as usize, src.height() as usize);
+    for (o, p) in img.px.as_chunks_mut::<4>().0.iter_mut().zip(src.pixels()) {
+        let l = dec([0, 1, 2].map(|i| f32::from(p[i]) / 255.0));
+        *o = [l[0], l[1], l[2], 1.0];
+    }
+    for def in new_ids().map(|id| find_effect(id).unwrap()).filter(|d| d.category.first() == Some(&"YeluFilm")) {
+        let choices = def.params.iter().find_map(|p| if let ParamKind::Choice(o) = p.kind { Some((p.id, o.len())) } else { None }).unwrap_or(("", 1));
+        for i in 0..choices.1 {
+            let mut e = def.instance();
+            if !choices.0.is_empty() {
+                set(&mut e, choices.0, ParamValue::Choice(i as u32));
+            }
+            let start = std::time::Instant::now();
+            let o = run(def.id, &e, &img, &FxCtx { seconds: 2.04, px_scale: img.h as f32 / 1080.0, ..cx() });
+            eprintln!("{} {i}: {:.1} ms", def.id, start.elapsed().as_secs_f64() * 1000.0);
+            let file = std::path::Path::new(&dir).join(format!("{}-{i}.png", def.id));
+            ::image::RgbaImage::from_raw(o.w as u32, o.h as u32, o.over_black_rgba8()).unwrap().save(file).unwrap();
         }
     }
 }

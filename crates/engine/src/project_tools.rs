@@ -280,8 +280,14 @@ pub(crate) fn apply_layout(v: &mut Vec<CommandSpec>) {
 }
 
 /// The Sequence menu in Premiere's order (submenu items where their submenu goes).
-const SEQUENCE_MENU: [&str; 34] = [
+const SEQUENCE_MENU: [&str; 40] = [
     "sequence.settings",
+    "sequence.format.tiktok",
+    "sequence.format.reels",
+    "sequence.format.shorts",
+    "sequence.format.post",
+    "sequence.format.square",
+    "sequence.format.youtube",
     "sequence.renderEffectsInToOut",
     "sequence.renderInToOut",
     "sequence.renderSelection",

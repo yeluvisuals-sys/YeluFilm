@@ -396,6 +396,9 @@ fn picture_canvas(app: &mut FilmcraftApp, ui: &mut egui::Ui, picture: PicturePas
             if mv.safe_margins && !reference && !cinema {
                 SafeMargins::new(tl!("Safe Margins")).cross().show_at(ui, body.rect);
             }
+            if which == Which::Program && !mv.app_guides.is_empty() && !reference && !cinema {
+                crate::panels::monitor_view::paint_app_guides(ui.painter(), picture_rect.unwrap_or(body.rect), &mv.app_guides);
+            }
             if mv.center_grid && !reference && !cinema {
                 let rect = picture_rect.unwrap_or(body.rect);
                 crate::panels::monitor_view::center_grid(ui.painter(), rect, mv.center_grid_pattern);
@@ -506,6 +509,7 @@ fn shown_view(saved: &crate::state::MonitorView, cinema: bool) -> crate::state::
         mv.multicam = false;
         mv.safe_margins = false;
         mv.center_grid = false;
+        mv.app_guides.clear();
         mv.transparency_grid = false;
         mv.zoom = None;
         mv.show_rulers = false;

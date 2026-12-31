@@ -70,6 +70,40 @@ pub enum CaptionAnchor {
     Bottom,
 }
 
+/// How a caption's words move while they are spoken (see [`Caption::word_starts`]).
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Hash, Serialize, Deserialize)]
+pub enum CaptionAnimation {
+    /// The caption stands still.
+    #[default]
+    None,
+    /// The spoken word takes the highlight colour.
+    Highlight,
+    /// The spoken word gets a box in the highlight colour.
+    Box,
+    /// The spoken word takes the highlight colour and springs up in size.
+    Pop,
+    /// Each word appears when it is spoken.
+    Reveal,
+}
+
+impl CaptionAnimation {
+    pub const ALL: [CaptionAnimation; 5] =
+        [CaptionAnimation::None, CaptionAnimation::Highlight, CaptionAnimation::Box, CaptionAnimation::Pop, CaptionAnimation::Reveal];
+    /// The name commands use.
+    pub fn id(self) -> &'static str {
+        match self {
+            CaptionAnimation::None => "none",
+            CaptionAnimation::Highlight => "highlight",
+            CaptionAnimation::Box => "box",
+            CaptionAnimation::Pop => "pop",
+            CaptionAnimation::Reveal => "reveal",
+        }
+    }
+    pub fn from_id(id: &str) -> Option<CaptionAnimation> {
+        Self::ALL.into_iter().find(|a| a.id() == id)
+    }
+}
+
 /// Track-level caption style (Premiere's caption track style / Essential Graphics text settings).
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
@@ -96,6 +130,10 @@ pub struct CaptionStyle {
     /// Font style within the family (`Regular`, `Medium`, `SemiBold`, `Bold Italic`…), resolved
     /// like graphic text: the nearest weight when the family has no face of that name.
     pub font_style: String,
+    /// What the words do while they are spoken.
+    pub animation: CaptionAnimation,
+    /// The colour of the spoken word (or of its box), sRGB + alpha.
+    pub highlight_color: [u8; 4],
 }
 
 impl Default for CaptionStyle {
@@ -113,6 +151,8 @@ impl Default for CaptionStyle {
             outline: 0.0,
             outline_color: [0, 0, 0, 255],
             font_style: "SemiBold".into(),
+            animation: CaptionAnimation::None,
+            highlight_color: [255, 214, 10, 255],
         }
     }
 }
@@ -135,6 +175,11 @@ pub struct Caption {
     /// WebVTT cue settings (`line:90% align:start`…), kept verbatim.
     #[serde(default)]
     pub settings: String,
+    /// When each word of the text starts, from the caption's start: from the transcript the caption was
+    /// made of. Empty when that isn't known. A cut caption keeps the times of words outside it, so they
+    /// can be negative or past the end.
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub words: Vec<Tick>,
 }
 
 impl Caption {
@@ -143,6 +188,31 @@ impl Caption {
     }
     pub fn range(&self) -> TimeRange {
         TimeRange::new(self.start, self.duration)
+    }
+    /// When each word (a run without white space) starts, from the caption's start: the stored
+    /// times when they fit the text, else spread over the caption by the words' lengths.
+    pub fn word_starts(&self) -> Vec<Tick> {
+        let text = plain_text(&self.text);
+        let lengths: Vec<i64> = text.split_whitespace().map(|w| w.chars().count() as i64 + 1).collect();
+        if lengths.len() == self.words.len() {
+            return self.words.clone();
+        }
+        let total = i128::from(lengths.iter().sum::<i64>().max(1));
+        let mut before = 0i64;
+        lengths
+            .iter()
+            .map(|n| {
+                let at = i128::from(self.duration.0) * i128::from(before) / total;
+                before += n;
+                Tick(at as i64)
+            })
+            .collect()
+    }
+    /// Move the caption's start to `start`; the words keep their place in the sequence.
+    pub fn restart(&mut self, start: Tick) {
+        let by = self.start - start;
+        self.words.iter_mut().for_each(|w| *w = Tick(w.0.saturating_add(by.0)));
+        self.start = start;
     }
     /// The caption's text with markup removed and entities decoded (what is drawn).
     pub fn plain_lines(&self) -> Vec<String> {
@@ -344,6 +414,7 @@ mod tests {
                 speaker: None,
                 cue_id: None,
                 settings: String::new(),
+                words: Vec::new(),
             });
         }
         assert_eq!(t.caption_at(Tick(120)).unwrap().text, "c1");
@@ -365,10 +436,32 @@ mod tests {
                 speaker: None,
                 cue_id: None,
                 settings: String::new(),
+                words: Vec::new(),
             });
         }
         let result = std::panic::catch_unwind(|| track.check());
         assert!(result.is_ok());
         assert!(result.unwrap().is_err());
+    }
+
+    #[test]
+    fn words_keep_their_times_until_the_text_changes() {
+        let mut c = Caption {
+            id: ClipId(1),
+            start: Tick(100),
+            duration: Tick(90),
+            text: "one <b>two</b>\nthree".into(),
+            speaker: None,
+            cue_id: None,
+            settings: String::new(),
+            words: vec![Tick(0), Tick(10), Tick(70)],
+        };
+        assert_eq!(c.word_starts(), c.words);
+        c.restart(Tick(110));
+        assert_eq!(c.word_starts(), [Tick(-10), Tick(0), Tick(60)]);
+        c.text.push_str(" four");
+        let spread = c.word_starts();
+        assert_eq!((spread.len(), spread[0]), (4, Tick(0)));
+        assert!(spread.is_sorted() && spread[3] < c.duration);
     }
 }
