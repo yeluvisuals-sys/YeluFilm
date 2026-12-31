@@ -306,6 +306,110 @@
   }
  },
  {
+  "id": "speedramp",
+  "action": "window.panel.Effects",
+  "youtube": {
+   "nl": "speed ramp maken video bewerken",
+   "en": "speed ramp editing tutorial"
+  },
+  "keywords": "speedramp speed ramp ramps snelheid verloop versnellen vertragen slowmotion beat tempo time remapping",
+  "nl": {
+   "title": "Een speedramp maken",
+   "steps": [
+    "Selecteer de clip en open {panel:Effects}.",
+    "Open de map YeluFilm en dan Speedramps. Dubbelklik op bijvoorbeeld Langzaam moment.",
+    "In {panel:EffectControls} kies je hoe langzaam het wordt en op welk moment.",
+    "De clip blijft even lang en het geluid blijft gewoon doorlopen. Je muziek loopt dus niet weg."
+   ]
+  },
+  "en": {
+   "title": "Make a speed ramp",
+   "steps": [
+    "Select the clip and open {panel:Effects}.",
+    "Open the YeluFilm folder, then Speed Ramps. Double-click Slow Moment, for example.",
+    "In {panel:EffectControls} you choose how slow it gets, and when.",
+    "The clip keeps its length and the sound simply plays on, so your music stays in place."
+   ]
+  }
+ },
+ {
+  "id": "slowshutter",
+  "action": "window.panel.Effects",
+  "youtube": {
+   "nl": "slow shutter effect video bewerken",
+   "en": "slow shutter effect editing tutorial"
+  },
+  "keywords": "slow shutter slowshutter lange sluitertijd echo sleep spoor uitvegen smeren lichtsporen trail long exposure videoclip music video",
+  "nl": {
+   "title": "Een slow-shutter-effect maken",
+   "steps": [
+    "Selecteer de clip, of een aanpassingslaag boven meerdere clips.",
+    "Open in {panel:Effects} de map YeluFilm en dan Lange sluitertijd (slow shutter). Dubbelklik op Videoclip, Lichtsporen of Droom.",
+    "In {panel:EffectControls} maak je het spoor langer of het effect sterker. Een lagere beeldsnelheid maakt het schokkeriger."
+   ]
+  },
+  "en": {
+   "title": "Make a slow shutter effect",
+   "steps": [
+    "Select the clip, or an adjustment layer above several clips.",
+    "In {panel:Effects} open the YeluFilm folder, then Slow Shutter. Double-click Music Video, Light Trails or Dream.",
+    "In {panel:EffectControls} you make the trail longer or the effect stronger. A lower frame rate makes it choppier."
+   ]
+  }
+ },
+ {
+  "id": "glitch",
+  "action": "window.panel.Effects",
+  "youtube": {
+   "nl": "glitch effect video bewerken",
+   "en": "glitch effect editing tutorial"
+  },
+  "keywords": "glitch storing gestoord digitaal rgb kleurverschuiving vhs fout scanlines",
+  "nl": {
+   "title": "Een glitch maken",
+   "steps": [
+    "Selecteer de clip en open {panel:Effects}.",
+    "Open de map YeluFilm en dan Storing. Dubbelklik op Licht, Zwaar of Hele clip.",
+    "In {panel:EffectControls} kies je hoe vaak en hoe hevig het beeld stoort."
+   ]
+  },
+  "en": {
+   "title": "Make a glitch",
+   "steps": [
+    "Select the clip and open {panel:Effects}.",
+    "Open the YeluFilm folder, then Glitch. Double-click Light, Heavy or Whole Clip.",
+    "In {panel:EffectControls} you choose how often and how badly the picture breaks up."
+   ]
+  }
+ },
+ {
+  "id": "wipe",
+  "action": "window.panel.Effects",
+  "youtube": {
+   "nl": "wipe transition video bewerken",
+   "en": "wipe transition editing tutorial"
+  },
+  "keywords": "wipe wipes overgang transitie flits flash whip zwiep montage uitknippen knipsel cutout frame voorwerp object passerend transition",
+  "nl": {
+   "title": "Een wipe tussen clips maken",
+   "steps": [
+    "Open in {panel:Effects} de map YeluFilm en dan Overgangen.",
+    "Sleep Flits-wipe op de knip voor een snelle montage. Hij duurt maar 6 beelden.",
+    "Sleep Passerend voorwerp op de knip als er iets langs de lens moet komen dat de knip verbergt. Met Uitgeknipte stukken vallen stukken van de volgende clip één voor één in beeld.",
+    "Klik op de overgang in de tijdlijn om richting, vervaging en flits te kiezen in {panel:EffectControls}."
+   ]
+  },
+  "en": {
+   "title": "Make a wipe between clips",
+   "steps": [
+    "In {panel:Effects} open the YeluFilm folder, then Transitions.",
+    "Drag Flash Wipe onto the cut for a fast montage. It lasts only 6 frames.",
+    "Drag Passing Object onto the cut to let something pass the lens and hide it. With Cutout Stack, pieces of the next clip land one by one.",
+    "Click the transition in the timeline to choose direction, blur and flash in {panel:EffectControls}."
+   ]
+  }
+ },
+ {
   "id": "keyframes",
   "action": "window.panel.EffectControls",
   "youtube": {

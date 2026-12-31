@@ -631,6 +631,9 @@ fn preset(name: &str, description: &str, keyframes: KeyframeMode, secs: f64, eff
     }
 }
 
+/// Folder of our own presets; the Effects panel shows it inside its YeluFilm folder.
+pub const YELU_PRESETS: &str = "YeluFilm";
+
 /// Presets that ship with YeluFilm (original work: parameter values chosen by us).
 pub fn builtin_presets() -> Vec<EffectPreset> {
     let f = ParamValue::Float;
@@ -659,7 +662,29 @@ pub fn builtin_presets() -> Vec<EffectPreset> {
         effect("tint", &[("black", ParamValue::Color([0.08, 0.04, 0.02, 1.0])), ("white", ParamValue::Color([1.0, 0.93, 0.8, 1.0])), ("amount", f(35.0))]);
     let mut pip = effect("motion", &[("scale", f(35.0)), ("position", ParamValue::Vec2(Vec2::new(1530.0, 270.0)))]);
     pip.enabled = true;
+    let choice = ParamValue::Choice;
+    let ramp = |shape: u32, slow: f64, width: f64, smooth: f64| {
+        effect("speed_ramp", &[("shape", choice(shape)), ("slow", f(slow)), ("width", f(width)), ("smooth", f(smooth))])
+    };
+    let shutter = |style: u32, trail: f64, strength: f64, rate: f64| {
+        effect("slow_shutter", &[("style", choice(style)), ("trail", f(trail)), ("strength", f(strength)), ("rate", f(rate))])
+    };
+    let glitch = |amount: f64, bursts: f64, length: f64, split: f64, lines: f64| {
+        effect("digital_glitch", &[("amount", f(amount)), ("bursts", f(bursts)), ("burst_length", f(length)), ("split", f(split)), ("lines", f(lines))])
+    };
+    let own = |name: &str, description: &str, e: EffectInstance| preset(&format!("{YELU_PRESETS} ▸ {name}"), description, KeyframeMode::Scale, 10.0, vec![e]);
     vec![
+        own("Speed Ramps ▸ Slow Moment", "Fast, then slow motion in the middle, then fast again", ramp(0, 30.0, 45.0, 50.0)),
+        own("Speed Ramps ▸ Quick Burst", "Slow, a quick burst in the middle, then slow again", ramp(1, 50.0, 25.0, 60.0)),
+        own("Speed Ramps ▸ Land in Slow Motion", "Starts fast and ends in slow motion", ramp(2, 30.0, 45.0, 40.0)),
+        own("Speed Ramps ▸ Shoot Off", "Starts in slow motion and ends fast", ramp(3, 30.0, 45.0, 40.0)),
+        own("Speed Ramps ▸ On the Beat", "A push of speed on every beat; set the number of beats in Effect Controls", ramp(4, 35.0, 45.0, 50.0)),
+        own("Slow Shutter ▸ Music Video", "Choppy, smeared movement, as in music videos", shutter(0, 0.45, 90.0, 12.0)),
+        own("Slow Shutter ▸ Light Trails", "Bright lights draw long lines", shutter(1, 0.8, 100.0, 0.0)),
+        own("Slow Shutter ▸ Dream", "A soft, flowing trail behind everything that moves", shutter(0, 0.7, 55.0, 0.0)),
+        own("Glitch ▸ Light", "A short disturbance now and then", glitch(35.0, 0.8, 20.0, 60.0, 10.0)),
+        own("Glitch ▸ Heavy", "Many heavy disturbances", glitch(90.0, 2.5, 55.0, 80.0, 35.0)),
+        own("Glitch ▸ Whole Clip", "Disturbed picture all the way; put it on a short clip", glitch(65.0, 1.0, 100.0, 50.0, 30.0)),
         preset("Blur In", "Gaussian Blur from 60 to 0 over the first second", KeyframeMode::AnchorToIn, 10.0, vec![blur_in]),
         preset("Blur Out", "Gaussian Blur from 0 to 60 over the last second", KeyframeMode::AnchorToOut, 10.0, vec![blur_out]),
         preset("Fade In", "Opacity 0 → 100 % over the first second", KeyframeMode::AnchorToIn, 10.0, vec![fade_in]),
@@ -844,6 +869,10 @@ pub fn put_effects(it: &mut TrackItem, effects: Vec<EffectInstance>) {
             merge_keyframes(&mut e, slot);
             *slot = e;
             continue;
+        }
+        // one clip runs at one ramp: a new one takes the place of the old
+        if e.effect == filmcraft_project::effect::yelu::RAMP {
+            it.effects.retain(|x| x.effect != e.effect);
         }
         it.effects.push(e);
     }

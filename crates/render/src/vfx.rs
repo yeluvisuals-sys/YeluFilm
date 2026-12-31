@@ -23,6 +23,7 @@ mod lights;
 mod stylize;
 mod temporal;
 mod text;
+mod yelu;
 
 #[cfg(test)]
 mod tests;
@@ -94,6 +95,8 @@ pub(crate) struct ItemEnv<'a> {
     pub layer_size: (usize, usize),
     pub layer_to_output: Affine,
     pub tc: &'a str,
+    /// An adjustment layer's track: its picture is that of the tracks under it.
+    pub below: Option<usize>,
 }
 
 fn resize(img: Image, w: usize, h: usize) -> Image {
@@ -106,7 +109,12 @@ fn resize(img: Image, w: usize, h: usize) -> Image {
 
 /// Effects that read other frames (skipped when rendering another frame for one of them).
 pub fn is_temporal(id: &str) -> bool {
-    matches!(id, "posterize_time" | "echo" | "warp_stabilizer" | "auto_reframe")
+    matches!(id, "posterize_time" | "echo" | "warp_stabilizer" | "auto_reframe" | "slow_shutter")
+}
+
+/// Effects that work on an adjustment layer by reading other frames of the tracks under it.
+pub(crate) fn reads_below(id: &str) -> bool {
+    matches!(id, "posterize_time" | "echo" | "slow_shutter")
 }
 
 /// Whether `item` has an enabled Auto Reframe on the sequence's aspect, with no mask. Rendering with
@@ -122,9 +130,15 @@ pub fn reframes_to_sequence(item: &TrackItem) -> bool {
 impl FxEnv for ItemEnv<'_> {
     fn frame(&self, dt: f64, upto: &EffectInstance) -> Option<Image> {
         let t2 = self.t + Tick::from_seconds_f64(dt);
-        let base = crate::base_layer(self.project, self.seq, self.item, t2, self.opts, self.sources, self.want)?;
+        let base = match self.below {
+            Some(ti) => crate::render_tracks_below(self.project, self.seq, t2, self.opts, self.sources, ti),
+            None => crate::base_layer(self.project, self.seq, self.item, t2, self.opts, self.sources, self.want)?,
+        };
         let mut img = resize(base, self.layer_size.0, self.layer_size.1);
-        let src = crate::source_size(self.project, self.item.item).unwrap_or((1, 1));
+        let src = match self.below {
+            Some(_) => self.sequence_size(),
+            None => crate::source_size(self.project, self.item.item).unwrap_or((1, 1)),
+        };
         let cx = FxCtx {
             t: self.item.effect_time_at(t2),
             px_scale: (img.w as f32 / src.0.max(1) as f32).min(crate::MAX_EFFECT_PX_SCALE),
@@ -218,6 +232,14 @@ pub fn clip_key(item: &TrackItem) -> u64 {
     for v in [item.item.0, item.duration.0 as u64, item.source_in.0 as u64, item.speed.to_bits(), item.reverse as u64, item.frame_hold.is_some() as u64, held] {
         h = (h ^ v).wrapping_mul(0x0100_0000_01b3);
     }
+    // a Speed Ramp shows the same media at other moments
+    if let Some(e) = item.speed_ramp() {
+        for frame in 1..8i64 {
+            let t = item.start + item.duration.mul_ratio(frame, 8);
+            h = (h ^ (item.picture_time_at(t) - item.start).0 as u64).wrapping_mul(0x0100_0000_01b3);
+        }
+        h ^= e.params.len() as u64;
+    }
     h
 }
 
@@ -247,6 +269,7 @@ pub fn analyze_stabilizer(
         layer_size: crate::output_size(seq, 1.0),
         layer_to_output: Affine::IDENTITY,
         tc: "",
+        below: None,
     };
     temporal::stabilizer_path_with(&env, 0.0, method, detailed, on_frame)
 }
@@ -598,6 +621,10 @@ pub fn apply(img: &mut Image, e: &EffectInstance, cx: &FxCtx) -> bool {
         // Time / analysis
         "posterize_time" => temporal::posterize_time(img, e, cx),
         "echo" => temporal::echo(img, e, cx),
+        // YeluFilm's own (a Speed Ramp has no pixels: it picks the frame, see `TrackItem::picture_time_at`)
+        "speed_ramp" => {}
+        "slow_shutter" => yelu::slow_shutter(img, e, cx),
+        "digital_glitch" => yelu::digital_glitch(img, e, cx),
         "warp_stabilizer" => temporal::warp_stabilizer(img, e, cx),
         "auto_reframe" => temporal::auto_reframe(img, e, cx),
         // Text
