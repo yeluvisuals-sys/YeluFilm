@@ -4742,7 +4742,7 @@ dependencies = [
 
 [[package]]
 name = "filmcraft-select"
-version = "0.22.0"
+version = "0.23.0"
 dependencies = [
  "rayon",
  "rten",

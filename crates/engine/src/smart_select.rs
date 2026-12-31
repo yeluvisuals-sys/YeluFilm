@@ -151,32 +151,6 @@ mod eye {
     }
 }
 
-/// Tests select what is bright, so they check the work around the networks and not the networks.
-#[cfg(test)]
-mod eye {
-    use super::{Eye, Look, Opened, What};
-
-    #[derive(Clone)]
-    struct Bright((usize, usize));
-
-    impl Eye for Bright {
-        fn next(&mut self, look: Look) -> Result<Vec<u8>, String> {
-            let (w, h) = self.0;
-            let at = |x: usize, y: usize| look.rgba[(y * look.height / h * look.width + x * look.width / w) * 4];
-            Ok((0..w * h).map(|i| if at(i % w, i / w) > 128 { 255 } else { 0 }).collect())
-        }
-        fn twin(&self) -> Box<dyn Eye> {
-            Box::new(self.clone())
-        }
-    }
-
-    pub fn open(look: Look, _: What, size: (usize, usize)) -> Opened {
-        let mut eye = Bright(size);
-        let coverage = eye.next(look)?;
-        if coverage.iter().all(|c| *c == 0) { Err("nothing like that was found in this picture".into()) } else { Ok((Box::new(eye), coverage)) }
-    }
-}
-
 #[cfg(not(any(feature = "smart-select", test)))]
 mod eye {
     pub fn open(_: super::Look, _: super::What, _: (usize, usize)) -> super::Opened {
@@ -550,4 +524,30 @@ fn place(it: &mut TrackItem, pending: &PendingSelect, matte: Arc<Matte>) -> Resu
     let masks = &mut it.effects.get_mut(effect).ok_or_else(gone)?.masks;
     masks.push(mask);
     Ok((effect, masks.len() - 1))
+}
+
+/// Tests select what is bright, so they check the work around the networks and not the networks.
+#[cfg(test)]
+mod eye {
+    use super::{Eye, Look, Opened, What};
+
+    #[derive(Clone)]
+    struct Bright((usize, usize));
+
+    impl Eye for Bright {
+        fn next(&mut self, look: Look) -> Result<Vec<u8>, String> {
+            let (w, h) = self.0;
+            let at = |x: usize, y: usize| look.rgba[(y * look.height / h * look.width + x * look.width / w) * 4];
+            Ok((0..w * h).map(|i| if at(i % w, i / w) > 128 { 255 } else { 0 }).collect())
+        }
+        fn twin(&self) -> Box<dyn Eye> {
+            Box::new(self.clone())
+        }
+    }
+
+    pub fn open(look: Look, _: What, size: (usize, usize)) -> Opened {
+        let mut eye = Bright(size);
+        let coverage = eye.next(look)?;
+        if coverage.iter().all(|c| *c == 0) { Err("nothing like that was found in this picture".into()) } else { Ok((Box::new(eye), coverage)) }
+    }
 }
