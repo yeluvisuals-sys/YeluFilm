@@ -1,0 +1,8 @@
+asset:        NewsCycle-Regular.ttf
+title:        News Cycle (weight 400, normal)
+author:       Copyright (c) 2010-2011, Nathan Willis (nwillis@glyphography.com), with Reserved Font Name "News Cycle."
+source:       https://github.com/google/fonts/tree/main/ofl/newscycle
+license:      OFL-1.1
+license-file: assets/text-fonts/newscycle/OFL.txt
+added:        2026-12-30 by Claude (agent) for Yelu Visuals
+notes:        Unmodified, copied from YeluStudio's font library; shipped beside the program and read at run time (crates/text/src/library.rs).

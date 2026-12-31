@@ -1,0 +1,8 @@
+asset:        VT323-Regular.ttf
+title:        VT323 (weight 400, normal)
+author:       Copyright 2011, The VT323 Project Authors (peter.hull@oikoi.com)
+source:       https://github.com/google/fonts/tree/main/ofl/vt323
+license:      OFL-1.1
+license-file: assets/text-fonts/vt323/OFL.txt
+added:        2026-12-30 by Claude (agent) for Yelu Visuals
+notes:        Unmodified, copied from YeluStudio's font library; shipped beside the program and read at run time (crates/text/src/library.rs).

@@ -1,0 +1,8 @@
+asset:        Michroma-Regular.ttf
+title:        Michroma (weight 400, normal)
+author:       Copyright 2011 The Michroma Project Authors (https://github.com/googlefonts/Michroma-font)
+source:       https://github.com/google/fonts/tree/main/ofl/michroma
+license:      OFL-1.1
+license-file: assets/text-fonts/michroma/OFL.txt
+added:        2026-12-30 by Claude (agent) for Yelu Visuals
+notes:        Unmodified, copied from YeluStudio's font library; shipped beside the program and read at run time (crates/text/src/library.rs).

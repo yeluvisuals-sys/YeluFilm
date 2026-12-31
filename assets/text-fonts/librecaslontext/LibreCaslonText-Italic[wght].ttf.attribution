@@ -1,0 +1,8 @@
+asset:        LibreCaslonText-Italic[wght].ttf
+title:        Libre Caslon Text (variable, weight 400 700, italic)
+author:       Copyright 2020 The Libre Caslon Text Project Authors (https://github.com/thundernixon/Libre-Caslon)
+source:       https://github.com/google/fonts/tree/main/ofl/librecaslontext
+license:      OFL-1.1
+license-file: assets/text-fonts/librecaslontext/OFL.txt
+added:        2026-12-30 by Claude (agent) for Yelu Visuals
+notes:        Unmodified, copied from YeluStudio's font library; shipped beside the program and read at run time (crates/text/src/library.rs).

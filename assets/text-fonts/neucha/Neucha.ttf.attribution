@@ -1,0 +1,8 @@
+asset:        Neucha.ttf
+title:        Neucha (weight 400, normal)
+author:       Copyright (c) 2005-2010 by Jovanny Lemonad. All rights reserved.
+source:       https://github.com/google/fonts/tree/main/ofl/neucha
+license:      OFL-1.1
+license-file: assets/text-fonts/neucha/OFL.txt
+added:        2026-12-30 by Claude (agent) for Yelu Visuals
+notes:        Unmodified, copied from YeluStudio's font library; shipped beside the program and read at run time (crates/text/src/library.rs).

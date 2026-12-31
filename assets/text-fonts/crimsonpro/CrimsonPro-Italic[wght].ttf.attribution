@@ -1,0 +1,8 @@
+asset:        CrimsonPro-Italic[wght].ttf
+title:        Crimson Pro (variable, weight 200 900, italic)
+author:       Copyright 2018 The Crimson Pro Project Authors (https://github.com/Fonthausen/CrimsonPro)
+source:       https://github.com/google/fonts/tree/main/ofl/crimsonpro
+license:      OFL-1.1
+license-file: assets/text-fonts/crimsonpro/OFL.txt
+added:        2026-12-30 by Claude (agent) for Yelu Visuals
+notes:        Unmodified, copied from YeluStudio's font library; shipped beside the program and read at run time (crates/text/src/library.rs).

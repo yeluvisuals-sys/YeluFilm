@@ -1,0 +1,8 @@
+asset:        texgyreadventor-bold.otf
+title:        TeX Gyre Adventor (weight 700, normal)
+author:       Copyright 2007-2018 for TeX Gyre extensions by B. Jackowski, J.M. Nowacki, et al. (on behalf of TeX USERS GROUPS). Vietnamese characters were added by Han The Thanh.
+source:       https://www.gust.org.pl/projects/e-foundry/tex-gyre
+license:      LicenseRef-GUST-Font-License
+license-file: assets/text-fonts/texgyreadventor/LICENSE.txt
+added:        2026-12-30 by Claude (agent) for Yelu Visuals
+notes:        Unmodified, copied from YeluStudio's font library; shipped beside the program and read at run time (crates/text/src/library.rs).

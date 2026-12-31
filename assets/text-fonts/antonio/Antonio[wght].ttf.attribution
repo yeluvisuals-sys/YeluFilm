@@ -1,0 +1,8 @@
+asset:        Antonio[wght].ttf
+title:        Antonio (variable, weight 100 700, normal)
+author:       Copyright 2013 The Antonio Project Authors (https://github.com/googlefonts/antonioFont)
+source:       https://github.com/google/fonts/tree/main/ofl/antonio
+license:      OFL-1.1
+license-file: assets/text-fonts/antonio/OFL.txt
+added:        2026-12-30 by Claude (agent) for Yelu Visuals
+notes:        Unmodified, copied from YeluStudio's font library; shipped beside the program and read at run time (crates/text/src/library.rs).

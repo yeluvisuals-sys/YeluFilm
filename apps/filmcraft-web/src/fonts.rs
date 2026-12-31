@@ -144,6 +144,7 @@ fn register_document_font(bytes: &[u8]) {
             index: n.index,
             data: filmcraft_text::fonts::FaceData::Shared(std::sync::Arc::clone(&data)),
             origin: filmcraft_text::fonts::CRAFT_ORIGIN,
+            axes: Vec::new(),
         })
         .collect();
     if !faces.is_empty() {

@@ -1,0 +1,8 @@
+asset:        ShortStack-Regular.ttf
+title:        Short Stack (weight 400, normal)
+author:       Copyright (c) 2011, Sorkin Type Co (www.sorkintype.com) with Reserved Font Names "Short Stack" and "Short Stack One".
+source:       https://github.com/google/fonts/tree/main/ofl/shortstack
+license:      OFL-1.1
+license-file: assets/text-fonts/shortstack/OFL.txt
+added:        2026-12-30 by Claude (agent) for Yelu Visuals
+notes:        Unmodified, copied from YeluStudio's font library; shipped beside the program and read at run time (crates/text/src/library.rs).

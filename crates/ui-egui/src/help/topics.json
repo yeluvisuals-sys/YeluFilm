@@ -385,6 +385,33 @@
   }
  },
  {
+  "id": "textstyles",
+  "action": "window.panel.Effects",
+  "youtube": {
+   "nl": "teksteffecten video chroom neon titel maken",
+   "en": "chrome neon text effect video editing"
+  },
+  "keywords": "tekststijl tekststijlen teksteffect teksteffecten chroom chrome neon goud 3d letters glitch papier gloed schaduw omlijning lettertype text style styles effect gold metal glass outline shadow glow retro font fonts",
+  "nl": {
+   "title": "Tekst in chroom, neon, 3D of een andere stijl",
+   "steps": [
+    "Selecteer je titel op de tijdlijn.",
+    "Open {panel:Effects} en dan de map Tekststijlen. Bij elke stijl staat een voorbeeld.",
+    "Dubbelklik op een stijl. Een andere stijl komt in de plaats van de vorige.",
+    "Kleuren, diepte, licht en grootte pas je aan in {panel:EffectControls}. De tekst zelf blijft gewoon te bewerken."
+   ]
+  },
+  "en": {
+   "title": "Text in chrome, neon, 3D or another style",
+   "steps": [
+    "Select your title on the timeline.",
+    "Open {panel:Effects} and then the Text Styles folder. Every style shows an example.",
+    "Double-click a style. Another style takes the place of the last one.",
+    "Change colours, depth, light and size in {panel:EffectControls}. The text itself stays editable."
+   ]
+  }
+ },
+ {
   "id": "captions",
   "action": "window.panel.Text",
   "youtube": {

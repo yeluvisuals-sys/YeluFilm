@@ -1,0 +1,8 @@
+asset:        TikTokSans[opsz,slnt,wdth,wght].ttf
+title:        TikTok Sans (variable, weight 300 900, normal)
+author:       Copyright 2024 TikTok Inc. (https://github.com/tiktok/TikTokSans)
+source:       https://github.com/google/fonts/tree/main/ofl/tiktoksans
+license:      OFL-1.1
+license-file: assets/text-fonts/tiktoksans/OFL.txt
+added:        2026-12-30 by Claude (agent) for Yelu Visuals
+notes:        Unmodified, copied from YeluStudio's font library; shipped beside the program and read at run time (crates/text/src/library.rs).
