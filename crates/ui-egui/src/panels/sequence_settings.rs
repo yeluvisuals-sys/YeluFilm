@@ -110,7 +110,7 @@ fn rate(d: &SettingsValues) -> FrameRate {
     FrameRate { num: d.fps_num, den: d.fps_den }.sane()
 }
 /// "16:9" for a frame size, or "1.90:1" when the reduced ratio has no small integer form.
-fn aspect(w: u32, h: u32) -> String {
+pub(crate) fn aspect(w: u32, h: u32) -> String {
     let g = gcd(w, h).max(1);
     let (a, b) = (w / g, h / g);
     if a <= 64 && b <= 64 {

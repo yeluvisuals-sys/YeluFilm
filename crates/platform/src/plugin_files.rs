@@ -88,6 +88,14 @@ impl<T: Clone + Serialize + DeserializeOwned> Cache<T> {
     }
 }
 
+/// Whether this program answers in a second copy of itself: it called [`run_child`].
+static CAN_RUN_APART: std::sync::atomic::AtomicBool = std::sync::atomic::AtomicBool::new(false);
+
+/// Whether [`read_apart`] gets answers. Test programs don't.
+pub fn can_run_apart() -> bool {
+    CAN_RUN_APART.load(Ordering::Relaxed)
+}
+
 /// Read `path` in a second copy of this program.
 pub fn read_apart<T: DeserializeOwned>(kind: &str, path: &Path) -> Outcome<T> {
     static COUNT: std::sync::atomic::AtomicU32 = std::sync::atomic::AtomicU32::new(0);
@@ -131,6 +139,8 @@ fn describe(kind: &str, path: &Path) -> serde_json::Result<Vec<u8>> {
     match kind {
         crate::ofx::KIND => serde_json::to_vec(&crate::ofx::read(path)),
         crate::vst3::KIND => serde_json::to_vec(&crate::vst3::read(path)),
+        #[cfg(any(target_os = "windows", all(target_os = "linux", target_pointer_width = "64")))]
+        crate::qsv::PROBE_KIND => serde_json::to_vec(&crate::qsv::probe_named(path)),
         _ => serde_json::to_vec(&Outcome::<()>::Failed(format!("unknown kind of plug-in {kind}"))),
     }
 }
@@ -138,6 +148,7 @@ fn describe(kind: &str, path: &Path) -> serde_json::Result<Vec<u8>> {
 /// Call this first in `main`: when this process is the copy that reads a plug-in, it does that and
 /// ends the process.
 pub fn run_child() {
+    CAN_RUN_APART.store(true, Ordering::Relaxed);
     let args: Vec<OsString> = std::env::args_os().skip(1).take(4).collect();
     let [flag, kind, path, answer] = args.as_slice() else { return };
     if flag != CHILD {

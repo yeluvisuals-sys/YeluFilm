@@ -7,7 +7,8 @@
 //! transition they replaced, e.g. `push`, `clock_wipe`, `page_peel`; the old behaviour lives on
 //! under a `*_legacy` id).
 
-use crate::effect::yelu::YELU_TRANSITIONS;
+mod yelu;
+
 use crate::effect::{EffectDef, EffectKind, ParamDef, ang, b, ch, col, fs, pt};
 
 /// Stable key used in saved Effects-panel state and automation paths.
@@ -162,41 +163,8 @@ fn with(mut v: Vec<ParamDef>, extra: impl IntoIterator<Item = ParamDef>) -> Vec<
 pub(crate) fn video_transition_defs() -> Vec<EffectDef> {
     use Badges::*;
     let m = A32;
-    vec![
-        // ---- YeluFilm's own ----
-        tr(
-            "flash_wipe",
-            "Flash Wipe",
-            YELU_TRANSITIONS,
-            m,
-            vec![ch("axis", "Direction", AXIS_OPTS, 0), num("blur", "Blur", 60.0, 100.0, "%"), num("flash", "Flash", 50.0, 100.0, "%")],
-        ),
-        tr(
-            "object_wipe",
-            "Passing Object",
-            YELU_TRANSITIONS,
-            m,
-            vec![
-                direction(),
-                num("width", "Object Width", 90.0, 200.0, "%"),
-                num("softness", "Softness", 35.0, 100.0, "%"),
-                colour("color", "Object Color", [0.03, 0.03, 0.035, 1.0]),
-                seed(),
-            ],
-        ),
-        tr(
-            "cutout_stack",
-            "Cutout Stack",
-            YELU_TRANSITIONS,
-            m,
-            vec![
-                range("pieces", "Pieces", 10.0, 2.0, 40.0, ""),
-                num("edge", "White Edge", 8.0, 60.0, "px"),
-                num("mono", "Black & White", 100.0, 100.0, "%"),
-                num("grain", "Film Grain", 40.0, 100.0, "%"),
-                seed(),
-            ],
-        ),
+    let mut v = yelu::defs();
+    v.extend([
         // ---- Animation ----
         tr("block_motion", "Block Motion", ANIMATION, m, vec![direction(), range("blocks", "Blocks", 6.0, 2.0, 32.0, ""), motion_blur()]),
         tr("flip_motion", "Flip Motion", ANIMATION, m, vec![direction(), num("perspective", "Perspective", 50.0, 100.0, "%"), motion_blur()]),
@@ -614,7 +582,8 @@ pub(crate) fn video_transition_defs() -> Vec<EffectDef> {
         tr("gradient_wipe", "Gradient Wipe", OBSOLETE_VIDEO_TRANSITIONS, A, vec![fixed(crate::effect::f("softness", "Softness", 10.0, 0.0, 100.0, ""))]),
         tr("page_turn", "Page Turn", OBSOLETE_VIDEO_TRANSITIONS, A, vec![]),
         tr("venetian_blinds", "Venetian Blinds", OBSOLETE_VIDEO_TRANSITIONS, A, vec![]),
-    ]
+    ]);
+    v
 }
 
 /// Case-insensitive lookup of a transition of `kind` by id or display name (names such as
@@ -657,7 +626,7 @@ mod tests {
             let ok = (d.category.len() == 2 && d.category[0] == "Video Transitions" && VIDEO_TRANSITION_FOLDERS.contains(&d.category[1]))
                 || d.category == LEGACY_VIDEO_TRANSITIONS
                 || d.category == OBSOLETE_VIDEO_TRANSITIONS
-                || d.category == YELU_TRANSITIONS;
+                || (d.category.len() == 2 && d.category[0] == crate::effect::yelu::YELU_TOP);
             assert!(ok, "{} in {:?}", d.id, d.category);
             assert!(d.params.iter().all(|p| !p.animatable), "{}: transition params are not animatable", d.id);
         }

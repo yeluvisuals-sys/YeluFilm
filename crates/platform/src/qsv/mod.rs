@@ -113,8 +113,12 @@ fn probe_codec_av1(ten_bit: bool) -> bool {
     probe_codec_session(Codec::Av1, profile, ten_bit)
 }
 
+/// Whether the driver opens a session for `codec`. Asked in a second copy of the program: an Intel driver can crash
+/// while it takes a refused session down (`mfx_media_merit_64.dll`, AV1 on 12th generation UHD Graphics), and that
+/// must not end YeluFilm.
 #[cfg(target_os = "windows")]
 fn probe_codec_session(codec: Codec, profile: Profile, ten_bit: bool) -> bool {
+    use crate::plugin_files::{Outcome, can_run_apart, read_apart};
     match IntelGpu::probe() {
         Ok(Some(_gpu)) => {}
         // No Intel adapter is the ordinary case on other vendors' machines.
@@ -124,6 +128,47 @@ fn probe_codec_session(codec: Codec, profile: Profile, ten_bit: bool) -> bool {
             return false;
         }
     }
+    let outcome = if can_run_apart() {
+        let asked = PROBES.iter().find(|(_, c, p, t)| (*c, *p, *t) == (codec, profile, ten_bit));
+        asked.map_or_else(|| open_session(codec, profile, ten_bit), |(name, ..)| read_apart(PROBE_KIND, std::path::Path::new(name)))
+    } else {
+        open_session(codec, profile, ten_bit)
+    };
+    match outcome {
+        Outcome::Read { .. } => true,
+        Outcome::Failed(e) => {
+            log::info!("Intel Quick Sync probe ({codec:?}, ten_bit={ten_bit}) unavailable: {e}");
+            false
+        }
+        Outcome::Crashed => {
+            log::warn!("Intel Quick Sync probe ({codec:?}, ten_bit={ten_bit}) crashed in the driver; that encoder is not used");
+            false
+        }
+    }
+}
+
+/// The kind of question [`crate::plugin_files::read_apart`] passes on to [`probe_named`].
+pub(crate) const PROBE_KIND: &str = "quick-sync";
+
+#[cfg(target_os = "windows")]
+const PROBES: [(&str, Codec, Profile, bool); 4] = [
+    ("hevc", Codec::Hevc, Profile::HevcMain, false),
+    ("hevc-10", Codec::Hevc, Profile::HevcMain10, true),
+    ("av1", Codec::Av1, Profile::Av1Main, false),
+    ("av1-10", Codec::Av1, Profile::Av1Main10, true),
+];
+
+/// The answer to one of the probes, asked in the second copy of the program.
+pub(crate) fn probe_named(name: &std::path::Path) -> crate::plugin_files::Outcome<bool> {
+    #[cfg(target_os = "windows")]
+    if let Some((_, codec, profile, ten_bit)) = PROBES.iter().find(|(n, ..)| std::path::Path::new(n) == name) {
+        return open_session(*codec, *profile, *ten_bit);
+    }
+    crate::plugin_files::Outcome::Failed(format!("no Quick Sync probe {}", name.display()))
+}
+
+#[cfg(target_os = "windows")]
+fn open_session(codec: Codec, profile: Profile, ten_bit: bool) -> crate::plugin_files::Outcome<bool> {
     let cfg = Config {
         codec,
         profile,
@@ -138,11 +183,8 @@ fn probe_codec_session(codec: Codec, profile: Profile, ten_bit: bool) -> bool {
         level: None,
     };
     match QsvSession::new(cfg) {
-        Ok(_session) => true,
-        Err(e) => {
-            log::info!("Intel Quick Sync probe ({codec:?}, ten_bit={ten_bit}) unavailable: {e}");
-            false
-        }
+        Ok(_session) => crate::plugin_files::Outcome::Read { plugins: vec![true], unusable: Vec::new() },
+        Err(e) => crate::plugin_files::Outcome::Failed(e),
     }
 }
 

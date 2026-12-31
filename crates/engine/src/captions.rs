@@ -14,7 +14,7 @@ use serde_json::{Value, json};
 use filmcraft_captions::{Document, Format};
 use filmcraft_edit as edit;
 use filmcraft_edit::Edge;
-use filmcraft_project::{CaptionAlign, CaptionAnchor, CaptionFormat, CaptionStyle, CaptionTrack, ClipId, SequenceSettings, TrackId};
+use filmcraft_project::{CaptionAlign, CaptionAnchor, CaptionAnimation, CaptionFormat, CaptionStyle, CaptionTrack, ClipId, SequenceSettings, TrackId};
 use filmcraft_time::{Tick, TimeDisplay, format_time};
 
 use crate::commands::{CommandSpec, always, bad, bool_p, f64_p, has_seq, str_p, time_p, u64_p};
@@ -225,6 +225,43 @@ fn has_caption_track(s: &Session) -> std::result::Result<(), String> {
 fn has_captions(s: &Session) -> std::result::Result<(), String> {
     has_caption_track(s)?;
     if s.active_sequence().is_some_and(|q| q.caption_tracks.iter().any(|t| !t.captions.is_empty())) { Ok(()) } else { Err("there are no captions".into()) }
+}
+
+const ANIMATE_MENU: &[&str] = &["Sequence", "Captions", "Animated Captions"];
+const ANIMATE: &str = r#"{"track":id|"C1"?}"#;
+
+fn can_animate(s: &Session) -> std::result::Result<(), String> {
+    has_captions(s).or_else(|_| crate::transcript::has_transcript(s)).map_err(|_| "write out the speech in the Text panel first".to_string())
+}
+
+/// Give a caption track the look of captions on short videos: large outlined words that move as they are spoken.
+/// Without captions yet, a few words at a time are made of the transcript. A track that already moves keeps its
+/// look and changes only the movement. One undo step.
+fn animate(s: &mut Session, p: &Value, animation: CaptionAnimation) -> Result<Value> {
+    s.one_undo_step("Animated Captions", |s| {
+        if has_captions(s).is_err() {
+            s.execute("transcript.createCaptions", json!({"maxChars": 18, "lines": 1, "minSeconds": 0.2, "maxSeconds": 3.0}))?;
+        }
+        let tid = track_param(s, p).ok_or_else(|| bad("captions.animate", "no such caption track"))?;
+        s.edit_sequence("Animated Captions", |q, _, _| {
+            // sizes count in 1080ths of the frame height; the words take a share of its shorter side
+            let short = q.settings.width.min(q.settings.height) as f32 / q.settings.height.max(1) as f32;
+            let portrait = q.settings.height > q.settings.width;
+            let y = &mut q.caption_track_mut(tid).ok_or_else(|| bad("captions.animate", "no such caption track"))?.style;
+            if y.animation == CaptionAnimation::None {
+                y.size = 86.0 * short;
+                y.outline = 6.0 * short;
+                y.font_style = "Bold".into();
+                y.background = false;
+                y.align = CaptionAlign::Center;
+                // clear of the buttons and words the short-video apps lay over the picture
+                y.margin = if portrait { y.margin.max(0.24) } else { y.margin };
+            }
+            y.animation = animation;
+            Ok(())
+        })?;
+        Ok(json!({"track": tid.0, "animation": animation.id()}))
+    })
 }
 
 /// The caption track named by `track` (id or "C1"…), else the first one.
@@ -451,7 +488,7 @@ fn track_json(s: &Session, t: &CaptionTrack, index: usize) -> Value {
             "background": t.style.background, "backgroundColor": hex(t.style.background_color),
             "align": format!("{:?}", t.style.align).to_lowercase(), "anchor": format!("{:?}", t.style.anchor).to_lowercase(),
             "margin": t.style.margin, "lineSpacing": t.style.line_spacing, "outline": t.style.outline, "outlineColor": hex(t.style.outline_color),
-            "fontStyle": t.style.font_style,
+            "fontStyle": t.style.font_style, "animation": t.style.animation.id(), "highlightColor": hex(t.style.highlight_color),
         },
         "captions": t.captions.iter().map(|c| caption_json(s, c)).collect::<Vec<_>>(),
     })
@@ -623,7 +660,7 @@ pub fn commands() -> Vec<CommandSpec> {
             "Caption Track Style",
             &[],
             None,
-            r##"{"track":id|"C1","font":str?,"fontStyle":str="SemiBold" (Regular, Medium, Bold…)?,"size":f32?,"color":"#rrggbb[aa]"?,"background":bool?,"backgroundColor":"#rrggbbaa"?,"align":"left|center|right"?,"anchor":"top|middle|bottom"?,"margin":0..0.45 (fraction of frame height)?,"lineSpacing":f32?,"outline":f32?,"outlineColor":str?,"reset":bool?}"##,
+            r##"{"track":id|"C1","font":str?,"fontStyle":str="SemiBold" (Regular, Medium, Bold…)?,"size":f32?,"color":"#rrggbb[aa]"?,"background":bool?,"backgroundColor":"#rrggbbaa"?,"align":"left|center|right"?,"anchor":"top|middle|bottom"?,"margin":0..0.45 (fraction of frame height)?,"lineSpacing":f32?,"outline":f32?,"outlineColor":str?,"animation":"none|highlight|box|pop|reveal"?,"highlightColor":"#rrggbb[aa]"?,"reset":bool?}"##,
             has_caption_track,
             |s, p| {
                 let tid = track_param(s, p).ok_or_else(|| {
@@ -664,6 +701,12 @@ pub fn commands() -> Vec<CommandSpec> {
                     if let Some(c) = p.get("outlineColor").and_then(parse_color) {
                         y.outline_color = c;
                     }
+                    if let Some(c) = p.get("highlightColor").and_then(parse_color) {
+                        y.highlight_color = c;
+                    }
+                    if let Some(v) = str_p(&p, "animation") {
+                        y.animation = CaptionAnimation::from_id(v).ok_or_else(|| bad("captions.setStyle", format!("unknown animation `{v}`")))?;
+                    }
                     if let Some(v) = f64_p(&p, "outline") {
                         y.outline = (v as f32).clamp(0.0, 40.0);
                     }
@@ -692,6 +735,12 @@ pub fn commands() -> Vec<CommandSpec> {
                 Ok(Value::Null)
             },
         ),
+        spec("captions.animate.highlight", "Color the Spoken Word", ANIMATE_MENU, None, ANIMATE, can_animate, |s, p| {
+            animate(s, p, CaptionAnimation::Highlight)
+        }),
+        spec("captions.animate.box", "Box Around the Spoken Word", ANIMATE_MENU, None, ANIMATE, can_animate, |s, p| animate(s, p, CaptionAnimation::Box)),
+        spec("captions.animate.pop", "Pop Up the Spoken Word", ANIMATE_MENU, None, ANIMATE, can_animate, |s, p| animate(s, p, CaptionAnimation::Pop)),
+        spec("captions.animate.reveal", "Word by Word", ANIMATE_MENU, None, ANIMATE, can_animate, |s, p| animate(s, p, CaptionAnimation::Reveal)),
         spec("captions.copyStyle", "Copy Caption Track Style", &[], None, r#"{"track":id|"C1"?}"#, has_caption_track, |s, p| {
             let tid = track_param(s, p).ok_or_else(|| bad("captions.copyStyle", "no such caption track"))?;
             let style = s.active_sequence().and_then(|q| q.caption_track(tid)).map(|t| t.style.clone()).ok_or(EngineError::NoSequence)?;

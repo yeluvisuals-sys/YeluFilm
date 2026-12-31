@@ -831,6 +831,8 @@ fn a_preset_folder_keeps_its_own_key() {
     let mut d = Driver::with(session);
     d.ok("ui.panel.show", json!({"panel": "Effects"}));
     d.frames(3);
+    // the YeluFilm folder above starts open; closed, the whole list fits the panel
+    d.click("effects.folder.YeluFilm");
     d.click("effects.folder.Presets");
     assert!(d.has("effects.presetFolder.Presets/Wedding"), "{:?}", d.ids("effects."));
     assert!(!d.has("effects.folder.Presets/Wedding"));

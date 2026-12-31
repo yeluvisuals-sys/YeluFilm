@@ -39,6 +39,13 @@ Transport controls use `<monitor>.transport.<command>`, for example
 `source.transport.src.stepFwd` and `program.transport.playhead.stepForward`. The button editor
 and overflow controls are `program.transport.editor` and `program.transport.more`.
 
+## Formats and app guides
+
+The button with the picture's shape under the Program monitor runs `sequence.format.<id>` (`tiktok`, `reels`, `shorts`,
+`post`, `square`, `youtube`; `crates/engine/src/social.rs`): a copy of the sequence in that shape, with Auto Reframe on the
+clips that fill the frame. An empty sequence changes its own shape. App Guides (`view.appGuides.<id>`, `.off`) shade what
+the platform's app roughly covers of an upright picture. They are approximations, only on screen, never in an export.
+
 ## Source playback
 
 Video files, audio files, generated media and media subclips play in the Source monitor with its
