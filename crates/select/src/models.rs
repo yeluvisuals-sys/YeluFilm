@@ -156,6 +156,17 @@ impl Outline {
         Some((rect, rows.iter().sum()))
     }
 
+    /// Nothing outside `r` is selected any more.
+    pub fn keep_inside(&mut self, r: &Rect) {
+        let k = self.area.side / LOW_SIDE as f32;
+        for (i, v) in self.values.iter_mut().enumerate() {
+            let at = [self.area.x + ((i % LOW_SIDE) as f32 + 0.5) * k, self.area.y + ((i / LOW_SIDE) as f32 + 0.5) * k];
+            if !r.contains(at) {
+                *v = v.min(OUTSIDE);
+            }
+        }
+    }
+
     /// The inside point farthest from the edge, in picture pixels.
     pub fn heart(&self) -> Option<[f32; 2]> {
         let inside: Vec<f32> = self.values.iter().map(|v| if *v > 0.0 { 1.0 } else { 0.0 }).collect();
@@ -190,7 +201,6 @@ impl Outline {
 /// What MobileSAM is told about the thing: points in picture pixels with a label.
 #[derive(Clone, Copy, Debug)]
 pub(crate) enum Hint {
-    Outside([f32; 2]),
     Inside([f32; 2]),
     Box(Rect),
 }
@@ -241,7 +251,6 @@ impl Models {
         };
         for hint in hints {
             match hint {
-                Hint::Outside(p) => push(*p, 0.0),
                 Hint::Inside(p) => push(*p, 1.0),
                 Hint::Box(r) => {
                     push([r.x0, r.y0], 2.0);

@@ -163,6 +163,10 @@ opt-level = 3
 [profile.dev.package.filmcraft-audio-dsp]
 opt-level = 3
 
+# Smart Selection's picture loops, which a debug build runs on every frame.
+[profile.dev.package.filmcraft-select]
+opt-level = 3
+
 [profile.release]
 lto = "thin"
 codegen-units = 1

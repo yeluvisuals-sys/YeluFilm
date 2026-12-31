@@ -21,11 +21,22 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
     let data = std::fs::read(file)?;
     let mut out = Vec::new();
     let mut follower: Option<Follower> = None;
+    let mut held = None;
     for frame in data.chunks_exact(w * h * 4) {
         let began = std::time::Instant::now();
         let p = Picture::new(w, h, frame.to_vec())?;
         let coverage = match &mut follower {
-            Some(f) => f.next(&p)?,
+            Some(f) => match held.take() {
+                Some(middle) => {
+                    let (a, b) = f.next_two(&middle, &p)?;
+                    out.extend(a);
+                    b
+                }
+                None => {
+                    held = Some(p);
+                    continue;
+                }
+            },
             None => {
                 let (f, coverage) = Follower::start(&p, want, (w, h))?;
                 follower = Some(f);

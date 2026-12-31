@@ -103,6 +103,10 @@ struct Look {
 /// A selection on its way through the clip.
 trait Eye: Send {
     fn next(&mut self, look: Look) -> std::result::Result<Vec<u8>, String>;
+    /// Two frames on: the coverage of both.
+    fn next_two(&mut self, middle: Look, look: Look) -> std::result::Result<(Vec<u8>, Vec<u8>), String> {
+        Ok((self.next(middle)?, self.next(look)?))
+    }
     fn twin(&self) -> Box<dyn Eye>;
 }
 
@@ -122,6 +126,10 @@ mod eye {
         fn next(&mut self, look: Look) -> Result<Vec<u8>, String> {
             let picture = Picture::new(look.width, look.height, look.rgba).map_err(|e| e.to_string())?;
             self.0.next(&picture).map_err(|e| e.to_string())
+        }
+        fn next_two(&mut self, middle: Look, look: Look) -> Result<(Vec<u8>, Vec<u8>), String> {
+            let picture = |l: Look| Picture::new(l.width, l.height, l.rgba).map_err(|e| e.to_string());
+            self.0.next_two(&picture(middle)?, &picture(look)?).map_err(|e| e.to_string())
         }
         fn twin(&self) -> Box<dyn Eye> {
             Box::new(Model(self.0.clone()))
@@ -268,22 +276,27 @@ impl Work {
     }
     /// Selects on the first frame, then follows to the end and to the start.
     fn run(&self, progress: &filmcraft_export::Progress) -> std::result::Result<(), String> {
-        let (mut eye, coverage) = eye::open(self.look(self.start)?, self.what, self.size)?;
+        let (eye, coverage) = eye::open(self.look(self.start)?, self.what, self.size)?;
         self.give(self.start, coverage);
-        let mut back = eye.twin();
-        for i in self.start + 1..self.times.len() {
-            if progress.cancel.load(Ordering::Relaxed) {
-                return Ok(());
+        let back = eye.twin();
+        let forward: Vec<usize> = (self.start + 1..self.times.len()).collect();
+        let backward: Vec<usize> = (0..self.start).rev().collect();
+        for (mut eye, order) in [(eye, forward), (back, backward)] {
+            for pair in order.chunks(2) {
+                if progress.cancel.load(Ordering::Relaxed) {
+                    return Ok(());
+                }
+                match *pair {
+                    [middle, last] => {
+                        let (a, b) = eye.next_two(self.look(middle)?, self.look(last)?)?;
+                        self.give(middle, a);
+                        self.give(last, b);
+                    }
+                    [only] => self.give(only, eye.next(self.look(only)?)?),
+                    _ => {}
+                }
+                progress.done.fetch_add(pair.len() as u64, Ordering::Relaxed);
             }
-            self.give(i, eye.next(self.look(i)?)?);
-            progress.done.fetch_add(1, Ordering::Relaxed);
-        }
-        for i in (0..self.start).rev() {
-            if progress.cancel.load(Ordering::Relaxed) {
-                return Ok(());
-            }
-            self.give(i, back.next(self.look(i)?)?);
-            progress.done.fetch_add(1, Ordering::Relaxed);
         }
         Ok(())
     }

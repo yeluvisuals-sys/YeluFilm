@@ -269,10 +269,12 @@ platforms** G4, G9, G17; **performance** G16; **ecosystem** G11; **measurement**
 
 ## G12. AI features
 
-- **Missing:** Object Mask (Premiere 26.0, #406, #694), Generative Extend (needs a large video
+- **Missing:** drawing by hand on a smart selection to correct it, running its models on the graphics card (one
+  frame takes about a second on the CPU), Generative Extend (needs a large video
   model; not reachable locally), media-intelligence search, caption translation, model-based
   Enhance Speech, Auto Reframe beyond heuristics, auto colour, Auto-Tag Audio Types.
-- **Have:** project-wide source transcript phrase search with context and source-time navigation (Text → Search;
+- **Have:** Smart Selection (`masks.smartSelect`, crate `filmcraft-select`): people, sky, water, plants, buildings or a
+  clicked object, followed through the clip as a mask with a picture per frame; project-wide source transcript phrase search with context and source-time navigation (Text → Search;
   `docs/transcripts.md`), local Whisper transcription (in releases since G19), Kokoro-82M text-to-speech
   narration (#278), scene edit detection, colour match.
 - **Needs:** openly licensed models we can ship. **150–300 h.**

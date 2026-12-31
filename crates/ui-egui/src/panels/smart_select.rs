@@ -15,7 +15,7 @@ use craft::ui::display::{Divider, Progress, Text};
 use craft::ui::layout_components::{Row, Stack};
 use craft::ui::notices::{Notice, NoticeAction, NoticeLayout};
 use craft::ui::primitives::Draw;
-use craft_ui::canvas::{CanvasTool, ToolAction, ToolContext, ToolKey, ToolPointer};
+use craft_ui::canvas::{CanvasTool, ToolAction, ToolContext, ToolKey, ToolPath, ToolPointer};
 use egui::Rect;
 use filmcraft_engine::masks::MaskSel;
 use filmcraft_project::{ClipId, ItemKind, TrackItem};
@@ -81,6 +81,9 @@ impl CanvasTool for PointTool {
     fn paint(&self, _: &Draw<'_>, _: &ToolContext<'_>) {}
     fn cursor(&self, _: &ToolContext<'_>) -> Cursor {
         PaintedCursor::Crosshair.into()
+    }
+    fn command_form(&self) -> ToolPath {
+        ToolPath::Command("masks.smartSelect and motion.follow with `at`")
     }
 }
 
@@ -258,6 +261,8 @@ fn selecting(app: &mut FilmcraftApp, ui: &mut egui::Ui) {
         {
             point(app, "masks.smartSelect", json!({"what": "object", "use": using}));
         }
+    });
+    Row::new().fill_width().gap(Gap::Tight).wrap(true).show(ui, |ui, _| {
         for (what, label) in [("plants", tl!("Plants")), ("water", tl!("Water")), ("buildings", tl!("Buildings"))] {
             if Button::new(label).variant(Variant::GHOST).automation_key(format!("smart.{what}")).show(ui).clicked() {
                 run(app, "masks.smartSelect", json!({"what": what, "use": using}));
