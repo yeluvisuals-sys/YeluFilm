@@ -4660,3 +4660,194 @@ audio.volume	Level	Niveau
 	It takes neither stereo nor mono sound.	Hij kan niet met stereo- of monogeluid werken.
 	It doesn't change sound that it is given.	Hij verandert geen geluid dat hij krijgt.
 	Opens the folder where you put loose plug-ins.	Opent de map waar je losse plug-ins zet.
+	Speed Ramp	Speedramp
+	Fast – Slow – Fast	Snel – langzaam – snel
+	Slow – Fast – Slow	Langzaam – snel – langzaam
+	Fast to Slow	Van snel naar langzaam
+	Slow to Fast	Van langzaam naar snel
+	On the Beat	Op de beat
+	Slow Speed	Langzame snelheid
+	Moment	Moment
+	Beats	Beats
+	Slow Shutter	Lange sluitertijd (slow shutter)
+	Smear	Uitvegen
+	Light Trails	Lichtsporen
+	Trail Length (seconds)	Lengte van het spoor (seconden)
+	Digital Glitch	Digitale glitch
+	Bursts per Second	Stoten per seconde
+	Burst Length	Duur van een stoot
+	Color Split	Kleurverschuiving
+	Fade Bursts	Stoten laten in- en uitvloeien
+	Flash Wipe	Flits-wipe
+	Passing Object	Passerend voorwerp
+	Object Width	Breedte van het voorwerp
+	Object Color	Kleur van het voorwerp
+	YeluFilm	YeluFilm
+	Speed Ramps	Speedramps
+	Slow Moment	Langzaam moment
+	Quick Burst	Snelle uitschieter
+	Land in Slow Motion	Landen in slow motion
+	Shoot Off	Wegschieten
+	Music Video	Videoclip
+	Dream	Droom
+	Heavy	Zwaar
+	Whole Clip	Hele clip
+	Fast, then slow motion in the middle, then fast again	Snel, dan slow motion in het midden, dan weer snel
+	Slow, a quick burst in the middle, then slow again	Langzaam, een snelle uitschieter in het midden, dan weer langzaam
+	Starts fast and ends in slow motion	Begint snel en eindigt in slow motion
+	Starts in slow motion and ends fast	Begint in slow motion en eindigt snel
+	A push of speed on every beat; set the number of beats in Effect Controls	Een stoot snelheid op elke beat; het aantal beats kies je in Effectbesturing
+	Choppy, smeared movement, as in music videos	Schokkerige, uitgeveegde beweging, zoals in videoclips
+	Bright lights draw long lines	Felle lichten trekken lange lijnen
+	A soft, flowing trail behind everything that moves	Een zacht, vloeiend spoor achter alles wat beweegt
+	A short disturbance now and then	Af en toe een korte storing
+	Many heavy disturbances	Veel zware storingen
+	Disturbed picture all the way; put it on a short clip	De hele tijd een gestoord beeld; zet het op een korte clip
+	Cutout Stack	Uitgeknipte stukken
+	Pieces	Stukken
+	White Edge	Witte rand
+	Film Grain	Filmkorrel
+	1-bit Dither	Pixels
+	3D Letters	3D-letters
+	70s Outlines	Jaren 70
+	80s Chrome	Jaren 80
+	Behind the Picture	Achter de foto
+	Bevel	Afronding
+	Blind Emboss	Blinddruk
+	Blue Neon	Neon blauw
+	Brushed Silver	Geborsteld zilver
+	Cardboard	Karton
+	Center X	Midden links-rechts
+	Center Y	Midden boven-onder
+	Check	Ruit
+	Chiseled	Gebeiteld
+	Chrome	Chroom
+	Chrome Looks	Chroomlooks
+	Clear Glass	Helder glas
+	Color Fringe	Kleurbreuk
+	Comic Dots	Stripstippen
+	Copper	Koper
+	Dark Chrome	Donker chroom
+	Datamosh Blocks	Blokken
+	Dot	Stip
+	Dot Relief	Schubben
+	Dot Size	Rastergrootte
+	Dots	Stippen
+	Double Neon	Dubbel neon
+	Double Outline	Dubbele rand
+	Edge 1	Rand 1
+	Edge 2	Rand 2
+	Edge 3	Rand 3
+	Engraving	Gravure
+	Extrusion Depth	Diepte
+	Fabric	Stof
+	Fire Glow	Vuurgloed
+	Floating	Zwevend
+	Fluted Fan	Ribbelwaaier
+	Front	Voorkant
+	Glass & Lines	Glas en lijnen
+	Glass & Plastic	Glas en plastic
+	Gloss	Glans
+	Glossy Gel	Gel
+	Glow Size	Gloed, bereik
+	Glowing Edge	Gloeiende rand
+	Glowing Fill	Lichtletters
+	Gold	Goud
+	Gooey	Versmelten
+	Gooey Drops	Druppels
+	Green Neon	Neon groen
+	Ground	Vlak
+	Halftone	Raster
+	Hard Shadow	Harde schaduw
+	Horizon	Horizon
+	Inflate	Bolling
+	Inflated	Ballon
+	Ink	Inkt
+	Ink 1	Inkt 1
+	Ink 2	Inkt 2
+	Ink Density	Donkerte
+	Ink Grain	Inktkorrel
+	Instant Photo	Instantfoto
+	Kraft	Karton
+	Letters	Letters
+	Line	Lijn
+	Line Shift	Lijnbeeld
+	Line Weight	Lijndikte
+	Lines	Lijnen
+	Liquid	Vloeibaar
+	Liquid Chrome	Vloeibaar chroom
+	Liquify	Vloeibaar
+	Lower	Onder
+	Matte Plastic	Mat plastic
+	Melt	Smelten
+	Metal	Metaal
+	Middle	Midden
+	Midnight Chrome	Chroom donkerblauw
+	Misregistration	Verschoven druk
+	Moire	Moiré
+	Motion Haze	Onscherp
+	Neon	Neon
+	Neon & Retro	Neon en retro
+	Neon Outline	Neonrand
+	Neon Tube	Neonbuis
+	Newspaper	Krant
+	Outline & Shadow	Rand en schaduw
+	Outline Echo	Echo
+	Outline Only	Alleen omlijning
+	Paper	Papier
+	Paper Collage	Papier
+	Paper Sheet	Vel papier
+	Paper Texture	Papierstructuur
+	Pink Neon	Neon roze
+	Polished Chrome	Glanzend chroom
+	Polished Gold	Glanzend goud
+	Pressed	Ingedrukt
+	Print	Druk
+	Puffy Fabric	Stof
+	Purple & Orange Chrome	Chroom paars en oranje
+	Purple & Pink Chrome	Chroom paars en roze
+	Rainbow Chrome	Chroom regenboog
+	Rainbow Trail	Regenboogspoor
+	Reeded Glass	Ribbelglas
+	Retro Block	Retro blok
+	Retro Outlines	Retroranden
+	Risograph	Riso
+	Rose Gold	Roségoud
+	Rotate X	Kantelen
+	Rotate Y	Draaien
+	Rough Edges	Ruwe randen
+	Roughness	Grilligheid
+	Rubber Stamp	Stempel
+	Scanlines	Beeldlijnen
+	Scanner Smear	Uitsmeren
+	Scissor Cut	Uitgeknipt
+	Screen Angle	Rasterhoek
+	Screen Print	Zeefdruk
+	Shading	Schaduw en glans
+	Shatter	Splinters
+	Shine	Glans
+	Shiny Plastic	Glanzend plastic
+	Side	Zijkant
+	Sky	Lucht
+	Soft Glow	Zachte gloed
+	Soft Gold	Zacht goud
+	Soft Shadow	Zachte schaduw
+	Solid Ground	Vlak eronder
+	Sparkles	Glinsteringen
+	Sticker	Sticker
+	Synthwave Stripes	Zonsondergang
+	Text Styles	Tekststijlen
+	Torn Paper	Gescheurd
+	Trail 1	Spoor 1
+	Trail 2	Spoor 2
+	Trail 3	Spoor 3
+	Turn Light	Licht draaien
+	Use Layer Colors	Eigen kleuren van de laag
+	VHS	VHS
+	Variation	Afwisseling
+	Water Drop	Waterdruppel
+	Waves	Golven
+	Wear	Slijtage
+	Worn Poster	Versleten
+	Wrinkles	Kreukels
+	Y2K Chrome	Chroom blauw

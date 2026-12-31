@@ -1,0 +1,8 @@
+asset:        TenorSans-Regular.ttf
+title:        Tenor Sans (weight 400, normal)
+author:       Copyright (c) 2010, 2011, Denis Masharov <denis.masharov@gmail.com>. This Font Software is licensed under the SIL Open Font License, Version 1.1. This license is available with a FAQ at: http://scripts.sil.org/OFL
+source:       https://github.com/google/fonts/tree/main/ofl/tenorsans
+license:      OFL-1.1
+license-file: assets/text-fonts/tenorsans/OFL.txt
+added:        2026-12-30 by Claude (agent) for Yelu Visuals
+notes:        Unmodified, copied from YeluStudio's font library; shipped beside the program and read at run time (crates/text/src/library.rs).

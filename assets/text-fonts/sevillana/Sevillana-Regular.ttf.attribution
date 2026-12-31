@@ -1,0 +1,8 @@
+asset:        Sevillana-Regular.ttf
+title:        Sevillana (weight 400, normal)
+author:       Copyright (c) 2011, Brownfox (gayaneh.b@gmail.com), with Reserved Font Names "Sevillana"
+source:       https://github.com/google/fonts/tree/main/ofl/sevillana
+license:      OFL-1.1
+license-file: assets/text-fonts/sevillana/OFL.txt
+added:        2026-12-30 by Claude (agent) for Yelu Visuals
+notes:        Unmodified, copied from YeluStudio's font library; shipped beside the program and read at run time (crates/text/src/library.rs).

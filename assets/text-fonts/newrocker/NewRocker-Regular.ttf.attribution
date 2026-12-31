@@ -1,0 +1,8 @@
+asset:        NewRocker-Regular.ttf
+title:        New Rocker (weight 400, normal)
+author:       Copyright (c) 2012, Pablo Impallari (www.impallari.com/impallari@gmail.com), Copyright (c) 2012, Brenda Gallo (gbrenda1987@gmail.com), Copyright (c) 2012, Rodrigo Fuenzalida (www.rfuenzalida.com/hello@rfuenzalida.com), w
+source:       https://github.com/google/fonts/tree/main/ofl/newrocker
+license:      OFL-1.1
+license-file: assets/text-fonts/newrocker/OFL.txt
+added:        2026-12-30 by Claude (agent) for Yelu Visuals
+notes:        Unmodified, copied from YeluStudio's font library; shipped beside the program and read at run time (crates/text/src/library.rs).

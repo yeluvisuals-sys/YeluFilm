@@ -295,6 +295,25 @@ the ramp toward Gradient End. The ramp turns with the layer.
 as a solid; the rest of the text keeps the ramp. A singular layer transform falls back to the
 solid fill colour.
 
+## Text styles and the font library
+
+**Text styles** are 84 ready-made looks: 3D letters, chrome looks, metal, neon, glow, outlines and shadows, paper, relief,
+glass, print, liquid and glitch. Each is an ordinary effect (`text_…`) on the clip, so the text stays editable and its
+settings can be keyframed. They also work on logos and cut-out pictures. The list with settings and starting values is
+`crates/project/src/effect/text_styles.rs`; `crates/render/src/text_styles.rs` draws them on the CPU, from the shape of the
+clip's own picture before Motion, and keeps the result while the picture stays the same. Sizes follow the size of the
+content, so the preview and the export match. The Effects panel shows them in **Text Styles** with pictures.
+`effects.apply` with a text style replaces the text style a clip already has.
+
+The styles and formulas are YeluStudio's. The random grain of a style belongs to the picture's pixels, so it differs
+between resolutions.
+
+**The font library** is `assets/text-fonts/`: 491 families in 693 files, unchanged, each with its licence (OFL-1.1,
+Apache-2.0 or GUST). `fonts.txt` there lists every face, the named weights of variable fonts included, so starting the
+program opens no font file. An installed program looks in `fonts` beside itself; `YELUFILM_FONTS_DIR` names another folder.
+After adding or removing a font, run `cargo run -p filmcraft-text --example font_manifest` and `cargo xtask assets`. The web
+build has only the bundled fonts.
+
 ## Not yet
 
 Mask-with-text, per-layer blend modes, Bézier curves in the pen tool (paths are polygons), media

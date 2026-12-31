@@ -375,6 +375,19 @@ fn vr_point_count_accepts_a_zero_based_index_or_display_name() {
     }
 }
 
+/// Trying one look after another leaves one on the clip, where the first one was.
+#[test]
+fn a_text_style_takes_the_place_of_the_last_one() {
+    let mut s = demo();
+    let c = s.active_sequence().unwrap().video_tracks[0].items[1].id;
+    for effect in ["text_solid_chrome", "gaussian_blur", "text_neon_tube"] {
+        s.execute("effects.apply", json!({"clips": [c.0], "effect": effect})).unwrap();
+    }
+    let item = s.active_sequence().unwrap().find_item(c).unwrap().1;
+    let ours: Vec<&str> = item.effects.iter().map(|e| e.effect.as_str()).filter(|e| e.starts_with("text_") || *e == "gaussian_blur").collect();
+    assert_eq!(ours, ["text_neon_tube", "gaussian_blur"]);
+}
+
 #[test]
 fn effects_and_keyframes() {
     let mut s = demo();
@@ -962,7 +975,7 @@ fn every_video_transition_applies_via_command() {
     s.execute("playhead.set", json!({"time": cut.0})).unwrap();
     let defs: Vec<_> =
         filmcraft_project::effect_defs().iter().filter(|d| d.kind == filmcraft_project::EffectKind::VideoTransition && d.category[0] != "Obsolete").collect();
-    assert_eq!(defs.len(), 85 + 21);
+    assert_eq!(defs.len(), 85 + 21 + 3, "85 current, 21 legacy, 3 of our own");
     for (i, d) in defs.iter().enumerate() {
         // alternate id and display-name lookups
         let name = if i % 2 == 0 { d.id } else { d.name };

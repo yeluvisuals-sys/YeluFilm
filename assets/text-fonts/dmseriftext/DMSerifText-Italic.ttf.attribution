@@ -1,0 +1,8 @@
+asset:        DMSerifText-Italic.ttf
+title:        DM Serif Text (weight 400, italic)
+author:       Copyright 2014 - 2017 Adobe Systems Incorporated (http://www.adobe.com/), with Reserved Font Name 'Source'. Copyright 2019 Google LLC.
+source:       https://github.com/google/fonts/tree/main/ofl/dmseriftext
+license:      OFL-1.1
+license-file: assets/text-fonts/dmseriftext/OFL.txt
+added:        2026-12-30 by Claude (agent) for Yelu Visuals
+notes:        Unmodified, copied from YeluStudio's font library; shipped beside the program and read at run time (crates/text/src/library.rs).

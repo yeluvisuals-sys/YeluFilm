@@ -1,0 +1,8 @@
+asset:        Quicksand[wght].ttf
+title:        Quicksand (variable, weight 300 700, normal)
+author:       Copyright 2019 The Quicksand Project Authors (https://github.com/andrew-paglinawan/QuicksandFamily.git), with Reserved Font Name "Quicksand"
+source:       https://github.com/google/fonts/tree/main/ofl/quicksand
+license:      OFL-1.1
+license-file: assets/text-fonts/quicksand/OFL.txt
+added:        2026-12-30 by Claude (agent) for Yelu Visuals
+notes:        Unmodified, copied from YeluStudio's font library; shipped beside the program and read at run time (crates/text/src/library.rs).

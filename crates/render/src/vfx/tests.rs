@@ -62,6 +62,9 @@ fn max_diff(a: &Image, b: &Image) -> f32 {
 
 /// The ids this milestone added or rebuilt.
 const NEW_IDS: &[&str] = &[
+    "speed_ramp",
+    "slow_shutter",
+    "digital_glitch",
     "lighting_effects",
     "bokeh_blur",
     "channel_blur",
@@ -2037,6 +2040,57 @@ mod pipeline {
         place(&mut p2, seq2, 0, ocean2, vec![echo]);
         let e = render_sequence(&p2, seq2, r.tick_of(30), RenderOptions::default(), &map2);
         assert!(e.px.iter().all(|v| v.is_finite()));
+    }
+
+    #[test]
+    fn slow_shutter_smears_the_past_on_a_clip_and_from_an_adjustment_layer() {
+        let r = FrameRate::FPS_24;
+        let mut p = Project::new("shutter");
+        let mut map = SourceMap::default();
+        let ocean = add(&mut p, &mut map, GeneratorSource::demo(DemoScene::OceanSunset));
+        let settings = SequenceSettings { width: 64, height: 36, frame_rate: r, ..Default::default() };
+        let mut shutter = inst("slow_shutter");
+        setf(&mut shutter, "strength", 100.0);
+        let mut shot = |on_clip: bool, on_layer: bool| {
+            let seq = p.new_sequence("s", settings.clone(), 2, 0, None);
+            place(&mut p, seq, 0, ocean, if on_clip { vec![shutter.clone()] } else { vec![] });
+            if on_layer {
+                let adj = p.add_item(
+                    "adj",
+                    filmcraft_project::Label::Lavender,
+                    filmcraft_project::ItemKind::AdjustmentLayer { width: 64, height: 36, rate: r, duration: r.tick_of(48) },
+                    None,
+                );
+                place(&mut p, seq, 1, adj, vec![shutter.clone()]);
+            }
+            [0, 24, 25].map(|f| render_sequence(&p, seq, r.tick_of(f), RenderOptions::default(), &map))
+        };
+        let (plain, clip, layer) = (shot(false, false), shot(true, false), shot(false, true));
+        assert!(max_diff(&plain[0], &clip[0]) < 1e-4, "nothing to smear at the start");
+        assert!(max_diff(&plain[1], &clip[1]) > 1e-3, "the past shows");
+        assert_eq!(clip[1].px, clip[2].px, "held at 12 pictures a second");
+        assert!(max_diff(&clip[1], &layer[1]) < 1e-2, "an adjustment layer smears the tracks below it the same way");
+    }
+
+    #[test]
+    fn a_speed_ramp_shows_other_moments_of_the_same_clip() {
+        let r = FrameRate::FPS_24;
+        let mut p = Project::new("ramp");
+        let mut map = SourceMap::default();
+        let ocean = add(&mut p, &mut map, GeneratorSource::demo(DemoScene::OceanSunset));
+        let settings = SequenceSettings { width: 64, height: 36, frame_rate: r, ..Default::default() };
+        let plain = p.new_sequence("a", settings.clone(), 1, 0, None);
+        place(&mut p, plain, 0, ocean, vec![]);
+        let ramped = p.new_sequence("b", settings, 1, 0, None);
+        let mut e = inst("speed_ramp");
+        set(&mut e, "shape", ParamValue::Choice(2));
+        place(&mut p, ramped, 0, ocean, vec![e]);
+        let t = r.tick_of(24);
+        let shown = p.sequence(ramped).unwrap().video_tracks[0].items[0].picture_time_at(t);
+        assert!(shown > t, "it starts fast");
+        let at = |seq, t| render_sequence(&p, seq, t, RenderOptions::default(), &map);
+        assert_eq!(at(ramped, t).px, at(plain, shown).px);
+        assert_ne!(at(ramped, t).px, at(plain, t).px);
     }
 
     /// How the 16:9 clip of the Auto Reframe tests sits in a 9:16 sequence.

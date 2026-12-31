@@ -1,0 +1,8 @@
+asset:        ArchivoBlack-Regular.ttf
+title:        Archivo Black (weight 400, normal)
+author:       Copyright 2017 The Archivo Black Project Authors (https://github.com/Omnibus-Type/ArchivoBlack)
+source:       https://github.com/google/fonts/tree/main/ofl/archivoblack
+license:      OFL-1.1
+license-file: assets/text-fonts/archivoblack/OFL.txt
+added:        2026-12-30 by Claude (agent) for Yelu Visuals
+notes:        Unmodified, copied from YeluStudio's font library; shipped beside the program and read at run time (crates/text/src/library.rs).

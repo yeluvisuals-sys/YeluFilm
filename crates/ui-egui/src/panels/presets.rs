@@ -14,7 +14,7 @@ use craft::ui::runtime::open::{OpenRequest, request_open};
 use serde_json::json;
 
 use crate::FilmcraftApp;
-use filmcraft_engine::presets::EffectPreset;
+use filmcraft_engine::presets::{EffectPreset, YELU_PRESETS};
 
 /// One node of the Presets bin: sub-folders and preset indices, built from the `" ▸ "` separator
 /// in preset names (Premiere bin paths arrive that way from `.prfpset` files).
@@ -50,8 +50,9 @@ fn has_builtin(node: &PresetNode, presets: &[EffectPreset]) -> bool {
     node.presets.iter().any(|&i| presets.get(i).is_some_and(|p| p.builtin)) || node.folders.values().any(|child| has_builtin(child, presets))
 }
 
-/// Visible rows below the Presets folder, in tree order.
-pub(super) fn preset_rows(app: &FilmcraftApp, filter: &str) -> Vec<super::effects::Row> {
+/// Visible rows below the Presets folder, in tree order; with `own`, those of YeluFilm's own
+/// presets, which stand in the panel's YeluFilm folder instead.
+pub(super) fn preset_rows(app: &FilmcraftApp, filter: &str, own: bool) -> Vec<super::effects::Row> {
     use super::effects::{Row, RowKind};
     fn append(rows: &mut Vec<Row>, node: &PresetNode, presets: &[EffectPreset], app: &FilmcraftApp, filter: &str, prefix: &str, depth: usize) {
         for (name, child) in &node.folders {
@@ -78,8 +79,13 @@ pub(super) fn preset_rows(app: &FilmcraftApp, filter: &str) -> Vec<super::effect
         }
     }
     let presets = app.session.presets.all();
-    let tree = preset_tree(&presets, filter);
+    let mut tree = preset_tree(&presets, filter);
+    let ours = tree.folders.remove(YELU_PRESETS);
     let mut rows = Vec::new();
+    if own {
+        append(&mut rows, &ours.unwrap_or_default(), &presets, app, filter, YELU_PRESETS, 1);
+        return rows;
+    }
     if filter.is_empty() {
         rows.push(Row::leaf(RowKind::Action("presets.import".into()), tl!("Import Presets…").into(), 1));
         rows.push(Row::leaf(RowKind::Action("presets.scan".into()), tl!("Scan Presets Folder").into(), 1));

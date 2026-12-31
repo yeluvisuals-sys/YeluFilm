@@ -4055,6 +4055,7 @@ fn build() -> Vec<CommandSpec> {
             }
             let (fw, fh) = s.active_sequence().map(|q| (q.settings.width, q.settings.height)).unwrap_or((1920, 1080));
             let label = format!("Apply {}", def.name);
+            let is_style = |id: &str| filmcraft_project::effect::text_styles::text_style(id).is_some();
             // standard effects run on the clip's source picture, so "auto" points (the centre) are
             // measured in it, not in the sequence frame
             let source_sizes: std::collections::BTreeMap<ClipId, (u32, u32)> = s
@@ -4079,8 +4080,13 @@ fn build() -> Vec<CommandSpec> {
                         // at the end of the stack, as in Premiere, so the indices already
                         // handed out (graphics.list effectIndex…) stay valid (#1879); the
                         // renderer applies the intrinsic ones after the standard ones anyway
-                        i.effects.push(inst);
-                        let pos = i.effects.len() - 1;
+                        // a text style takes the place of the one the clip has: trying looks must not pile them up
+                        let worn = is_style(def.id).then(|| i.effects.iter().position(|e| is_style(&e.effect))).flatten();
+                        let pos = worn.unwrap_or(i.effects.len());
+                        match i.effects.get_mut(pos) {
+                            Some(old) => *old = inst,
+                            None => i.effects.push(inst),
+                        }
                         applied.push(json!({"clip": i.id.0, "index": pos, "effect": def.id}));
                     }
                 }
@@ -5906,6 +5912,8 @@ pub fn preview_transition(s: &Session, p: &Value, kind: TrackKind) -> Result<(Tr
     // Settings ▸ Timeline ▸ Video / Audio Transition Default Duration
     let dur = match p.get("frames").and_then(Value::as_i64) {
         Some(frames) => rate.tick_of(frames),
+        // a wipe for fast montages is a matter of frames, not of a second
+        None if def.id == "flash_wipe" => s.prefs.timeline.video_transition_duration(rate).min(rate.tick_of(6)),
         None if kind == TrackKind::Video => s.prefs.timeline.video_transition_duration(rate),
         None => s.prefs.timeline.audio_transition_duration(rate),
     };

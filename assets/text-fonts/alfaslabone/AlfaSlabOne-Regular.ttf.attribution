@@ -1,0 +1,8 @@
+asset:        AlfaSlabOne-Regular.ttf
+title:        Alfa Slab One (weight 400, normal)
+author:       Copyright 2016 The Alfa Slab One Project Authors (http://www.jmsole.cl / info@jmsole.cl), with Reserved Font Name "Alfa Slab".
+source:       https://github.com/google/fonts/tree/main/ofl/alfaslabone
+license:      OFL-1.1
+license-file: assets/text-fonts/alfaslabone/OFL.txt
+added:        2026-12-30 by Claude (agent) for Yelu Visuals
+notes:        Unmodified, copied from YeluStudio's font library; shipped beside the program and read at run time (crates/text/src/library.rs).

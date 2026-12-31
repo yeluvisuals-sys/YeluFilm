@@ -134,11 +134,13 @@ pub fn install_headless(ctx: &Context) {
 
 /// The one start of the global font catalog, with `filmcraft_text`'s bundled faces and the craft-fonts this build
 /// embedded ([`filmcraft_text::fonts::CRAFT_FONTS`], empty without `CRAFT_FONTS_DIR`) added, so the Font pickers list
-/// every family titles draw with, as `filmcraft_text`'s own list did before the framework's catalog took over. A
+/// every family titles draw with (the text font library beside the program included), as `filmcraft_text`'s own list did before the framework's catalog took over. A
 /// system copy of the same face is listed once.
 pub fn start_font_catalog(fonts: craft::font_catalog::app::AppFonts) -> &'static Arc<craft::font_catalog::Catalog> {
     static STARTED: OnceLock<&'static Arc<craft::font_catalog::Catalog>> = OnceLock::new();
     STARTED.get_or_init(|| {
+        let mut fonts = fonts;
+        fonts.dirs.extend(filmcraft_text::library::dir());
         let catalog = craft::font_catalog::app::start(fonts);
         let limits = craft::font_catalog::Limits::default();
         for face in [

@@ -1,0 +1,8 @@
+asset:        ShareTech-Regular.ttf
+title:        Share Tech (weight 400, normal)
+author:       Copyright 2012 The Share Tech Project Authors (post@carrois.com), with Reserved Font Name 'Share’.
+source:       https://github.com/google/fonts/tree/main/ofl/sharetech
+license:      OFL-1.1
+license-file: assets/text-fonts/sharetech/OFL.txt
+added:        2026-12-30 by Claude (agent) for Yelu Visuals
+notes:        Unmodified, copied from YeluStudio's font library; shipped beside the program and read at run time (crates/text/src/library.rs).

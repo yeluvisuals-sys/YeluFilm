@@ -1,0 +1,8 @@
+asset:        Syne[wght].ttf
+title:        Syne (variable, weight 400 800, normal)
+author:       Copyright 2019 The Syne Project Authors (https://gitlab.com/bonjour-monde/fonderie/syne-typeface)
+source:       https://github.com/google/fonts/tree/main/ofl/syne
+license:      OFL-1.1
+license-file: assets/text-fonts/syne/OFL.txt
+added:        2026-12-30 by Claude (agent) for Yelu Visuals
+notes:        Unmodified, copied from YeluStudio's font library; shipped beside the program and read at run time (crates/text/src/library.rs).

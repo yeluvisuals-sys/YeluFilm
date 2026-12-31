@@ -1,0 +1,8 @@
+asset:        AzeretMono[wght].ttf
+title:        Azeret Mono (variable, weight 100 900, normal)
+author:       Copyright 2021 The Azeret Project Authors (https://github.com/displaay/azeret)
+source:       https://github.com/google/fonts/tree/main/ofl/azeretmono
+license:      OFL-1.1
+license-file: assets/text-fonts/azeretmono/OFL.txt
+added:        2026-12-30 by Claude (agent) for Yelu Visuals
+notes:        Unmodified, copied from YeluStudio's font library; shipped beside the program and read at run time (crates/text/src/library.rs).

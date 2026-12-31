@@ -1,0 +1,8 @@
+asset:        SedgwickAve-Regular.ttf
+title:        Sedgwick Ave (weight 400, normal)
+author:       Copyright 2017 The Sedgwick Ave Project Authors (https://github.com/googlefonts/sedgwickave)
+source:       https://github.com/google/fonts/tree/main/ofl/sedgwickave
+license:      OFL-1.1
+license-file: assets/text-fonts/sedgwickave/OFL.txt
+added:        2026-12-30 by Claude (agent) for Yelu Visuals
+notes:        Unmodified, copied from YeluStudio's font library; shipped beside the program and read at run time (crates/text/src/library.rs).

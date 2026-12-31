@@ -1,0 +1,8 @@
+asset:        PontanoSans[wght].ttf
+title:        Pontano Sans (variable, weight 300 700, normal)
+author:       Copyright 2012 The Pontano Sans Project Authors (https://github.com/googlefonts/PontanoSansFont)
+source:       https://github.com/google/fonts/tree/main/ofl/pontanosans
+license:      OFL-1.1
+license-file: assets/text-fonts/pontanosans/OFL.txt
+added:        2026-12-30 by Claude (agent) for Yelu Visuals
+notes:        Unmodified, copied from YeluStudio's font library; shipped beside the program and read at run time (crates/text/src/library.rs).

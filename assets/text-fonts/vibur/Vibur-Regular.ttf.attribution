@@ -1,0 +1,8 @@
+asset:        Vibur-Regular.ttf
+title:        Vibur (weight 400, normal)
+author:       Copyright (c) 2010, Johan Kallas (johan.kallas@gmail.com). All rights reserved. Licenced under SIL OFL v1.1
+source:       https://github.com/google/fonts/tree/main/ofl/vibur
+license:      OFL-1.1
+license-file: assets/text-fonts/vibur/OFL.txt
+added:        2026-12-30 by Claude (agent) for Yelu Visuals
+notes:        Unmodified, copied from YeluStudio's font library; shipped beside the program and read at run time (crates/text/src/library.rs).
