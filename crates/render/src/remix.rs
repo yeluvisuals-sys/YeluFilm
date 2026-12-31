@@ -95,6 +95,7 @@ impl Remix {
             essential: false,
             label: None,
             layer: None,
+            group: None,
             analysis: None,
         }
     }

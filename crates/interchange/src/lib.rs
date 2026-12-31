@@ -36,6 +36,7 @@ pub mod omf;
 
 mod common;
 mod comp;
+mod premiere_text;
 mod timeline_model;
 pub use craft_audio::essence_pcm as wav;
 #[cfg(test)]

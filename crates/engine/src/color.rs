@@ -67,7 +67,7 @@ pub(crate) fn commands() -> Vec<CommandSpec> {
             "color.addNode",
             "Add Color Node",
             &[],
-            r#"{"clip":id?,"after":index?,"name":str?,"saved":str? (a name of lut.saved),"lut":"lib:<id>"|"builtin:<id>"?,"path":str?}"#,
+            r#"{"clip":id?,"after":index?,"beside":bool? (side by side with `after`),"name":str?,"saved":str? (a name of lut.saved),"lut":"lib:<id>"|"builtin:<id>"?,"path":str?}"#,
             has_seq,
             crate::color_nodes::add,
         ),

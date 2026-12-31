@@ -112,6 +112,7 @@ impl EffectDef {
             essential: false,
             label: None,
             layer: None,
+            group: None,
             analysis: None,
         }
     }
@@ -172,6 +173,11 @@ pub struct EffectInstance {
     /// The name the user gave this instance, such as a colour node's. Schema-optional.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub label: Option<String>,
+    /// Colour nodes only: neighbours with the same number stand side by side. They all get the same
+    /// picture, and what each changes is added up ([`Self::beside`]). Schema-optional: a build
+    /// without it runs them one after the other.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub group: Option<u32>,
     /// Graphic layers only: stable uid, per-character styles and responsive pin
     /// ([`crate::graphic_design::LayerExtra`]). Schema v12.
     #[serde(default, skip_serializing_if = "Option::is_none")]
@@ -254,6 +260,10 @@ pub fn unpack_steps(s: &str) -> Option<Vec<[f32; 4]>> {
 }
 
 impl EffectInstance {
+    /// Whether this and its neighbour `other` are colour nodes side by side.
+    pub fn beside(&self, other: &EffectInstance) -> bool {
+        self.group.is_some() && self.group == other.group && self.effect == other.effect
+    }
     pub fn def(&self) -> Option<&'static EffectDef> {
         find_effect(&self.effect)
     }

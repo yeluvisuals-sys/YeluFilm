@@ -3,13 +3,14 @@
 use std::collections::BTreeMap;
 use std::ffi::{CString, c_void};
 use std::sync::Mutex;
+use std::sync::atomic::{AtomicBool, Ordering};
 
 use vst3::Steinberg::Vst::{
-    Event, IAttributeList, IAttributeList_, IAttributeList_iid, IAttributeListTrait, IComponentHandler, IComponentHandlerTrait, IEventList, IEventListTrait,
+    Event, IAttributeList, IAttributeList_, IAttributeList_iid, IAttributeListTrait, IComponentHandler, IComponentHandler2, IComponentHandler2Trait, IComponentHandlerTrait, IEventList, IEventListTrait,
     IHostApplication, IHostApplicationTrait, IMessage, IMessage_iid, IMessageTrait, IParamValueQueue, IParamValueQueueTrait, IParameterChanges,
     IParameterChangesTrait, ParamID, ParamValue, String128, TChar,
 };
-use vst3::Steinberg::{FIDString, IBStream, IBStreamTrait, TUID, int32, int64, kInvalidArgument, kNoInterface, kResultFalse, kResultOk, tresult, uint32};
+use vst3::Steinberg::{FIDString, IBStream, IBStreamTrait, TBool, TUID, int32, int64, kInvalidArgument, kNoInterface, kResultFalse, kResultOk, tresult, uint32};
 use vst3::{Class, ComWrapper, Interface};
 
 use crate::ofx::lock;
@@ -51,10 +52,25 @@ where
 }
 
 /// The host itself. Also hears about edits, which only a plug-in's own window makes.
-pub struct App;
+#[derive(Default)]
+pub struct App {
+    edits: Mutex<Vec<(ParamID, ParamValue)>>,
+    changed: AtomicBool,
+}
+
+impl App {
+    /// The settings changed in the plug-in's window since the last call, oldest first.
+    pub fn take_edits(&self) -> Vec<(ParamID, ParamValue)> {
+        std::mem::take(&mut lock(&self.edits))
+    }
+    /// The plug-in said that something else changed since the last call.
+    pub fn take_changed(&self) -> bool {
+        self.changed.swap(false, Ordering::Relaxed)
+    }
+}
 
 impl Class for App {
-    type Interfaces = (IHostApplication, IComponentHandler);
+    type Interfaces = (IHostApplication, IComponentHandler, IComponentHandler2);
 }
 
 impl IHostApplicationTrait for App {
@@ -83,13 +99,37 @@ impl IComponentHandlerTrait for App {
     unsafe fn beginEdit(&self, _id: ParamID) -> tresult {
         kResultOk
     }
-    unsafe fn performEdit(&self, _id: ParamID, _value: ParamValue) -> tresult {
+    unsafe fn performEdit(&self, id: ParamID, value: ParamValue) -> tresult {
+        if value.is_finite() {
+            let mut edits = lock(&self.edits);
+            edits.retain(|(i, _)| *i != id);
+            edits.push((id, value.clamp(0.0, 1.0)));
+        }
         kResultOk
     }
     unsafe fn endEdit(&self, _id: ParamID) -> tresult {
         kResultOk
     }
     unsafe fn restartComponent(&self, _flags: int32) -> tresult {
+        self.changed.store(true, Ordering::Relaxed);
+        kResultOk
+    }
+}
+
+impl IComponentHandler2Trait for App {
+    unsafe fn setDirty(&self, state: TBool) -> tresult {
+        if state != 0 {
+            self.changed.store(true, Ordering::Relaxed);
+        }
+        kResultOk
+    }
+    unsafe fn requestOpenEditor(&self, _name: FIDString) -> tresult {
+        kResultFalse
+    }
+    unsafe fn startGroupEdit(&self) -> tresult {
+        kResultOk
+    }
+    unsafe fn finishGroupEdit(&self) -> tresult {
         kResultOk
     }
 }
@@ -245,6 +285,12 @@ impl Class for Stream {
 }
 
 impl Stream {
+    pub fn of(data: Vec<u8>) -> Self {
+        Self(Mutex::new((data, 0)))
+    }
+    pub fn take_bytes(&self) -> Vec<u8> {
+        std::mem::take(&mut lock(&self.0).0)
+    }
     pub fn rewind(&self) {
         lock(&self.0).1 = 0;
     }

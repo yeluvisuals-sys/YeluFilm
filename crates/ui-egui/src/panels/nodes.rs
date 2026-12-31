@@ -1,8 +1,8 @@
 //! Color Nodes panel: the selected clip's colour as a row of steps, read from the start edge to the end edge. The
 //! camera comes first (log footage is converted there), then one node per Color Grading effect, then the picture you
-//! see. The selected node's four main controls stand under the row; the Color Grading panel shows all of them.
+//! see. Nodes side by side stand under each other, between the same two arrows. The selected node's four main controls stand under the row; the Color Grading panel shows all of them.
 //!
-//! Automation ids: `nodes.camera`, `nodes.node.<n>`, `nodes.param.<id>`, `nodes.add`, `nodes.lut`, `nodes.enabled`, `nodes.earlier`,
+//! Automation ids: `nodes.camera`, `nodes.node.<n>`, `nodes.param.<id>`, `nodes.add`, `nodes.lut`, `nodes.enabled`, `nodes.beside`, `nodes.earlier`,
 //! `nodes.later`, `nodes.mask`, `nodes.delete`, `nodes.saveLut`, `nodes.lutName`, `nodes.lutConfirm`, `nodes.copy`.
 
 use craft::behavior::IconId;
@@ -72,16 +72,18 @@ fn chain(app: &mut FilmcraftApp, ui: &mut egui::Ui, (clip, item): (ClipId, &Trac
         if camera(app, ui, item.item) {
             arrow(ui);
         }
-        let nodes = item.effects.iter().enumerate().filter(|(_, e)| e.effect == "lumetri");
-        for (n, (index, node)) in nodes.enumerate() {
-            let name = filmcraft_engine::color_nodes::node_name(&app.session.project, node).unwrap_or_else(|| tl!("Color").to_string());
-            let icon = if node.enabled { "adjustments" } else { "eye_off" };
-            let shown = ToggleButton::new(format!("{} · {name}", n + 1), Bind::given(picked == Some(index)))
-                .icon(IconId::new(icon))
-                .automation_key(format!("nodes.node.{}", n + 1))
-                .show(ui);
-            if shown.value().is_some() {
-                run(app, "effects.select", json!({"clip": clip.0, "effect": index}));
+        let mut number = 0;
+        for step in filmcraft_engine::color_nodes::steps(&item.effects) {
+            if let [index] = step[..] {
+                number += 1;
+                node_button(app, ui, (clip, item), index, number, picked);
+            } else {
+                Stack::new().gap(Gap::Tight).show(ui, |ui, _| {
+                    for index in step {
+                        number += 1;
+                        node_button(app, ui, (clip, item), index, number, picked);
+                    }
+                });
             }
             arrow(ui);
         }
@@ -96,6 +98,19 @@ fn chain(app: &mut FilmcraftApp, ui: &mut egui::Ui, (clip, item): (ClipId, &Trac
         }
         lut_picker(app, ui, clip, picked);
     });
+}
+
+/// One node: pressing it selects it.
+fn node_button(app: &mut FilmcraftApp, ui: &mut egui::Ui, (clip, item): (ClipId, &TrackItem), index: usize, number: usize, picked: Option<usize>) {
+    let Some(node) = item.effects.get(index) else { return };
+    let name = filmcraft_engine::color_nodes::node_name(&app.session.project, node).unwrap_or_else(|| tl!("Color").to_string());
+    let shown = ToggleButton::new(format!("{number} · {name}"), Bind::given(picked == Some(index)))
+        .icon(IconId::new(if node.enabled { "adjustments" } else { "eye_off" }))
+        .automation_key(format!("nodes.node.{number}"))
+        .show(ui);
+    if shown.value().is_some() {
+        run(app, "effects.select", json!({"clip": clip.0, "effect": index}));
+    }
 }
 
 /// The way the picture goes, from one step to the next.
@@ -185,15 +200,27 @@ fn controls(app: &mut FilmcraftApp, ui: &mut egui::Ui, (clip, item): (ClipId, &T
             });
         }
     });
-    let nodes: Vec<usize> = item.effects.iter().enumerate().filter(|(_, e)| e.effect == "lumetri").map(|(i, _)| i).collect();
+    let steps = filmcraft_engine::color_nodes::steps(&item.effects);
+    // one that stands beside others can always become a step of its own
+    let alone_at = |step: Option<&Vec<usize>>| step.is_some_and(|step| step[..] == [index]);
     let target = json!({"clip": clip.0, "index": index});
     Row::new().fill_width().gap(Gap::Tight).wrap(true).show(ui, |ui, _| {
         if ToggleButton::new(tl!("Node on"), Bind::given(node.enabled)).icon(IconId::new("eye")).automation_key("nodes.enabled").show(ui).value().is_some() {
             run(app, "effects.toggleEnabled", target.clone());
         }
+        if Button::new(tl!("Node beside it"))
+            .icon(IconId::new("plus"))
+            .variant(Variant::GHOST)
+            .tooltip(tl!("Adds a node next to this one. Both get the same picture and what they change is added up, so one can do the sky and the other a face."))
+            .automation_key("nodes.beside")
+            .show(ui)
+            .clicked()
+        {
+            run(app, "color.addNode", json!({"clip": clip.0, "after": index, "beside": true}));
+        }
         for (label, icon, key, by, on) in [
-            (tl!("Earlier"), "chevron_left", "nodes.earlier", -1, nodes.first() != Some(&index)),
-            (tl!("Later"), "chevron_right", "nodes.later", 1, nodes.last() != Some(&index)),
+            (tl!("Earlier"), "chevron_left", "nodes.earlier", -1, !alone_at(steps.first())),
+            (tl!("Later"), "chevron_right", "nodes.later", 1, !alone_at(steps.last())),
         ] {
             if Button::new(label).icon(IconId::new(icon)).variant(Variant::GHOST).enabled(on).automation_key(key).show(ui).clicked() {
                 run(app, "color.moveNode", json!({"clip": clip.0, "index": index, "by": by}));

@@ -143,6 +143,9 @@ pub fn show(app: &mut FilmcraftApp, ctx: &egui::Context) {
     super::voiceover::poll(app, ctx);
     super::project_dialogs::pump(app, ctx);
     super::media_browser::columns::pump(app, ctx);
+    if filmcraft_engine::plugin_window::pump(&mut app.session) {
+        ctx.request_repaint_after(std::time::Duration::from_millis(50));
+    }
     super::export_mode::presets::poll(app, ctx);
     super::monitor_view::poll_guides(app, ctx);
     super::workspaces::dialogs(app, ctx);

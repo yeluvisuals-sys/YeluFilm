@@ -61,16 +61,16 @@
    "title": "Een Premiere-project openen",
    "steps": [
     "Kies {cmd:file.open} en kies je .prproj-bestand. Het origineel blijft ongewijzigd.",
-    "Clips, tijdlijnen, overgangen, markeringen en basiskleur komen mee.",
-    "Ondertitels, grafische lagen en sommige effecten komen niet mee. YeluFilm meldt wat het overslaat."
+    "Clips, tijdlijnen, overgangen, markeringen, basiskleur, ondertitels en de tekst van titels komen mee.",
+    "Vormen, bewegende titels en sommige effecten komen niet mee. YeluFilm meldt wat het overslaat."
    ]
   },
   "en": {
    "title": "Open a Premiere project",
    "steps": [
     "Choose {cmd:file.open} and pick your .prproj file. The original stays unchanged.",
-    "Clips, timelines, transitions, markers and basic colour come along.",
-    "Captions, graphic layers and some effects do not. YeluFilm reports what it leaves out."
+    "Clips, timelines, transitions, markers, basic colour, captions and the text of titles come along.",
+    "Shapes, moving titles and some effects do not. YeluFilm reports what it leaves out."
    ]
   }
  },
@@ -87,6 +87,7 @@
    "steps": [
     "Installeer een plug-in met zijn eigen installatieprogramma en start YeluFilm opnieuw. Voor beeld werkt OpenFX, voor geluid VST3.",
     "Zoek in {panel:Effects} de map Plug-ins, onder Video-effecten of Audio-effecten, en sleep de plug-in op een clip.",
+    "Heeft een geluidsplug-in een eigen venster? Klik in {panel:EffectControls} op Venster openen. Wat je daar verandert, wordt bij de clip bewaard.",
     "Staat hij er niet? Via {cmd:help.plugins} zie je waarom, en waar je een losse plug-in zet."
    ]
   },
@@ -95,6 +96,7 @@
    "steps": [
     "Install a plug-in with its own installer and start YeluFilm again. OpenFX works for video, VST3 for sound.",
     "In {panel:Effects}, find the Plug-ins folder under Video Effects or Audio Effects, and drag the plug-in onto a clip.",
+    "Does a sound plug-in have its own window? In {panel:EffectControls}, click Open Window. What you change there is saved with the clip.",
     "Not there? {cmd:help.plugins} tells you why, and where a loose plug-in goes."
    ]
   }
@@ -470,14 +472,15 @@
    "nl": "kleurbewerking met nodes uitleg beginners",
    "en": "color grading nodes explained beginners"
   },
-  "keywords": "node nodes knooppunt stap stappen kleurnodes masker deel volgorde step chain",
+  "keywords": "naast elkaar parallel beside node nodes knooppunt stap stappen kleurnodes masker deel volgorde step chain",
   "nl": {
    "title": "Kleuren aanpassen met nodes",
    "steps": [
     "Selecteer de clip en ga onderaan naar de pagina {t:Color}.",
     "Klik in {panel:ColorNodes} op {t:New node}. Elke node is één stap, van links naar rechts.",
     "Klik een node aan en schuif aan {t:Light}, {t:Contrast}, {t:Cold to warm} en {t:Colorful}.",
-    "Met {t:Only a part} werkt een node alleen binnen een ovaal op het beeld."
+    "Met {t:Only a part} werkt een node alleen binnen een ovaal op het beeld.",
+    "Twee delen apart aanpassen, zoals de lucht en een gezicht? Klik op {t:Node beside it}. De nodes staan dan onder elkaar en storen elkaar niet."
    ]
   },
   "en": {
@@ -486,7 +489,8 @@
     "Select the clip and go to the {t:Color} page at the bottom.",
     "In {panel:ColorNodes}, click {t:New node}. Every node is one step, from left to right.",
     "Click a node and move {t:Light}, {t:Contrast}, {t:Cold to warm} and {t:Colorful}.",
-    "{t:Only a part} makes a node work only inside an oval on the picture."
+    "{t:Only a part} makes a node work only inside an oval on the picture.",
+    "Changing two parts apart from each other, such as the sky and a face? Click {t:Node beside it}. Those nodes stand under each other and don't affect one another."
    ]
   }
  },

@@ -3,7 +3,7 @@
 
 use std::sync::{Mutex, OnceLock, PoisonError};
 
-use filmcraft_project::EffectInstance;
+use filmcraft_project::{EffectInstance, ParamValue};
 use filmcraft_time::Tick;
 use rayon::prelude::*;
 
@@ -77,6 +77,47 @@ pub fn list() -> Found {
         all.waiting += found.waiting;
     }
     all
+}
+
+/// The parameter, beside the plug-in's own ones, that holds what it remembers: text it made itself.
+pub const STATE: &str = "state";
+
+pub fn state_of(e: &EffectInstance) -> &str {
+    match e.params.get(STATE).map(|p| &p.value) {
+        Some(ParamValue::Text(s)) => s,
+        _ => "",
+    }
+}
+
+/// What happened in a plug-in's own window since the last time it was asked.
+#[derive(Clone, Debug, Default, PartialEq)]
+pub struct WindowNews {
+    pub open: bool,
+    /// Parameters it changed, and their values as the project has them.
+    pub edits: Vec<(String, f64)>,
+    /// Everything it remembers, for [`STATE`].
+    pub state: Option<String>,
+}
+
+/// The window a plug-in draws itself. One at a time; opening another closes the first.
+pub trait PluginWindow: Send + Sync {
+    fn open(&self, effect: &EffectInstance, t: Tick) -> Result<(), String>;
+    fn news(&self) -> WindowNews;
+    /// Show the project's values, when something else than the window changed them.
+    fn show(&self, effect: &EffectInstance, t: Tick);
+    fn close(&self);
+}
+
+static WINDOW: OnceLock<Box<dyn PluginWindow>> = OnceLock::new();
+
+pub fn set_window(window: Box<dyn PluginWindow>) {
+    if WINDOW.set(window).is_err() {
+        log::warn!("the plug-in window was already set");
+    }
+}
+
+pub fn window() -> Option<&'static dyn PluginWindow> {
+    WINDOW.get().map(Box::as_ref)
 }
 
 /// Linear premultiplied samples to display-encoded premultiplied ones, the signal plug-ins expect.

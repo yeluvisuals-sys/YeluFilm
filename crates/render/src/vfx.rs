@@ -137,14 +137,9 @@ impl FxEnv for ItemEnv<'_> {
             frame_rate: self.seq.settings.frame_rate.as_f64(),
             working: self.seq.settings.color.working,
         };
-        for e in &self.item.effects {
-            if std::ptr::eq(e, upto) {
-                break;
-            }
-            if e.def().is_some_and(|d| !d.intrinsic) && !filmcraft_project::graphic::is_layer(e) && !is_temporal(&e.effect) {
-                crate::mask::apply_effect(&mut img, e, &cx);
-            }
-        }
+        let before = self.item.effects.iter().take_while(|e| !std::ptr::eq(*e, upto));
+        let effects = before.filter(|e| e.def().is_some_and(|d| !d.intrinsic) && !filmcraft_project::graphic::is_layer(e) && !is_temporal(&e.effect));
+        crate::beside::run(&mut img, effects, || false, |img, e| crate::mask::apply_effect(img, e, &cx));
         Some(img)
     }
     fn source_frame(&self, dt: f64, scale: f32) -> Option<Image> {

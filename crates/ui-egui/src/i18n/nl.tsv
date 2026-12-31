@@ -4623,6 +4623,8 @@ audio.volume	Level	Niveau
 	Cold to warm	Koud naar warm
 	Colorful	Kleurrijk
 	Node on	Node aan
+	Node beside it	Node ernaast
+	Adds a node next to this one. Both get the same picture and what they change is added up, so one can do the sky and the other a face.	Zet een node naast deze. Ze krijgen allebei hetzelfde beeld en hun aanpassingen worden opgeteld. Zo doet de ene de lucht en de andere een gezicht.
 	Earlier	Eerder
 	Later	Later
 	Only a part	Alleen een deel
@@ -4660,3 +4662,5 @@ audio.volume	Level	Niveau
 	It takes neither stereo nor mono sound.	Hij kan niet met stereo- of monogeluid werken.
 	It doesn't change sound that it is given.	Hij verandert geen geluid dat hij krijgt.
 	Opens the folder where you put loose plug-ins.	Opent de map waar je losse plug-ins zet.
+	Open Window	Venster openen
+	Opens the plug-in's own window. What you change there is saved with the clip.	Opent het eigen venster van de plug-in. Wat je daar verandert, wordt bij de clip bewaard.

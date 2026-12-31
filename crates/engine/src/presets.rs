@@ -594,6 +594,7 @@ pub(crate) fn effect_instance(id: &str) -> EffectInstance {
         essential: false,
         label: None,
         layer: None,
+        group: None,
         analysis: None,
     })
 }

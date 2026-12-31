@@ -74,6 +74,7 @@ pub mod shortcuts;
 pub mod slip;
 pub mod source_monitor;
 pub mod speech_models;
+pub mod plugin_window;
 pub mod stabilizer;
 pub mod still_migration;
 pub mod sync;
@@ -728,6 +729,10 @@ pub struct Session {
     pub scene_jobs: Vec<scene_detect::PendingScene>,
     /// Warp Stabilizer analyses still running (the effect's Stabilize button).
     pub stabilizer_jobs: Vec<stabilizer::PendingStabilizer>,
+    /// The effect whose own window is open ([`plugin_window`]).
+    pub plugin_window: Option<plugin_window::OpenWindow>,
+    /// A person sees this session, so a plug-in may open its window; false headless.
+    pub shows_windows: bool,
     /// Reads of files the pool opens anew, and what each path awaits until one lands
     /// ([`Session::read_anew`]).
     pub(crate) pending_reads: media_watch::PendingReads,
@@ -914,6 +919,8 @@ impl Session {
             mask_jobs: Vec::new(),
             scene_jobs: Vec::new(),
             stabilizer_jobs: Vec::new(),
+            plugin_window: None,
+            shows_windows: false,
             pending_reads: Default::default(),
             transcribe_jobs: Vec::new(),
             media_revisions: Default::default(),
