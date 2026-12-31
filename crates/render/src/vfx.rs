@@ -250,9 +250,18 @@ pub fn clip_key(item: &TrackItem) -> u64 {
     h
 }
 
+/// What an analysis for Warp Stabilizer has to follow.
+#[derive(Clone, Copy, Debug)]
+pub struct Steadying {
+    pub method: TrackMethod,
+    pub detailed: bool,
+    /// The spot to hold still; the whole picture without one.
+    pub point: Option<SteadyPoint>,
+}
+
 /// Analyse `item` for Warp Stabilizer without rendering it: the clip's frames are decoded small
 /// and tracked, and the result is cached for the renderer. This is what the Stabilize button runs
-/// in the background; it returns `None` when the clip has no picture or was cancelled.
+/// in the background; it is unreadable when the clip has no picture or was cancelled.
 ///
 /// `on_frame` is called with the frame number as each analysed frame is decoded (the caller's
 /// progress accounting), and the analysis honours [`filmcraft_media::cancel`].
@@ -261,11 +270,10 @@ pub fn analyze_stabilizer(
     seq: &Sequence,
     item: &TrackItem,
     sources: &dyn SourceProvider,
-    method: TrackMethod,
-    detailed: bool,
-    point: Option<SteadyPoint>,
+    how: Steadying,
     on_frame: Option<&(dyn Fn(usize) + Sync)>,
 ) -> Result<Arc<StabilizerPath>, StabilizerError> {
+    let Steadying { method, detailed, point } = how;
     let env = ItemEnv {
         project,
         seq,

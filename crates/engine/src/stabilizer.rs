@@ -25,7 +25,7 @@ use std::sync::atomic::{AtomicBool, Ordering};
 use filmcraft_geom::Vec2;
 use filmcraft_project::effect::{STABILIZE_POINT, STABILIZE_POINT_TIME, StabilizerAnalysis};
 use filmcraft_project::{ClipId, EffectInstance, ItemId, ItemKind, MediaRef, Param, ParamValue, Sequence, TrackItem, TrackKind, TrackMethod};
-use filmcraft_render::vfx::{StabilizerError, SteadyPoint};
+use filmcraft_render::vfx::{StabilizerError, SteadyPoint, Steadying};
 use filmcraft_time::Tick;
 use serde_json::{Value, json};
 
@@ -543,7 +543,7 @@ fn stabilize(s: &mut Session, p: &Value) -> Result<Value> {
             write_status(&status.status, &settled_for_frames, || format!("Analysing frame {k} ({done} of {frames})"));
         };
         let analysis = filmcraft_media::cancel::with_cancel(&stop_for_run, || {
-            filmcraft_render::vfx::analyze_stabilizer(&project, &seq, &item, &provider, method, detailed, point, Some(&on_frame))
+            filmcraft_render::vfx::analyze_stabilizer(&project, &seq, &item, &provider, Steadying { method, detailed, point }, Some(&on_frame))
         });
         let stopped = prog.cancel.load(Ordering::Relaxed) || stop_for_run.load(Ordering::Relaxed);
         let seconds = start.elapsed().as_secs_f64();
