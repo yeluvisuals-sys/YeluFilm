@@ -379,7 +379,10 @@ platforms** G4, G9, G17; **performance** G16; **ecosystem** G11; **measurement**
   (and occlusion edges are soft), Color Grading HDR-aware maths,
   redesigned 26.0 mask tools (a stored, re-editable
   corner radius: rounding bakes fillets into the path, so a rounded corner cannot be re-rounded later).
-- **Have:** multicam sources with more than 16 angles are paged 4 × 4 in the Multi-Camera view;
+- **Have:** Clip › Stabilize Automatically and Stabilize on a Point… (`clip.stabilize`,
+  `clip.stabilizePoint`): the second holds a clicked point still, finds it again after something
+  passed in front of it, and both keep borders out of the picture within Maximum Scale;
+  multicam sources with more than 16 angles are paged 4 × 4 in the Multi-Camera view;
   Optical Flow time interpolation synthesises motion-compensated in-between frames (dense
   coarse-to-fine Lucas–Kanade, CPU; #780); Morph Cut morphs the subject along that optical flow
   instead of cross-dissolving (CPU; #805); Transform shutter angle motion blur (#415); Ultra Key

@@ -485,6 +485,8 @@ mod tests {
             detailed: false,
             identity: filmcraft_project::effect::steps_identity(&steps),
             steps,
+            point: Some([31.5, 20.25]),
+            lost: 2,
         };
         fx.analysis = Some(analysis.clone());
         item.effects.push(fx);

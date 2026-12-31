@@ -268,6 +268,7 @@ pub(crate) const CLIP_MENU: &[&[(&str, &str)]] = &[
     ],
     &[("Label", "edit.label")],
     &[("Add Marker", "markers.add")],
+    &[("Stabilize Automatically", "clip.stabilize"), ("Stabilize on a Point…", "clip.stabilizePoint"), ("Remove Stabilization", "clip.removeStabilization")],
     &[("Speed/Duration…", "clip.speedDuration"), ("Scene Edit Detection…", "clip.sceneEditDetection")],
     &[
         ("Frame Hold Options…", "clip.frameHoldOptions"),

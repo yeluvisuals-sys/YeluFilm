@@ -20,6 +20,7 @@ mod distort;
 pub use distort::corner_pin_source;
 mod immersive;
 mod lights;
+mod steady;
 mod stylize;
 mod temporal;
 mod text;
@@ -39,6 +40,7 @@ use crate::effects::FxCtx;
 use crate::image::Image;
 use crate::{RenderOptions, SourceProvider};
 
+pub use steady::{StabilizerError, SteadyPoint};
 pub use temporal::{StabilizerPath, analysis_usable, cached_stabilizer_path, clear_stabilizer_cache, stabilizer_path};
 pub(crate) use text::film_time_format;
 
@@ -261,8 +263,9 @@ pub fn analyze_stabilizer(
     sources: &dyn SourceProvider,
     method: TrackMethod,
     detailed: bool,
+    point: Option<SteadyPoint>,
     on_frame: Option<&(dyn Fn(usize) + Sync)>,
-) -> Option<Arc<StabilizerPath>> {
+) -> Result<Arc<StabilizerPath>, StabilizerError> {
     let env = ItemEnv {
         project,
         seq,
@@ -276,7 +279,32 @@ pub fn analyze_stabilizer(
         tc: "",
         below: None,
     };
-    temporal::stabilizer_path_with(&env, 0.0, method, detailed, on_frame)
+    match point {
+        Some(point) => steady::point_path(&env, point, method, on_frame),
+        None => temporal::stabilizer_path_with(&env, 0.0, method, detailed, on_frame).ok_or(StabilizerError::Unreadable),
+    }
+}
+
+/// How the clip's own pixels move on `item`'s frame at `t` because of its Stabilizer: raw clip pixels
+/// to steadied clip pixels, `None` while it doesn't stabilize. A click on the steadied picture goes
+/// back through it.
+pub fn stabilizer_matrix(project: &Project, seq: &Sequence, item: &TrackItem, sources: &dyn SourceProvider, t: Tick) -> Option<Affine> {
+    let env = ItemEnv {
+        project,
+        seq,
+        item,
+        t,
+        opts: RenderOptions::default(),
+        sources,
+        want: 1.0,
+        layer_size: crate::output_size(seq, 1.0),
+        layer_to_output: Affine::IDENTITY,
+        tc: "",
+        below: None,
+    };
+    let e = item.effects.iter().find(|e| e.effect == "warp_stabilizer" && e.enabled)?;
+    let width = f64::from(env.source_size().0);
+    temporal::stabilizing(e, &env, item.effect_time_at(t), env.clip_offset(), width).map(|s| s.matrix)
 }
 
 // ------------------------------------------------------------------ parameters

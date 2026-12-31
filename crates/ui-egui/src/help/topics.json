@@ -723,26 +723,55 @@
  },
  {
   "id": "stabilize",
-  "action": "window.panel.Effects",
+  "action": "clip.stabilize",
   "youtube": {
    "nl": "schokkerige video stabiliseren uitleg",
    "en": "stabilize shaky video tutorial"
   },
-  "keywords": "stabiliseren schokkerig trillen bewogen shaky stabilize stabilise warp shake",
+  "keywords": "stabiliseren stabilisatie schokkerig trillen bewogen stil shaky stabilize stabilise warp shake steady",
   "nl": {
-   "title": "Schokkerige beelden rustiger maken",
+   "title": "Schokkerige beelden rustig maken",
    "steps": [
-    "Zoek {t:Warp Stabilizer} in {panel:Effects} en sleep het op de clip.",
+    "Klik met rechts op de clip op de tijdlijn en kies {cmd:clip.stabilize}.",
     "Wacht tot de analyse klaar is. Je kunt ondertussen verder werken.",
-    "Ziet het er vervormd uit? Maak het effect zachter in {panel:EffectControls}."
+    "Nog te onrustig, of te vervormd? Verander {t:Smoothness} in {panel:EffectControls}. Je ziet het meteen.",
+    "Moet het beeld helemaal stilstaan, zoals op een statief? Zet {t:Result} op {t:No Motion}."
    ]
   },
   "en": {
    "title": "Steady shaky footage",
    "steps": [
-    "Find {t:Warp Stabilizer} in {panel:Effects} and drag it onto the clip.",
+    "Right-click the clip on the timeline and choose {cmd:clip.stabilize}.",
     "Wait for the analysis to finish. You can keep working meanwhile.",
-    "Does it look warped? Lower the effect in {panel:EffectControls}."
+    "Still too restless, or too warped? Change {t:Smoothness} in {panel:EffectControls}. It shows at once.",
+    "Should the picture stand completely still, as on a tripod? Set {t:Result} to {t:No Motion}."
+   ]
+  }
+ },
+ {
+  "id": "stabilizepoint",
+  "action": "clip.stabilizePoint",
+  "youtube": {
+   "nl": "video stabiliseren op een punt gezicht vastzetten",
+   "en": "lock on stabilize point tracking video"
+  },
+  "keywords": "stabiliseren punt vastzetten volgen gezicht lock on lockon stil houden point track steady subject",
+  "nl": {
+   "title": "Het beeld stilzetten op één punt",
+   "steps": [
+    "Zet de afspeelkop op een moment waarop je het punt goed ziet.",
+    "Klik met rechts op de clip en kies {cmd:clip.stabilizePoint}.",
+    "Klik in het beeld op wat stil moet blijven, bijvoorbeeld een oog, een logo of een raam. Een plek met een duidelijke rand of een patroon werkt het best.",
+    "YeluFilm zoomt zelf in zodat je geen zwarte randen ziet. Beweegt het punt heel ver, dan volgt het beeld een beetje mee. Met een hogere {t:Maximum Scale} in {panel:EffectControls} blijft het stiller."
+   ]
+  },
+  "en": {
+   "title": "Hold the picture still on one point",
+   "steps": [
+    "Put the playhead on a moment where the point shows clearly.",
+    "Right-click the clip and choose {cmd:clip.stabilizePoint}.",
+    "Click in the picture on what has to stay still, such as an eye, a logo or a window. A spot with a clear edge or pattern works best.",
+    "YeluFilm zooms in so you never see black borders. When the point travels far, the picture follows it a little. A higher {t:Maximum Scale} in {panel:EffectControls} keeps it stiller."
    ]
   }
  },

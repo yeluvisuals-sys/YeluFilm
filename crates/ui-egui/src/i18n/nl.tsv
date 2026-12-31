@@ -2682,7 +2682,7 @@
 	Warm print stock with gentle roll-off	Warme filmkopie met zacht verloop
 	Warm, soft late-afternoon light	Warm, zacht licht van de late middag
 	Warning	Waarschuwing
-	Warp Stabilizer	Vervormingsstabilisator
+	Warp Stabilizer	Stabilisator
 	Wave	Golf
 	Wave Height	Golfhoogte
 	Wave Speed	Golfsnelheid
@@ -4851,3 +4851,21 @@ audio.volume	Level	Niveau
 	Worn Poster	Versleten
 	Wrinkles	Kreukels
 	Y2K Chrome	Chroom blauw
+	Stabilize Automatically	Automatisch stabiliseren
+	Stabilize on a Point…	Stabiliseren op een punt…
+	Remove Stabilization	Stabilisatie verwijderen
+	Stabilize Clip	Clip stabiliseren
+	Stabilize Again	Opnieuw stabiliseren
+	The clip has changed since it was stabilized.	De clip is veranderd sinds je hem stabiliseerde.
+	Automatic: calms the whole picture.	Automatisch: maakt het hele beeld rustig.
+	Point…	Punt…
+	The point was out of sight for a while. If the picture jumps there, choose another spot.	Het punt was even niet te zien. Verspringt het beeld daar, kies dan een andere plek.
+	Then click in the picture on what has to stay still.	Klik daarna in het beeld op wat stil moet blijven.
+	Point out of sight for {seconds} s	Punt {seconds} s niet te zien
+	Put the playhead on the video first.	Zet eerst de afspeelkop op de video.
+	Click on what has to stay still. Best is a spot with a clear edge or pattern.	Klik op wat stil moet blijven. Het best is een plek met een duidelijke rand of een patroon.
+	There is too little to see at that point to hold on to. Choose a spot with a clear edge or pattern.	Op dat punt is te weinig te zien om vast te houden. Kies een plek met een duidelijke rand of een patroon.
+	There is no video at that point.	Op dat punt staat geen video.
+	The chosen point is no longer in this clip. Choose it again.	Het gekozen punt zit niet meer in deze clip. Kies het opnieuw.
+	This clip is not stabilized.	Deze clip is niet gestabiliseerd.
+	select a video clip in the timeline	Selecteer een videoclip op de tijdlijn.

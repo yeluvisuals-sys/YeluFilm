@@ -986,6 +986,9 @@ fn route_command(
         }
         return r;
     }
+    if menu && id == "clip.stabilizePoint" && params.get("at").is_none() {
+        return crate::panels::stabilize::point(app);
+    }
     if menu && let Some(r) = crate::panels::clip_dialogs::route(app, ctx, id, &params) {
         return r;
     }
