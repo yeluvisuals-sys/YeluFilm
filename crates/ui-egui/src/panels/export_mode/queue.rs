@@ -6,26 +6,34 @@ use craft::ui::contract::{Bind, Props as _, SelectMode, Show as _, ShowCollectio
 use craft::ui::display::Text;
 use craft::ui::list::{List, ListRow};
 
+/// Media File and, on a computer, YouTube.
 struct Destination;
 impl DisplayOrder<u8> for Destination {
     fn len(&self) -> usize {
-        1
+        if cfg!(target_arch = "wasm32") { 1 } else { 2 }
     }
-    fn key(&self, _: usize) -> u8 {
-        0
+    fn key(&self, at: usize) -> u8 {
+        at as u8
     }
 }
 impl ItemSource<u8> for Destination {}
 
 pub(super) fn queue_column(app: &mut FilmcraftApp, ui: &mut egui::Ui) {
     Text::new(tl!("Destinations")).role(TypeRole::BodyStrong).show(ui);
-    let mut selected = Selection::single(0u8);
+    let mut selected = Selection::single(u8::from(super::to_youtube(app)));
     List::new(tl!("Destinations"))
         .natural_height(true)
         .select(SelectMode::Single)
         .selection(Bind::bound(&mut selected))
         .automation_key("export.destination")
-        .show_items(ui, &Destination, &mut |_, _| ListRow::new(tl!("Media File")).automation_key("export.destination.mediaFile"));
+        .show_items(ui, &Destination, &mut |_, item| match item.key {
+            0 => ListRow::new(tl!("Media File")).automation_key("export.destination.mediaFile"),
+            _ => ListRow::new(tl!("YouTube")).automation_key("export.destination.youtube"),
+        });
+    #[cfg(not(target_arch = "wasm32"))]
+    {
+        app.ui.export.youtube.chosen = selected.contains(&1);
+    }
 
     let values: Vec<Value> = app.session.execute("export.queue.list", json!({})).ok().and_then(|v| v["items"].as_array().cloned()).unwrap_or_default();
     let now = app.now();

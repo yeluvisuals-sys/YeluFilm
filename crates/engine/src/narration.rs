@@ -219,8 +219,7 @@ fn track_is_free(s: &Session, track: TrackId, range: TimeRange) -> bool {
 }
 
 /// The track a new narration of `range` goes to (None: add a track).
-fn placement(s: &Session, p: &Value, range: TimeRange) -> Result<Option<TrackId>> {
-    let cmd = "tts.create";
+pub(crate) fn placement(s: &Session, cmd: &str, p: &Value, range: TimeRange) -> Result<Option<TrackId>> {
     let seq = s.active_sequence().ok_or(EngineError::NoSequence)?;
     if let Some(v) = p.get("track") {
         let id =
@@ -233,6 +232,15 @@ fn placement(s: &Session, p: &Value, range: TimeRange) -> Result<Option<TrackId>
     let targeted = s.targeting().targeted;
     let order = seq.audio_tracks.iter().filter(|t| targeted.contains(&t.id)).chain(seq.audio_tracks.iter().filter(|t| !targeted.contains(&t.id)));
     Ok(order.map(|t| t.id).find(|id| track_is_free(s, *id, range)))
+}
+
+/// Adds an audio track below the others.
+pub(crate) fn add_track(s: &mut Session) -> Result<TrackId> {
+    let before: Vec<TrackId> = s.active_sequence().map(|q| q.audio_tracks.iter().map(|t| t.id).collect()).unwrap_or_default();
+    s.execute("sequence.addTracks", json!({"video": 0, "audio": 1, "audioAfter": "last"}))?;
+    s.active_sequence()
+        .and_then(|q| q.audio_tracks.iter().map(|t| t.id).find(|id| !before.contains(id)))
+        .ok_or_else(|| EngineError::Other("could not add an audio track".into()))
 }
 
 fn create(s: &mut Session, p: &Value) -> Result<Value> {
@@ -248,18 +256,12 @@ fn create(s: &mut Session, p: &Value) -> Result<Value> {
     let dur = Tick::from_units(audio.samples.len() as i64, i64::from(rate));
     n.speech_duration = dur;
     let range = TimeRange::new(at, dur);
-    let track = placement(s, p, range)?;
+    let track = placement(s, cmd, p, range)?;
     // it may fail after the track is added or the file imported
     s.one_undo_step_or_none("New Narration", |s| {
         let track = match track {
             Some(t) => t,
-            None => {
-                let before: Vec<TrackId> = s.active_sequence().map(|q| q.audio_tracks.iter().map(|t| t.id).collect()).unwrap_or_default();
-                s.execute("sequence.addTracks", json!({"video": 0, "audio": 1, "audioAfter": "last"}))?;
-                s.active_sequence()
-                    .and_then(|q| q.audio_tracks.iter().map(|t| t.id).find(|id| !before.contains(id)))
-                    .ok_or_else(|| EngineError::Other("could not add an audio track".into()))?
-            }
+            None => add_track(s)?,
         };
         let (item, path) = write_and_import(s, p, &audio.samples, rate, None)?;
         let seq_rate = s.project.sequence(seq_id).map(|q| q.settings.frame_rate).unwrap_or_default();

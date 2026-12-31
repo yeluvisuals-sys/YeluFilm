@@ -71,6 +71,9 @@ impl FilmcraftApp {
         // Text to Speech panel selection and its repaint cadence are presentation state; they do
         // not poll a background queue.
         panels::tts::follow_selection(self);
+        panels::sounds::poll(self, &ctx);
+        #[cfg(not(target_arch = "wasm32"))]
+        panels::export_mode::youtube::poll(self, &ctx);
         panels::graphics::session::reconcile(self);
         // One request per bring-forward: this pass's dock runs all pass it, and a later pass does
         // not take the stacking back.

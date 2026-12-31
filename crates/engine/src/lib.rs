@@ -75,6 +75,7 @@ pub mod shortcut_presets;
 pub mod shortcuts;
 pub mod slip;
 pub mod social;
+pub mod sound_library;
 pub mod source_monitor;
 pub mod speech_models;
 pub mod stabilizer;
@@ -717,6 +718,10 @@ pub struct Session {
     pub tts_preview: Option<Arc<filmcraft_tts::Audio>>,
     /// Synthesized narrations (`tts.render` fills it from a background job).
     pub tts_cache: narration::SynthCache,
+    /// The last `sounds.preview` result, for the host to play (Music and Sounds ▸ Listen).
+    pub sound_preview: Option<Arc<filmcraft_sounds::Audio>>,
+    /// Library sounds made so far (`sounds.render` fills it from a background job).
+    pub sound_cache: sound_library::SoundCache,
     /// Dynamic (J/K/L) trimming and trim-mode loop playback in progress.
     pub trim_play: trim::TrimPlayback,
     /// Keyboard shortcuts (active bindings, presets; `shortcuts.*` commands).
@@ -914,6 +919,8 @@ impl Session {
             voiceover: Default::default(),
             tts_preview: None,
             tts_cache: Default::default(),
+            sound_preview: None,
+            sound_cache: Default::default(),
             trim_play: Default::default(),
             shortcuts: shortcuts::Shortcuts::new(),
             offline: Default::default(),
@@ -2021,6 +2028,8 @@ mod settings_tests;
 mod shortcuts_tests;
 #[cfg(test)]
 mod slip_tests;
+#[cfg(test)]
+mod sound_library_tests;
 #[cfg(test)]
 mod split_edit_ripple_trim_tests;
 #[cfg(test)]

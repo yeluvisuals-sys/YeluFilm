@@ -957,6 +957,35 @@
   }
  },
  {
+  "id": "music",
+  "action": "window.panel.MusicAndSounds",
+  "youtube": {
+   "nl": "achtergrondmuziek onder video zetten montage",
+   "en": "add background music to video editing"
+  },
+  "keywords": "muziek achtergrondmuziek liedje geluidseffect geluiden bibliotheek gratis rechtenvrij zoef klik music song sound effects library free royalty",
+  "nl": {
+   "title": "Muziek en geluidseffecten toevoegen",
+   "steps": [
+    "Zet de afspeelkop waar het geluid moet beginnen.",
+    "Open {panel:MusicAndSounds} en kies Muziek of Geluidseffecten.",
+    "Klik op het driehoekje om te luisteren.",
+    "Klik op Toevoegen. Muziek wordt vanzelf zo lang als je video.",
+    "Meer keuze? Zoek bij Meer muziek naar vrije muziek van anderen. YeluFilm onthoudt wie je moet vermelden."
+   ]
+  },
+  "en": {
+   "title": "Add music and sound effects",
+   "steps": [
+    "Put the playhead where the sound should start.",
+    "Open {panel:MusicAndSounds} and choose Music or Sound effects.",
+    "Click the triangle to listen.",
+    "Click Add. Music becomes as long as your video by itself.",
+    "Want more choice? Look for free music by others under More music. YeluFilm remembers whom you have to name."
+   ]
+  }
+ },
+ {
   "id": "ducking",
   "action": "window.panel.EssentialSound",
   "youtube": {
@@ -1165,6 +1194,41 @@
     "Go to the {t:Export} page at the bottom or choose {cmd:mode.export}.",
     "Pick a preset, a place and a name. H.264 is a good choice for YouTube and social media.",
     "Check the length and start the export."
+   ]
+  }
+ },
+ {
+  "id": "youtube",
+  "action": "mode.export",
+  "youtube": {
+   "nl": "google cloud oauth client desktop app youtube data api v3",
+   "en": "google cloud oauth client desktop app youtube data api v3"
+  },
+  "keywords": "youtube uploaden upload publiceren online zetten kanaal google aanmelden registratie client json api channel publish sign in",
+  "nl": {
+   "title": "Een video op YouTube zetten",
+   "steps": [
+    "Open {cmd:mode.export} en kies links YouTube. Exporteren maakt je video en opent de uploadpagina van YouTube.",
+    "Wil je uploaden vanuit YeluFilm zelf? Doe dan één keer de volgende stappen.",
+    "Ga naar console.cloud.google.com, meld je aan en maak een nieuw project met de naam YeluFilm.",
+    "Zoek bovenaan naar YouTube Data API v3 en klik op Inschakelen.",
+    "Zoek naar Google Auth Platform, klik op Aan de slag en vul de naam YeluFilm en je e-mailadres in. Kies Extern als doelgroep.",
+    "Voeg bij Doelgroep je eigen e-mailadres toe als testgebruiker.",
+    "Maak bij Clients een client van het type Desktop-app en download het JSON-bestand.",
+    "Kies dat bestand in YeluFilm en meld je aan. Google waarschuwt dat de app niet geverifieerd is; het is je eigen app, dus klik op Doorgaan."
+   ]
+  },
+  "en": {
+   "title": "Put a video on YouTube",
+   "steps": [
+    "Open {cmd:mode.export} and choose YouTube on the left. Export makes your video and opens YouTube's upload page.",
+    "Want to upload from YeluFilm itself? Then do the next steps once.",
+    "Go to console.cloud.google.com, sign in and make a new project named YeluFilm.",
+    "Search at the top for YouTube Data API v3 and click Enable.",
+    "Search for Google Auth Platform, click Get started and fill in the name YeluFilm and your email address. Choose External as the audience.",
+    "Under Audience, add your own email address as a test user.",
+    "Under Clients, make a client of the type Desktop app and download the JSON file.",
+    "Choose that file in YeluFilm and sign in. Google warns that the app is not verified; it is your own app, so click Continue."
    ]
   }
  },

@@ -47,6 +47,8 @@ impl FilmcraftApp {
         // selection to itself rather than sharing the suite folder with every suite app on the machine.
         // Tests and a run with no data folder keep no key, and never read one.
         #[cfg(not(target_arch = "wasm32"))]
+        let youtube = panels::export_mode::youtube::Youtube::new(session.prefs_path.as_ref().and_then(|p| p.parent()));
+        #[cfg(not(target_arch = "wasm32"))]
         let assistant = panels::help::assistant::Assistant::new(session.prefs_path.as_ref().and_then(|p| p.parent()));
         let theme = appearance::open_store(&session.prefs.appearance.last_suite, ctx, session.prefs_path.is_none());
         Self {
@@ -127,6 +129,9 @@ impl FilmcraftApp {
             dock_float_space: None,
             dock_focus: None,
             dock_focus_pass: None,
+            sounds: Default::default(),
+            #[cfg(not(target_arch = "wasm32"))]
+            youtube,
             #[cfg(not(target_arch = "wasm32"))]
             assistant,
             dock_raise: None,

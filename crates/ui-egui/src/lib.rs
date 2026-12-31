@@ -376,6 +376,9 @@ pub struct FilmcraftApp {
     /// (a measuring run before the real one), so every run passes it.
     pub(crate) dock_focus_pass: Option<PanelKind>,
     /// Asking Claude from the Help column.
+    pub(crate) sounds: panels::sounds::State,
+    #[cfg(not(target_arch = "wasm32"))]
+    pub(crate) youtube: panels::export_mode::youtube::Youtube,
     #[cfg(not(target_arch = "wasm32"))]
     pub(crate) assistant: panels::help::assistant::Assistant,
     /// The floating panel the app brought forward since the last dock pass (the last applied
