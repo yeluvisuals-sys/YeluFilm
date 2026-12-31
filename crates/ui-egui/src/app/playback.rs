@@ -99,7 +99,7 @@ impl FilmcraftApp {
     /// Play the last library sound (`Session::sound_preview`) the same way.
     pub fn play_sound_preview(&mut self) -> Result<f64, String> {
         let audio = self.session.sound_preview.clone().ok_or("nothing to preview")?;
-        let seconds = f64::from(audio.seconds());
+        let seconds = audio.seconds();
         let samples = move |i: usize| [&audio.left, &audio.right].map(|side| side.get(i).copied().unwrap_or(0.0));
         self.play_preview(filmcraft_sounds::RATE, seconds, samples)
     }

@@ -243,9 +243,8 @@ pub(super) fn show(app: &mut FilmcraftApp, ui: &mut egui::Ui) {
         }
         connection(app, ui, &mut todo);
     });
-    match todo {
-        Some(todo) => act(app, &ctx, todo),
-        None => {}
+    if let Some(todo) = todo {
+        act(app, &ctx, todo);
     }
 }
 

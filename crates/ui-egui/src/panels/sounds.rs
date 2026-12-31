@@ -400,7 +400,7 @@ mod online {
 
     enum Do {
         Search,
-        Fetch(Track, bool),
+        Fetch(Box<Track>, bool),
         Visit(String),
         Stop,
         Cancel,
@@ -415,13 +415,13 @@ mod online {
             let typed = TextField::search(tl!("Search for free music"), Bind::bound(&mut app.sounds.online.query))
                 .placeholder(tl!("For example: happy guitar"))
                 .sizing(Sizing::FillWidth)
+                .submits()
                 .automation_key("sounds.online.query")
                 .show(ui);
-            let entered = typed.response.has_focus() && ui.input(|input| input.key_pressed(egui::Key::Enter));
             let can = !busy && !app.sounds.online.query.trim().is_empty();
             let button =
                 Button::new(if busy { tl!("Searching…") } else { tl!("Search") }).variant(Variant::PRIMARY).enabled(can).automation_key("sounds.online.search");
-            if button.show(ui).clicked() || (entered && can) {
+            if button.show(ui).clicked() || (typed.submitted && can) {
                 todo = Some(Do::Search);
             }
         });
@@ -457,8 +457,8 @@ mod online {
                     [track.creator.as_str(), time.as_str(), license(track)].iter().filter(|part| !part.is_empty()).copied().collect::<Vec<_>>().join(" · ");
                 match sound_row(ui, &track.id, &track.title, Some(&about), plays, (idle, idle && has_sequence)) {
                     (true, _) if plays => todo = Some(Do::Stop),
-                    (true, _) => todo = Some(Do::Fetch(track.clone(), false)),
-                    (_, true) => todo = Some(Do::Fetch(track.clone(), true)),
+                    (true, _) => todo = Some(Do::Fetch(Box::new(track.clone()), false)),
+                    (_, true) => todo = Some(Do::Fetch(Box::new(track.clone()), true)),
                     _ => {}
                 }
                 if !track.page.is_empty()
@@ -499,7 +499,7 @@ mod online {
                 (online.found, online.failure) = (None, None);
                 online.searching = Some(filmcraft_online::run(move || openverse::search(&query, Kind::Music), move || ctx.request_repaint()));
             }
-            Some(Do::Fetch(track, add)) => fetch(app, &ctx, track, add),
+            Some(Do::Fetch(track, add)) => fetch(app, &ctx, *track, add),
             Some(Do::Visit(url)) => crate::links::open(app, &ctx, &url),
             Some(Do::Stop) => app.stop(),
             Some(Do::Cancel) => {
