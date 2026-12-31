@@ -1,0 +1,8 @@
+asset:        LibreBodoni[wght].ttf
+title:        Libre Bodoni (variable, weight 400 700, normal)
+author:       Copyright 2012 The Libre Bodoni Project Authors (https://github.com/googlefonts/Libre-Bodoni/)
+source:       https://github.com/google/fonts/tree/main/ofl/librebodoni
+license:      OFL-1.1
+license-file: assets/text-fonts/librebodoni/OFL.txt
+added:        2026-12-30 by Claude (agent) for Yelu Visuals
+notes:        Unmodified, copied from YeluStudio's font library; shipped beside the program and read at run time (crates/text/src/library.rs).

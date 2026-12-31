@@ -1,0 +1,8 @@
+asset:        MavenPro[wght].ttf
+title:        Maven Pro (variable, weight 400 900, normal)
+author:       Copyright 2011 The Maven Pro Project Authors (https://github.com/m4rc1e/mavenproFont), with Reserved Font Name "Maven Pro".
+source:       https://github.com/google/fonts/tree/main/ofl/mavenpro
+license:      OFL-1.1
+license-file: assets/text-fonts/mavenpro/OFL.txt
+added:        2026-12-30 by Claude (agent) for Yelu Visuals
+notes:        Unmodified, copied from YeluStudio's font library; shipped beside the program and read at run time (crates/text/src/library.rs).

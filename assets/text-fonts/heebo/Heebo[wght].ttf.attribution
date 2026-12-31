@@ -1,0 +1,8 @@
+asset:        Heebo[wght].ttf
+title:        Heebo (variable, weight 100 900, normal)
+author:       Copyright 2014 The Heebo Project Authors (https://github.com/OdedEzer/heebo)
+source:       https://github.com/google/fonts/tree/main/ofl/heebo
+license:      OFL-1.1
+license-file: assets/text-fonts/heebo/OFL.txt
+added:        2026-12-30 by Claude (agent) for Yelu Visuals
+notes:        Unmodified, copied from YeluStudio's font library; shipped beside the program and read at run time (crates/text/src/library.rs).
