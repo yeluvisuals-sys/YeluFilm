@@ -410,6 +410,33 @@
   }
  },
  {
+  "id": "animcaptions",
+  "action": "captions.animate.highlight",
+  "youtube": {
+   "nl": "bewegende ondertitels tiktok stijl maken",
+   "en": "animated word by word captions tiktok style tutorial"
+  },
+  "keywords": "bewegende ondertitels woord voor woord oplichten karaoke tiktok animatie animated captions word by word highlight karaoke",
+  "nl": {
+   "title": "Bewegende ondertitels maken",
+   "steps": [
+    "Laat eerst de spraak uitschrijven in {panel:Text}.",
+    "Kies {cmd:captions.animate.highlight}. Het woord dat gezegd wordt, krijgt dan een kleur. Heb je nog geen ondertitels? Dan maakt YeluFilm ze meteen.",
+    "Andere stijlen zijn {cmd:captions.animate.box}, {cmd:captions.animate.pop} en {cmd:captions.animate.reveal}.",
+    "De kleur, de grootte en het lettertype kies je bij de ondertitels in {panel:Text}."
+   ]
+  },
+  "en": {
+   "title": "Make animated captions",
+   "steps": [
+    "First let YeluFilm write out the speech in {panel:Text}.",
+    "Choose {cmd:captions.animate.highlight}. The word being spoken then gets a colour. No captions yet? YeluFilm makes them right away.",
+    "Other looks are {cmd:captions.animate.box}, {cmd:captions.animate.pop} and {cmd:captions.animate.reveal}.",
+    "Choose the colour, size and font with the captions in {panel:Text}."
+   ]
+  }
+ },
+ {
   "id": "textedit",
   "action": "window.panel.Text",
   "youtube": {
@@ -795,26 +822,59 @@
   }
  },
  {
+  "id": "beat",
+  "action": "clip.beat.cutEvery2",
+  "youtube": {
+   "nl": "knippen op de beat van de muziek video montage",
+   "en": "cut video to the beat of the music tutorial"
+  },
+  "keywords": "beat maat ritme muziek knippen monteren op de beat tempo beat sync rhythm music cut to the beat",
+  "nl": {
+   "title": "Knippen op de beat van de muziek",
+   "steps": [
+    "Zet je muziek op een geluidsspoor en je videoclips erboven op één videospoor, achter elkaar.",
+    "Selecteer de muziek en de clips.",
+    "Kies {cmd:clip.beat.cutEvery2}. Elke clip wordt dan zo ingekort dat de volgende op een beat begint.",
+    "Wil je rustiger knippen? Kies {cmd:clip.beat.cutEvery4}.",
+    "Liever zelf knippen? {cmd:clip.beat.mark} zet alleen een markering op elke beat."
+   ]
+  },
+  "en": {
+   "title": "Cut to the beat of the music",
+   "steps": [
+    "Put your music on an audio track and your video clips above it on one video track, one after the other.",
+    "Select the music and the clips.",
+    "Choose {cmd:clip.beat.cutEvery2}. Each clip is then shortened so that the next one starts on a beat.",
+    "Want calmer cuts? Choose {cmd:clip.beat.cutEvery4}.",
+    "Rather cut yourself? {cmd:clip.beat.mark} only puts a marker on every beat."
+   ]
+  }
+ },
+ {
   "id": "vertical",
-  "action": "window.workspace.vertical",
+  "action": "sequence.format.tiktok",
   "youtube": {
    "nl": "verticale video maken reels tiktok shorts bewerken",
    "en": "edit vertical video reels shorts tiktok"
   },
-  "keywords": "verticaal staand reels tiktok shorts instagram formaat 9:16 vierkant vertical portrait aspect ratio square",
+  "keywords": "verticaal staand reels tiktok shorts instagram formaat 9:16 vierkant vertical portrait aspect ratio square youtube post kopie knippen hulplijnen knoppen format resize guides buttons",
   "nl": {
    "title": "Een staande video maken voor Reels, TikTok of Shorts",
    "steps": [
-    "Kies {cmd:sequence.settings} en zet het beeldformaat op 1080 bij 1920.",
-    "Zoek {t:Auto Reframe} in {panel:Effects} en sleep het op je clips, zodat het onderwerp in beeld blijft.",
+    "Klik onder het beeld in {panel:Program} op de knop met het formaat, bijvoorbeeld 16:9, en kies waar je video heen gaat: TikTok, Reels, Shorts, Instagram of YouTube.",
+    "YeluFilm maakt een kopie van je montage in dat formaat en houdt je onderwerp in beeld. Je eerste montage blijft zoals ze was.",
+    "De donkere randen tonen waar de knoppen en tekst van de app ongeveer komen. Zet je eigen tekst daarbinnen. De randen komen niet in je video.",
+    "Wil je ze niet zien? Kies {cmd:view.appGuides.off}.",
     "De werkruimte {cmd:window.workspace.vertical} geeft je een groot staand voorbeeld."
    ]
   },
   "en": {
    "title": "Make a vertical video for Reels, TikTok or Shorts",
    "steps": [
-    "Choose {cmd:sequence.settings} and set the frame size to 1080 by 1920.",
-    "Find {t:Auto Reframe} in {panel:Effects} and drag it onto your clips, so the subject stays in the picture.",
+    "Below the picture in {panel:Program}, click the button with the shape, such as 16:9, and choose where your video goes: TikTok, Reels, Shorts, Instagram or YouTube.",
+    "YeluFilm makes a copy of your sequence in that shape and keeps your subject in the picture. Your first sequence stays as it was.",
+    "The dark edges show roughly where the app's buttons and words will be. Keep your own text inside them. The edges are not in your video.",
+    "Don't want to see them? Choose {cmd:view.appGuides.off}.",
     "The workspace {cmd:window.workspace.vertical} gives you a large vertical preview."
    ]
   }

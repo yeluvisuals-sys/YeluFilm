@@ -13,7 +13,7 @@ use craft::ui::list::{LeadAlign, LeadColumn, List, ListRow, RowEvent};
 use craft::ui::pickers::Select;
 use craft::ui::style::SurfaceKind;
 use craft::ui::text::{FieldLook, TextField};
-use filmcraft_project::{CaptionAlign, CaptionAnchor, CaptionFormat};
+use filmcraft_project::{CaptionAlign, CaptionAnchor, CaptionAnimation, CaptionFormat};
 
 /// Shows the track font picker and returns a committed family.
 pub(super) fn font_picker(ui: &mut egui::Ui, font: &str) -> Option<String> {
@@ -321,6 +321,16 @@ fn style_menu(ui: &mut egui::Ui, tr: &filmcraft_project::CaptionTrack, menu: &St
     let track = tr.id.0;
     let opener = Button::new(tl!("Style")).tooltip(tl!("Caption style actions and presets")).automation_key("text.captions.style.menu").show(ui);
     Menu::new(tl!("Caption style actions and presets")).opened_by(&opener.response, Trigger::Click).show(ui, |ui, _| {
+        for animation in CaptionAnimation::ALL.into_iter().filter(|a| *a != CaptionAnimation::None) {
+            let id = animation.id();
+            let command = format!("captions.animate.{id}");
+            let Some(spec) = filmcraft_engine::commands::find(&command) else { continue };
+            let row = MenuItem::new(crate::i18n::t(spec.label)).check(tr.style.animation == animation);
+            if row.automation_key(format!("text.captions.style.animate.{id}")).show(ui).ran {
+                actions.push((command, json!({"track": track})));
+            }
+        }
+        craft::ui::display::Divider::horizontal().show(ui);
         if MenuItem::new(tl!("Copy Track Style")).automation_key("text.captions.style.copy").show(ui).ran {
             actions.push(("captions.copyStyle".into(), json!({"track": track})));
         }
@@ -400,6 +410,7 @@ fn style_strip(ui: &mut egui::Ui, tr: &filmcraft_project::CaptionTrack, menu: &S
             }
         }
         outline_controls(ui, tr, actions);
+        animation_controls(ui, tr, actions);
         // Production's strip: a caption before each group, its segments by their letters, the full word as each
         // segment's hover text and description.
         let aligns = [
@@ -441,6 +452,41 @@ fn style_strip(ui: &mut egui::Ui, tr: &filmcraft_project::CaptionTrack, menu: &S
             }
         }
     });
+}
+
+/// How the words move as they are spoken, and the colour of the spoken word.
+fn animation_controls(ui: &mut egui::Ui, tr: &filmcraft_project::CaptionTrack, actions: &mut Vec<(String, Value)>) {
+    let st = &tr.style;
+    let track = tr.id.0;
+    let looks: Vec<Entry<CaptionAnimation>> = CaptionAnimation::ALL
+        .into_iter()
+        .map(|a| {
+            let label = match a {
+                CaptionAnimation::None => tl!("No Animation").to_string(),
+                _ => filmcraft_engine::commands::find(&format!("captions.animate.{}", a.id())).map(|c| crate::i18n::t(c.label).to_string()).unwrap_or_default(),
+            };
+            Entry::new(a, label)
+        })
+        .collect();
+    let picked = Select::new(tl!("Caption animation"), Bind::given(st.animation), &looks).automation_key("text.captions.style.animation").show(ui);
+    if let Some(animation) = picked.value() {
+        actions.push(("captions.setStyle".into(), json!({"track": track, "animation": animation.id()})));
+    }
+    if !matches!(st.animation, CaptionAnimation::Highlight | CaptionAnimation::Box | CaptionAnimation::Pop) {
+        return;
+    }
+    let [r, g, b, _] = st.highlight_color;
+    let color = craft::theme::Srgba::rgb(f32::from(r) / 255.0, f32::from(g) / 255.0, f32::from(b) / 255.0);
+    let picked = craft::color_ui::ui::ColorPopover::new(tl!("Color of the spoken word"), Bind::given(craft::color_ui::ui::PickedColor::rgb(color)))
+        .automation_key("text.captions.style.highlightColor")
+        .picker(|picker| picker.automation_key("text.captions.style.highlightColor.picker"))
+        .show(ui);
+    for event in &picked.events {
+        if let EditEvent::Commit { after, .. } | EditEvent::Set { after, .. } = event {
+            let [r, g, b, _] = after.color.to_rgba().0;
+            actions.push(("captions.setStyle".into(), json!({"track": track, "highlightColor": [r, g, b, 255]})));
+        }
+    }
 }
 
 /// The track's subtitle outline (#5479): a switch, its width and its colour. Off is an outline of 0; turning it on

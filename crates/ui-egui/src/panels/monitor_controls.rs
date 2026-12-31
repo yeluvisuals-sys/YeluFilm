@@ -201,6 +201,43 @@ fn settings(app: &mut FilmcraftApp, ui: &mut egui::Ui, which: Which) {
     });
 }
 
+/// The Format menu: the sequence for a platform, and that platform's guides over the picture.
+fn format(app: &mut FilmcraftApp, ui: &mut egui::Ui) {
+    use filmcraft_engine::social::{PLATFORMS, current};
+    let size = current(&app.session).map(|(_, size)| size);
+    let shape = size.map(|(w, h)| crate::panels::sequence_settings::aspect(w, h));
+    let button = craft::ui::buttons::Button::new(shape.unwrap_or_else(|| tl!("Format").to_string()))
+        .tooltip(tl!("Make this video for TikTok, Instagram or YouTube"))
+        .automation_key("program.format")
+        .show(ui);
+    Menu::new(tl!("Format")).opened_by(&button.response, Trigger::Click).show(ui, |ui, _| {
+        for platform in &PLATFORMS {
+            let command = format!("sequence.format.{}", platform.id);
+            let Some(spec) = filmcraft_engine::commands::find(&command) else { continue };
+            let on = size == Some(platform.size) && (platform.covered.is_none() || app.ui.program.app_guides == platform.id);
+            if MenuItem::new(crate::i18n::t(spec.label)).check(on).automation_key(format!("program.format.{}", platform.id)).show(ui).ran {
+                if let Err(error) = crate::menus::invoke(app, ui.ctx(), &command, json!({})) {
+                    app.ui.status = error;
+                }
+            }
+        }
+        Divider::horizontal().show(ui);
+        app_guides(app, ui, "program.format.guides");
+    });
+}
+
+/// The App Guides rows, keyed under `head`.
+fn app_guides(app: &mut FilmcraftApp, ui: &mut egui::Ui, head: &str) {
+    Menu::submenu_row_keyed(ui, tl!("App Guides"), head.to_owned(), true, None, |ui, _| {
+        for (id, label) in [("off", tl!("Off")), ("tiktok", "TikTok"), ("reels", "Instagram Reels"), ("shorts", "YouTube Shorts")] {
+            let on = if id == "off" { app.ui.program.app_guides.is_empty() } else { app.ui.program.app_guides == id };
+            if MenuItem::new(label).check(on).automation_key(format!("{head}.{id}")).show(ui).ran {
+                dispatch(app, ui.ctx(), Which::Program, &format!("appGuides.{id}"));
+            }
+        }
+    });
+}
+
 fn choices(app: &mut FilmcraftApp, ui: &mut egui::Ui, which: Which, source_drag: bool) {
     let prefix = monitor_view::prefix(which);
     let rt = &app.ui.monitors[which as usize].view;
@@ -223,6 +260,9 @@ fn choices(app: &mut FilmcraftApp, ui: &mut egui::Ui, which: Which, source_drag:
     }
     if source_drag {
         super::source_drag::buttons(app, ui);
+    }
+    if which == Which::Program {
+        format(app, ui);
     }
     let view = monitor_view::view(app, which);
     let resolution = view.res;
