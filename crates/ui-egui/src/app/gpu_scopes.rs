@@ -1,5 +1,5 @@
 use std::collections::HashMap;
-use std::sync::{OnceLock, atomic::Ordering};
+use std::sync::{Arc, Mutex, OnceLock, PoisonError, atomic::Ordering};
 
 use craft_scopes::gpu::{GpuScopes, Sampling, ScopeSettings, ScopeTexture, SignalTexture};
 use eframe::wgpu;
@@ -35,9 +35,50 @@ struct ImageSlot {
 
 #[derive(Default)]
 pub(crate) struct LiveScopes {
-    pipeline: OnceLock<Option<GpuScopes>>,
+    /// Filled by the thread that builds the pipelines; `None` inside when this GPU can't plot scopes.
+    pipeline: Arc<OnceLock<Option<Mutex<GpuScopes>>>>,
+    /// Set once the pipelines were asked for.
+    asked: OnceLock<()>,
     images: HashMap<String, ImageSlot>,
     signals: HashMap<String, SignalSlot>,
+}
+
+/// Whether the GPU plots the scopes.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub(crate) enum GpuScopesState {
+    Unsupported,
+    /// The driver is still compiling them.
+    Preparing,
+    Ready,
+}
+
+impl LiveScopes {
+    /// Builds the pipelines once, on a thread of their own. DirectX 12's shader compiler takes seconds over them, and
+    /// the window stood still for that long when the Color workspace first opened.
+    fn prepare(&self, rs: &eframe::egui_wgpu::RenderState) {
+        if self.asked.set(()).is_err() {
+            return;
+        }
+        let caps = rs.adapter.get_downlevel_capabilities();
+        let format = rs.adapter.get_texture_format_features(craft_scopes::gpu::OUTPUT_FORMAT);
+        let able = caps.flags.contains(wgpu::DownlevelFlags::COMPUTE_SHADERS) && format.allowed_usages.contains(wgpu::TextureUsages::STORAGE_BINDING);
+        let (cell, device) = (Arc::clone(&self.pipeline), rs.device.clone());
+        let build = move || {
+            let made = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| able.then(|| GpuScopes::new(&device)).flatten()));
+            if made.is_err() {
+                log::error!("scopes: building the GPU pipelines panicked");
+            }
+            // set only here, and only once
+            let _ = cell.set(made.ok().flatten().map(Mutex::new));
+        };
+        #[cfg(target_arch = "wasm32")]
+        build();
+        #[cfg(not(target_arch = "wasm32"))]
+        if let Err(e) = std::thread::Builder::new().name("filmcraft-scope-shaders".into()).spawn(build) {
+            log::error!("scopes: no thread to build the GPU pipelines ({e})");
+            let _ = self.pipeline.set(None);
+        }
+    }
 }
 
 impl Drop for GpuState {
@@ -73,27 +114,22 @@ impl FilmcraftApp {
         Some((epoch, key))
     }
 
-    pub(crate) fn supports_gpu_scopes(&self) -> bool {
-        if crate::panels::menu_commands::software_renderer(self) {
-            return false;
+    /// Whether the GPU plots the scopes; the first question starts building what it needs.
+    pub(crate) fn gpu_scopes_state(&self) -> GpuScopesState {
+        let Some(gpu) = &self.gpu else { return GpuScopesState::Unsupported };
+        if crate::panels::menu_commands::software_renderer(self) || gpu.broken.load(Ordering::Relaxed) {
+            return GpuScopesState::Unsupported;
         }
-        self.gpu.as_ref().is_some_and(|gpu| {
-            !gpu.broken.load(Ordering::Relaxed)
-                && gpu
-                    .scopes
-                    .pipeline
-                    .get_or_init(|| {
-                        let rs = &gpu.render_state;
-                        let caps = rs.adapter.get_downlevel_capabilities();
-                        let format = rs.adapter.get_texture_format_features(craft_scopes::gpu::OUTPUT_FORMAT);
-                        if !caps.flags.contains(wgpu::DownlevelFlags::COMPUTE_SHADERS) || !format.allowed_usages.contains(wgpu::TextureUsages::STORAGE_BINDING)
-                        {
-                            return None;
-                        }
-                        GpuScopes::new(&rs.device)
-                    })
-                    .is_some()
-        })
+        gpu.scopes.prepare(&gpu.render_state);
+        match gpu.scopes.pipeline.get() {
+            None => GpuScopesState::Preparing,
+            Some(None) => GpuScopesState::Unsupported,
+            Some(Some(_)) => GpuScopesState::Ready,
+        }
+    }
+
+    pub(crate) fn supports_gpu_scopes(&self) -> bool {
+        self.gpu_scopes_state() == GpuScopesState::Ready
     }
 
     /// The Program texture is reused by the compositor. A reference at another time, a
@@ -216,7 +252,7 @@ impl FilmcraftApp {
         if image.rendered == Some(cache_key) {
             return image.registered.as_ref().map(|r| r.0);
         }
-        let pipeline = gpu.scopes.pipeline.get_mut()?.as_mut()?;
+        let mut pipeline = gpu.scopes.pipeline.get()?.as_ref()?.lock().unwrap_or_else(PoisonError::into_inner);
         if !pipeline.render(&state.device, &state.queue, source, size, settings, &mut image.output) || gpu.broken.load(Ordering::Relaxed) {
             return None;
         }
