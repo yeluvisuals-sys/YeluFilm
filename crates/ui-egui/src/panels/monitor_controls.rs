@@ -215,10 +215,9 @@ fn format(app: &mut FilmcraftApp, ui: &mut egui::Ui) {
             let command = format!("sequence.format.{}", platform.id);
             let Some(spec) = filmcraft_engine::commands::find(&command) else { continue };
             let on = size == Some(platform.size) && (platform.covered.is_none() || app.ui.program.app_guides == platform.id);
-            if MenuItem::new(crate::i18n::t(spec.label)).check(on).automation_key(format!("program.format.{}", platform.id)).show(ui).ran {
-                if let Err(error) = crate::menus::invoke(app, ui.ctx(), &command, json!({})) {
-                    app.ui.status = error;
-                }
+            let picked = MenuItem::new(crate::i18n::t(spec.label)).check(on).automation_key(format!("program.format.{}", platform.id)).show(ui).ran;
+            if picked && let Err(error) = crate::menus::invoke(app, ui.ctx(), &command, json!({})) {
+                app.ui.status = error;
             }
         }
         Divider::horizontal().show(ui);

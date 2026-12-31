@@ -330,6 +330,10 @@ fn style_menu(ui: &mut egui::Ui, tr: &filmcraft_project::CaptionTrack, menu: &St
                 actions.push((command, json!({"track": track})));
             }
         }
+        let still = MenuItem::new(tl!("No Animation")).check(tr.style.animation == CaptionAnimation::None);
+        if still.automation_key("text.captions.style.animate.none").show(ui).ran {
+            actions.push(("captions.setStyle".into(), json!({"track": track, "animation": "none"})));
+        }
         craft::ui::display::Divider::horizontal().show(ui);
         if MenuItem::new(tl!("Copy Track Style")).automation_key("text.captions.style.copy").show(ui).ran {
             actions.push(("captions.copyStyle".into(), json!({"track": track})));
@@ -410,7 +414,7 @@ fn style_strip(ui: &mut egui::Ui, tr: &filmcraft_project::CaptionTrack, menu: &S
             }
         }
         outline_controls(ui, tr, actions);
-        animation_controls(ui, tr, actions);
+        spoken_color(ui, tr, actions);
         // Production's strip: a caption before each group, its segments by their letters, the full word as each
         // segment's hover text and description.
         let aligns = [
@@ -454,24 +458,10 @@ fn style_strip(ui: &mut egui::Ui, tr: &filmcraft_project::CaptionTrack, menu: &S
     });
 }
 
-/// How the words move as they are spoken, and the colour of the spoken word.
-fn animation_controls(ui: &mut egui::Ui, tr: &filmcraft_project::CaptionTrack, actions: &mut Vec<(String, Value)>) {
+/// The colour of the spoken word, while the captions show it.
+fn spoken_color(ui: &mut egui::Ui, tr: &filmcraft_project::CaptionTrack, actions: &mut Vec<(String, Value)>) {
     let st = &tr.style;
     let track = tr.id.0;
-    let looks: Vec<Entry<CaptionAnimation>> = CaptionAnimation::ALL
-        .into_iter()
-        .map(|a| {
-            let label = match a {
-                CaptionAnimation::None => tl!("No Animation").to_string(),
-                _ => filmcraft_engine::commands::find(&format!("captions.animate.{}", a.id())).map(|c| crate::i18n::t(c.label).to_string()).unwrap_or_default(),
-            };
-            Entry::new(a, label)
-        })
-        .collect();
-    let picked = Select::new(tl!("Caption animation"), Bind::given(st.animation), &looks).automation_key("text.captions.style.animation").show(ui);
-    if let Some(animation) = picked.value() {
-        actions.push(("captions.setStyle".into(), json!({"track": track, "animation": animation.id()})));
-    }
     if !matches!(st.animation, CaptionAnimation::Highlight | CaptionAnimation::Box | CaptionAnimation::Pop) {
         return;
     }

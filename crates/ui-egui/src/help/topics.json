@@ -443,14 +443,14 @@
    "nl": "bewegende ondertitels tiktok stijl maken",
    "en": "animated word by word captions tiktok style tutorial"
   },
-  "keywords": "bewegende ondertitels woord voor woord oplichten karaoke tiktok animatie animated captions word by word highlight karaoke",
+  "keywords": "bewegende ondertitels woord voor woord oplichten karaoke animatie animated captions word by word highlight karaoke",
   "nl": {
    "title": "Bewegende ondertitels maken",
    "steps": [
     "Laat eerst de spraak uitschrijven in {panel:Text}.",
     "Kies {cmd:captions.animate.highlight}. Het woord dat gezegd wordt, krijgt dan een kleur. Heb je nog geen ondertitels? Dan maakt YeluFilm ze meteen.",
     "Andere stijlen zijn {cmd:captions.animate.box}, {cmd:captions.animate.pop} en {cmd:captions.animate.reveal}.",
-    "De kleur, de grootte en het lettertype kies je bij de ondertitels in {panel:Text}."
+    "Stijl, kleur, grootte en lettertype wissel je bij de ondertitels in {panel:Text}."
    ]
   },
   "en": {
@@ -459,7 +459,7 @@
     "First let YeluFilm write out the speech in {panel:Text}.",
     "Choose {cmd:captions.animate.highlight}. The word being spoken then gets a colour. No captions yet? YeluFilm makes them right away.",
     "Other looks are {cmd:captions.animate.box}, {cmd:captions.animate.pop} and {cmd:captions.animate.reveal}.",
-    "Choose the colour, size and font with the captions in {panel:Text}."
+    "Change the look, colour, size and font with the captions in {panel:Text}."
    ]
   }
  },

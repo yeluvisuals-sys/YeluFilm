@@ -114,8 +114,8 @@ fn vtt_overrides(settings: &str) -> (Option<f32>, Option<CaptionAlign>) {
 
 /// How long a spoken word takes to spring up (seconds), its size on the way and once there.
 const POP_SECONDS: f64 = 0.16;
-const POP_PEAK: f32 = 1.24;
-const POP_SIZE: f32 = 1.14;
+const POP_PEAK: f32 = 1.2;
+const POP_SIZE: f32 = 1.08;
 
 /// The size of a word [`CaptionAnimation::Pop`] speaks, `seconds` after it started: up past its
 /// size and back to it.
@@ -281,7 +281,8 @@ fn render_spoken(c: &Caption, style: &CaptionStyle, w: usize, h: usize, spoken: 
                     continue;
                 }
                 let k = if now && spoken.animation == CaptionAnimation::Pop { pop_size(spoken.seconds) } else { 1.0 };
-                let mut x = xs[i] + filmcraft_text::measure(&line[..byte], &ts);
+                // up to the end of the word: a space at the end of a line has no width
+                let mut x = xs[i] + filmcraft_text::measure(&line[..byte + word.len()], &ts) - filmcraft_text::measure(word, &ts);
                 let mut y = baseline.round();
                 if now && !plate.is_empty() {
                     let pad = px * 0.14;
@@ -833,5 +834,10 @@ mod tests {
         let (start, all) = (columns(&shot(CaptionAnimation::Reveal, 10), false).unwrap(), columns(&shot(CaptionAnimation::Reveal, 90), false).unwrap());
         assert!(start.0 == all.0 && start.1 < all.1, "{start:?} {all:?}");
         assert_eq!(columns(&shot(CaptionAnimation::None, 10), true), None);
+        // the words stand where they stand in a still caption, spaces and all
+        let ink = |o: &Overlay| o.px.chunks(4).map(|p| p[3]).collect::<Vec<_>>();
+        let (still, moving) = (ink(&shot(CaptionAnimation::None, 50)), ink(&shot(CaptionAnimation::Highlight, 50)));
+        let off: f32 = still.iter().zip(&moving).map(|(a, b)| (a - b).abs()).sum();
+        assert!(off < 0.1 * still.iter().sum::<f32>(), "{off}");
     }
 }
