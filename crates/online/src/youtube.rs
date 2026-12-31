@@ -527,12 +527,7 @@ fn access(service: &Service, account: &Account) -> Result<String, Failure> {
     let (Some(registration), Some(refresh)) = (&account.registration, &account.refresh_token) else { return Err(Failure::SignedOut) };
     let answer = token(
         service,
-        &[
-            ("client_id", &registration.client_id),
-            ("client_secret", &registration.client_secret),
-            ("refresh_token", refresh),
-            ("grant_type", "refresh_token"),
-        ],
+        &[("client_id", &registration.client_id), ("client_secret", &registration.client_secret), ("refresh_token", refresh), ("grant_type", "refresh_token")],
     )?;
     answer["access_token"].as_str().map(str::to_string).ok_or(Failure::SignedOut)
 }
@@ -606,17 +601,16 @@ mod tests {
         let details: Value = serde_json::from_slice(&requests[1].body).unwrap();
         assert_eq!(details["status"]["privacyStatus"], "private");
         assert_eq!(details["snippet"]["title"], "Mijn ‹film›");
-        let parts: Vec<(&[u8], bool)> = requests[2..].iter().zip(["0-3/10", "4-7/10", "*/10", "6-9/10"]).map(|(r, range)| (&r.body[..], r.head.contains(range))).collect();
+        let parts: Vec<(&[u8], bool)> =
+            requests[2..].iter().zip(["0-3/10", "4-7/10", "*/10", "6-9/10"]).map(|(r, range)| (&r.body[..], r.head.contains(range))).collect();
         assert_eq!(parts, [(&b"0123"[..], true), (b"4567", true), (b"", true), (b"6789", true)]);
     }
 
     #[test]
     fn what_youtube_refuses_is_told_apart() {
-        for (status, reason, want) in [
-            (401, "youtubeSignupRequired", Failure::NoChannel),
-            (403, "accessNotConfigured", Failure::ServiceOff),
-            (403, "quotaExceeded", Failure::Busy),
-        ] {
+        for (status, reason, want) in
+            [(401, "youtubeSignupRequired", Failure::NoChannel), (403, "accessNotConfigured", Failure::ServiceOff), (403, "quotaExceeded", Failure::Busy)]
+        {
             let server = Server::start(vec![token_reply(), (status, vec![], format!(r#"{{"error":{{"message":"no","errors":[{{"reason":"{reason}"}}]}}}}"#))]);
             assert_eq!(try_upload(&server, b"film"), Err(want));
         }

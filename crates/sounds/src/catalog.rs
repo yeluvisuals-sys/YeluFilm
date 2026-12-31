@@ -69,13 +69,18 @@ const fn tune(style: Style, bpm: f32, (key, minor): (i32, bool), chords: &'stati
 }
 
 /// The groups in the order they are shown.
-pub const GROUPS: [&str; 11] =
-    ["Calm", "Happy", "Energetic", "Exciting", "Cool", "Moving", "Transitions", "Hits", "Screen and text", "Nature and mood", "Fun"];
+pub const GROUPS: [&str; 11] = ["Calm", "Happy", "Energetic", "Exciting", "Cool", "Moving", "Transitions", "Hits", "Screen and text", "Nature and mood", "Fun"];
 
 /// Every sound, music first.
 pub const SOUNDS: &[Sound] = &[
     music("morning-light", "Morning Light", "Calm", "piano soft zacht rustig ochtend", tune(Style::Piano, 72.0, (60, false), &[0, 4, 5, 3], 3)),
-    music("still-water", "Still Water", "Calm", "ambient relax yoga meditation meditatie natuur", tune(Style::Ambient, 60.0, (57, false), &[0, 0, 3, 3, 5, 5, 3, 3], 8)),
+    music(
+        "still-water",
+        "Still Water",
+        "Calm",
+        "ambient relax yoga meditation meditatie natuur",
+        tune(Style::Ambient, 60.0, (57, false), &[0, 0, 3, 3, 5, 5, 3, 3], 8),
+    ),
     music("night-sky", "Night Sky", "Calm", "ambient space ruimte nacht sterren", tune(Style::Ambient, 56.0, (62, true), &[0, 0, 5, 5, 2, 2, 6, 6], 21)),
     music("rainy-window", "Rainy Window", "Calm", "lofi chill study studeren koffie regen", tune(Style::Lofi, 76.0, (60, false), &[3, 2, 1, 0], 5)),
     music("late-coffee", "Late Coffee", "Calm", "lofi jazz chill avond koffie", tune(Style::Lofi, 82.0, (65, false), &[1, 4, 0, 5], 14)),

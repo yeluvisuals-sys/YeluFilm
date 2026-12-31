@@ -46,7 +46,6 @@ pub mod media_watch;
 pub mod mixer;
 pub mod multicam;
 pub mod narration;
-pub mod sound_library;
 mod palette;
 pub mod panels;
 pub mod paste_media;
@@ -73,6 +72,7 @@ pub mod settings;
 pub mod shortcut_presets;
 pub mod shortcuts;
 pub mod slip;
+pub mod sound_library;
 pub mod source_monitor;
 pub mod speech_models;
 pub mod stabilizer;
@@ -1966,8 +1966,6 @@ mod named_targets_tests;
 #[cfg(test)]
 mod narration_tests;
 #[cfg(test)]
-mod sound_library_tests;
-#[cfg(test)]
 mod nest_editing_tests;
 #[cfg(test)]
 mod nest_fidelity_tests;
@@ -2021,6 +2019,8 @@ mod settings_tests;
 mod shortcuts_tests;
 #[cfg(test)]
 mod slip_tests;
+#[cfg(test)]
+mod sound_library_tests;
 #[cfg(test)]
 mod split_edit_ripple_trim_tests;
 #[cfg(test)]

@@ -13,6 +13,8 @@ stijl, maar is een eigen programma met een eigen repository.
 
 - **Pagina's onderaan**: Importeren, Assemblage, Montage, Effecten, Kleur, Audio en Exporteren.
 - **Montage**: bron- en programmamonitor, meerdere sporen, alle trimgereedschappen, multicam, titels en ondertitels.
+- **Muziek en geluiden**: 24 eigen muziekstukken die zo lang worden als je video en 48 geluidseffecten, vrij te gebruiken, plus zoeken naar vrije muziek van anderen.
+- **YouTube**: exporteren en meteen de uploadpagina openen, of rechtstreeks uploaden na een eenmalige aanmelding bij Google.
 - **Kleur**: eenvoudige nodes achter elkaar, kleurwielen, curven, scopes, log naar Rec. 709 door je camera te kiezen,
   en je eigen LUT's bewaren (sleep een `.cube` in het venster of maak er een van je kleuren).
 - **Tekst**: 491 lettertypefamilies en 84 tekststijlen (chroom, goud, neon, 3D, papier, glitch en meer) uit YeluStudio.

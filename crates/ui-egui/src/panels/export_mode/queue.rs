@@ -26,7 +26,7 @@ pub(super) fn queue_column(app: &mut FilmcraftApp, ui: &mut egui::Ui) {
         .select(SelectMode::Single)
         .selection(Bind::bound(&mut selected))
         .automation_key("export.destination")
-        .show_items(ui, &Destination, &mut |_, key| match key {
+        .show_items(ui, &Destination, &mut |_, item| match item.key {
             0 => ListRow::new(tl!("Media File")).automation_key("export.destination.mediaFile"),
             _ => ListRow::new(tl!("YouTube")).automation_key("export.destination.youtube"),
         });

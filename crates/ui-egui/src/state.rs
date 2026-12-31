@@ -958,6 +958,7 @@ impl Default for UiState {
             keyframe_selection: Vec::new(),
             essential_sound_tab: "Edit".into(),
             tts: Default::default(),
+            sounds: Default::default(),
             help: Default::default(),
             export: Default::default(),
             text_tab: captions_tab(),

@@ -65,10 +65,7 @@ impl Progress {
 }
 
 /// Runs `job` on a thread of its own. Its answer arrives on the receiver, and `wake` runs after it was sent.
-pub fn run<T: Send + 'static>(
-    job: impl FnOnce() -> Result<T, Failure> + Send + 'static,
-    wake: impl FnOnce() + Send + 'static,
-) -> Receiver<Result<T, Failure>> {
+pub fn run<T: Send + 'static>(job: impl FnOnce() -> Result<T, Failure> + Send + 'static, wake: impl FnOnce() + Send + 'static) -> Receiver<Result<T, Failure>> {
     let (tx, rx) = channel();
     let thread_tx = tx.clone();
     let spawned = std::thread::Builder::new().name("yelufilm-online".into()).spawn(move || {

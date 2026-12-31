@@ -75,12 +75,12 @@ fn list(_: &mut Session, p: &Value) -> Result<Value> {
     Ok(json!({"sounds": found, "seconds": {"min": sounds::MIN_SECONDS, "max": sounds::MAX_SECONDS, "default": sounds::DEFAULT_SECONDS}}))
 }
 
-/// The sound and the music length a command asks for.
+/// The sound and the music length a command asks for (`length`: `seconds` is a place on the timeline in every command).
 fn wanted(cmd: &str, p: &Value) -> Result<(&'static Sound, f64)> {
     let id = str_p(p, "id").ok_or_else(|| bad(cmd, "`id` is required"))?;
     let sound = sounds::find(id).ok_or_else(|| bad(cmd, format!("unknown sound `{id}` (see sounds.list)")))?;
-    let seconds = match p.get("seconds").filter(|v| !v.is_null()) {
-        Some(v) => v.as_f64().filter(|v| v.is_finite()).ok_or_else(|| bad(cmd, "`seconds` must be a number"))?,
+    let seconds = match p.get("length").filter(|v| !v.is_null()) {
+        Some(v) => v.as_f64().filter(|v| v.is_finite()).ok_or_else(|| bad(cmd, "`length` must be a number of seconds"))?,
         None => f64::from(sounds::DEFAULT_SECONDS),
     };
     Ok((sound, seconds.clamp(f64::from(sounds::MIN_SECONDS), f64::from(sounds::MAX_SECONDS))))
@@ -153,7 +153,8 @@ fn add(s: &mut Session, p: &Value) -> Result<Value> {
                 if !cfg!(target_arch = "wasm32") {
                     std::fs::create_dir_all(&dir).map_err(|e| EngineError::Other(format!("{dir}: {e}")))?;
                 }
-                let bytes = filmcraft_export::write_wav(&audio.interleaved(), 2, sounds::RATE, filmcraft_export::SampleFormat::Int16).map_err(EngineError::Other)?;
+                let bytes =
+                    filmcraft_export::write_wav(&audio.interleaved(), 2, sounds::RATE, filmcraft_export::SampleFormat::Int16).map_err(EngineError::Other)?;
                 s.services.write_file(&path, &bytes).map_err(|e| EngineError::Other(format!("{path}: {e}")))?;
                 let item = crate::commands::import_bytes(s, &path, bytes.into(), None)?;
                 note(s, item, &[(SOUND, Some(made.as_str()))])?;
@@ -297,9 +298,9 @@ fn spec(
 pub fn commands() -> Vec<CommandSpec> {
     vec![
         spec("sounds.list", "List Music and Sounds", r#"{"query":str?,"kind":"music|effect"?}"#, always, list),
-        spec("sounds.render", "Make Sound", r#"{"id":str,"seconds":f64?,"wait":bool?}"#, always, render),
-        spec("sounds.preview", "Listen to Sound", r#"{"id":str,"seconds":f64?}"#, always, preview),
-        spec("sounds.add", "Add Sound", r#"{"id":str,"seconds":f64?,"name":str?,"time":ticks?,"track":"A1"|id?,"fit":bool?,"dir":str?}"#, has_seq, add),
+        spec("sounds.render", "Make Sound", r#"{"id":str,"length":f64?,"wait":bool?}"#, always, render),
+        spec("sounds.preview", "Listen to Sound", r#"{"id":str,"length":f64?}"#, always, preview),
+        spec("sounds.add", "Add Sound", r#"{"id":str,"length":f64?,"name":str?,"time":ticks?,"track":"A1"|id?,"fit":bool?,"dir":str?}"#, has_seq, add),
         spec(
             "sounds.addFile",
             "Add Music File",

@@ -92,8 +92,11 @@ pub(crate) fn pad(mix: &mut Mix, at: f32, notes: &[f32], length: f32, voicing: V
         let f = pitch(*note);
         for (side, pan) in [(0, -0.75), (1, 0.75)] {
             let seed = (index * 2 + side) as f32;
-            let mut saws: Vec<(Saw, f32)> =
-                [-0.0045, 0.0007, 0.0052].iter().enumerate().map(|(i, d)| (Saw::new((seed * 0.37 + i as f32 * 0.29).fract()), 1.0 + d * (1.0 + 0.1 * seed))).collect();
+            let mut saws: Vec<(Saw, f32)> = [-0.0045, 0.0007, 0.0052]
+                .iter()
+                .enumerate()
+                .map(|(i, d)| (Saw::new((seed * 0.37 + i as f32 * 0.29).fract()), 1.0 + d * (1.0 + 0.1 * seed)))
+                .collect();
             let (mut one, mut two) = (Filter::default(), Filter::default());
             let sound = fill(seconds, |t| {
                 let sway = 1.0 + 0.0016 * sine(0.31 + 0.07 * seed, t);

@@ -29,7 +29,8 @@ impl Server {
                 let (mut stream, _) = listener.accept().unwrap();
                 let request = read(&mut stream);
                 seen.lock().unwrap().push(request);
-                let headers: String = headers.iter().map(|(k, v)| format!("{k}: {}\r\n", v.replace("{address}", &format!("http://127.0.0.1:{port}")))).collect();
+                let headers: String =
+                    headers.iter().map(|(k, v)| format!("{k}: {}\r\n", v.replace("{address}", &format!("http://127.0.0.1:{port}")))).collect();
                 let _ = write!(stream, "HTTP/1.1 {status} X\r\n{headers}content-length: {}\r\nconnection: close\r\n\r\n{body}", body.len());
             }
         });

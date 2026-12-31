@@ -2111,6 +2111,168 @@
 	Multiply	Vermenigvuldigen
 	Multitap Delay	Multitapvertraging
 	Music	Muziek
+	Add the names	De namen toevoegen
+	Add {name} at the playhead	{name} toevoegen bij de afspeelkop
+	Added on {track}	Toegevoegd op {track}
+	Adding {name}…	{name} toevoegen…
+	Alarm Clock	Wekker
+	Applause	Applaus
+	Arcade	Speelhal
+	As long as my video	Zo lang als mijn video
+	Boing	Boing
+	Bright Lights	Felle lichten
+	Buzzing Phone	Trillende telefoon
+	Calm, happy, piano…	Rustig, vrolijk, piano…
+	Campfire	Kampvuur
+	Censor Beep	Censuurpiep
+	Choose the file…	Kies het bestand…
+	City Nights	Stad bij nacht
+	Click	Klik
+	Clock	Klok
+	Coin	Muntje
+	Connected to YouTube	Verbonden met YouTube
+	Cool	Stoer
+	Countdown	Aftellen
+	Crickets	Krekels
+	Deep Boom	Diepe dreun
+	Deep Whoosh	Diepe zoef
+	Ding	Ting
+	Drum Hit	Trommelslag
+	Drum Roll	Tromgeroffel
+	Energetic	Energiek
+	Everyone	Iedereen
+	Everyone with the link	Iedereen met de link
+	Exciting	Spannend
+	Export and open YouTube	Exporteren en YouTube openen
+	Export and upload	Exporteren en uploaden
+	Export makes your video and then opens YouTube's upload page. There you choose the file and type the title.	Exporteren maakt je video en opent daarna de uploadpagina van YouTube. Daar kies je het bestand en typ je de titel.
+	Falling Tone	Dalende toon
+	Fast Whoosh	Snelle zoef
+	Fetching {name}…	{name} ophalen…
+	First Dance	Eerste dans
+	For example: happy guitar	Bijvoorbeeld: happy guitar
+	Found with Openverse	Gevonden met Openverse
+	Free, name the maker	Gratis, noem de maker
+	Free, no name needed	Gratis, naam niet nodig
+	Full Speed	Volle vaart
+	Fun	Grappig
+	Gold Chain	Gouden ketting
+	Good News	Goed nieuws
+	Google did not get your permission. Sign in again and choose Continue.	Google kreeg geen toestemming van je. Meld je opnieuw aan en kies Doorgaan.
+	Google may ask you to sign in again after a week.	Google kan vragen om je na een week opnieuw aan te melden.
+	Google's privacy policy	Privacybeleid van Google
+	Happy	Vrolijk
+	Heartbeat	Hartslag
+	Heroes	Helden
+	Hits	Klappen
+	Impact	Inslag
+	Laser	Laser
+	Late Coffee	Late koffie
+	Listen to {name}	{name} beluisteren
+	Long Glitch	Lange glitch
+	Long Riser	Lange opbouw
+	Long Whoosh	Lange zoef
+	Made for YeluFilm. You may use it in every video, also for work, and you don't have to name anyone.	Gemaakt voor YeluFilm. Je mag dit in elke video gebruiken, ook voor je werk, en je hoeft niemand te noemen.
+	Message	Berichtje
+	Metal Impact	Metalen inslag
+	More music	Meer muziek
+	Morning Light	Ochtendlicht
+	Mouse Click	Muisklik
+	Moving	Ontroerend
+	Music and Sounds	Muziek en geluiden
+	Music by others that you may use in your videos, also for work. YeluFilm looks for it with Openverse.	Muziek van anderen die je in je video's mag gebruiken, ook voor je werk. YeluFilm zoekt ze met Openverse.
+	Music:	Muziek:
+	Nature and mood	Natuur en sfeer
+	New Beginning	Nieuw begin
+	Night Drive	Nachtelijke rit
+	Night Sky	Sterrenhemel
+	No connection to YouTube. Check your internet and try again.	Geen verbinding met YouTube. Kijk je internet na en probeer het opnieuw.
+	No connection to the music library. Check your internet and try again.	Geen verbinding met de muziekbibliotheek. Kijk je internet na en probeer het opnieuw.
+	Nothing fits these words. Try another word.	Niets past bij deze woorden. Probeer een ander woord.
+	Nothing found. English words find the most, such as “happy guitar”.	Niets gevonden. Met Engelse woorden vind je het meest, zoals "happy guitar".
+	Old Letters	Oude brieven
+	Old Record	Oude plaat
+	One moment, the sound is being made…	Even geduld, het geluid wordt gemaakt…
+	Only me	Alleen ik
+	Open Google's page	Pagina van Google openen
+	Open YouTube again	YouTube opnieuw openen
+	Open on YouTube	Openen op YouTube
+	Openverse passes on what the makers say about their music. For important work, check the licence on the maker's page. YeluFilm puts the names you have to mention in the description of your YouTube video.	Openverse geeft door wat de makers over hun muziek zeggen. Kijk voor belangrijk werk de licentie na op de pagina van de maker. YeluFilm zet de namen die je moet vermelden in de beschrijving van je YouTube-video.
+	Permissions at Google	Toestemmingen bij Google
+	Pop	Plop
+	Rain	Regen
+	Rainy Window	Regen op het raam
+	Remove the connection	Verbinding verwijderen
+	Reverse Cymbal	Omgekeerd bekken
+	Rising Storm	Opkomende storm
+	Road Trip	Roadtrip
+	Screen and text	Scherm en tekst
+	Sea	Zee
+	Search for free music	Vrije muziek zoeken
+	Search sounds	Geluiden zoeken
+	Search words, with commas between them	Zoekwoorden, met komma's ertussen
+	See the maker's page	Pagina van de maker bekijken
+	Short Riser	Korte opbouw
+	Sign in to YouTube	Aanmelden bij YouTube
+	Show me every step	Toon me elke stap
+	Sign out	Afmelden
+	Slide Whistle Down	Schuiffluit omlaag
+	Slide Whistle Up	Schuiffluit omhoog
+	Slow Motion	Slow motion
+	Soft Whoosh	Zachte zoef
+	Some of your music asks you to name its maker in the description.	Bij een deel van je muziek moet je de maker noemen in de beschrijving.
+	Sound effects	Geluidseffecten
+	Step 1. Open Google's page. Make a project, turn on YouTube Data API v3 and make a client of the type Desktop app.	Stap 1. Open de pagina van Google. Maak een project, zet YouTube Data API v3 aan en maak een client van het type Desktop-app.
+	Step 2. Choose the file you downloaded there.	Stap 2. Kies het bestand dat je daar gedownload hebt.
+	Step 3. Sign in with the Google account of your channel. YeluFilm may then only upload videos.	Stap 3. Meld je aan met het Google-account van je kanaal. YeluFilm mag dan alleen video's uploaden.
+	Still Water	Stil water
+	Stop {name}	{name} stoppen
+	Summer Party	Zomerfeest
+	Sunny Walk	Zonnige wandeling
+	Swish	Zwiep
+	TV Static	Tv-ruis
+	Tape Stop	Bandje stopt
+	The Chase	De achtervolging
+	The file has no sound.	Het bestand heeft geen geluid.
+	The music library gave an error: {error}	De muziekbibliotheek gaf een fout: {error}
+	The music library is busy. Try again in a few minutes.	De muziekbibliotheek is druk bezig. Probeer het over een paar minuten opnieuw.
+	The sound could not be made: {error}	Het geluid kon niet gemaakt worden: {error}
+	The upload was stopped.	Het uploaden is gestopt.
+	This Google account has no YouTube channel yet. Make one on YouTube and try again.	Dit Google-account heeft nog geen YouTube-kanaal. Maak er een op YouTube en probeer het opnieuw.
+	This file could not be used: {error}	Dit bestand kon niet gebruikt worden: {error}
+	This is not the right file. Make a client of the type Desktop app at Google and choose the file you download there.	Dit is niet het juiste bestand. Maak bij Google een client van het type Desktop-app en kies het bestand dat je daar downloadt.
+	This video is made for children	Deze video is gemaakt voor kinderen
+	Thunder	Donder
+	Title on YouTube	Titel op YouTube
+	Trailer Brass	Trailerblazers
+	Turn on YouTube Data API v3 for your project at Google, wait a few minutes and try again.	Zet YouTube Data API v3 aan voor je project bij Google, wacht een paar minuten en probeer het opnieuw.
+	Typing	Typen
+	Upload again	Opnieuw uploaden
+	Upload without leaving YeluFilm	Uploaden zonder YeluFilm te verlaten
+	Uploading to YouTube: {percent} %	Uploaden naar YouTube: {percent} %
+	We Made It	Het is gelukt
+	Weekend	Weekend
+	Who can see it	Wie mag het zien
+	Whoosh, click, rain…	Zoef, klik, regen…
+	Wind	Wind
+	Wrong	Fout
+	YeluFilm did not get permission. You can close this page.	YeluFilm kreeg geen toestemming. Je mag deze pagina sluiten.
+	YeluFilm may upload to YouTube now. You can close this page.	YeluFilm mag nu uploaden naar YouTube. Je mag deze pagina sluiten.
+	You set this up once. It is free.	Dit stel je één keer in. Het is gratis.
+	YouTube	YouTube
+	YouTube gave an error: {error}	YouTube gaf een fout: {error}
+	YouTube takes no more uploads for now. Try again tomorrow.	YouTube neemt voorlopig geen uploads meer aan. Probeer het morgen opnieuw.
+	YouTube wants you to sign in again. Your video file is ready.	YouTube wil dat je je opnieuw aanmeldt. Je videobestand is klaar.
+	YouTube's terms	Voorwaarden van YouTube
+	Your sign-in is kept in a file in your YeluFilm data folder, never in a project. By uploading you agree to YouTube's terms.	Je aanmelding staat in een bestand in de gegevensmap van YeluFilm, nooit in een project. Door te uploaden ga je akkoord met de voorwaarden van YouTube.
+	Your video is on YouTube	Je video staat op YouTube
+	Your video is on YouTube. Everyone can see it.	Je video staat op YouTube. Iedereen kan hem zien.
+	Your video is on YouTube. Everyone with the link can see it.	Je video staat op YouTube. Iedereen met de link kan hem zien.
+	Your video is on YouTube. Only you can see it.	Je video staat op YouTube. Alleen jij kunt hem zien.
+	Your video is ready. Choose this file on YouTube's page: {path}	Je video is klaar. Kies dit bestand op de pagina van YouTube: {path}
+	Your web browser is open. Choose your account there and give YeluFilm permission to upload videos.	Je webbrowser is open. Kies daar je account en geef YeluFilm toestemming om video's te uploaden.
+	{n} seconds	{n} seconden
+	{time} min	{time} min
 	Mute input during timeline recording	Invoer dempen tijdens opnemen in tijdlijn
 	Name	Naam
 	Narrow	Smal

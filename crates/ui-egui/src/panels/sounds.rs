@@ -84,7 +84,8 @@ fn playing(app: &FilmcraftApp) -> Option<&str> {
 /// The seconds of music that reach from the playhead to the end of the video, or a minute without enough video.
 fn video_seconds(app: &FilmcraftApp) -> u32 {
     let end = app.session.active_sequence().and_then(|seq| seq.video_tracks.iter().map(filmcraft_project::Track::end).max()).unwrap_or_default();
-    let left = (end - app.session.playhead()).seconds();
+    // the last note rings for up to a second more
+    let left = (end - app.session.playhead()).seconds() - 1.0;
     if left >= f64::from(library::MIN_SECONDS) { left.min(f64::from(library::MAX_SECONDS)) as u32 } else { library::DEFAULT_SECONDS as u32 }
 }
 
@@ -122,8 +123,8 @@ pub(crate) fn poll(app: &mut FilmcraftApp, ctx: &egui::Context) {
 fn start(app: &mut FilmcraftApp, sound: &'static library::Sound, add: bool) {
     let chosen = if app.ui.sounds.length == 0 { video_seconds(app) } else { app.ui.sounds.length };
     let seconds = if add { chosen } else { chosen.min(LISTEN_SECONDS) };
-    let params = json!({"id": sound.id, "seconds": seconds, "name": t(sound.name)});
-    match app.session.execute("sounds.render", json!({"id": sound.id, "seconds": seconds})) {
+    let params = json!({"id": sound.id, "length": seconds, "name": t(sound.name), "fit": true});
+    match app.session.execute("sounds.render", json!({"id": sound.id, "length": seconds})) {
         Ok(made) => match made["job"].as_u64() {
             Some(job) => app.sounds.making = Some(Making { job, id: sound.id, params, add }),
             None => finish(app, sound.id, params, add),
@@ -164,15 +165,15 @@ fn note(ui: &mut egui::Ui, text: impl Into<craft::ui::runtime::env::Label>) {
 }
 
 /// One sound: play or stop, its name, and Add. Gives which button was pressed.
-fn sound_row(ui: &mut egui::Ui, id: &str, name: &str, about: Option<String>, plays: bool, can: (bool, bool)) -> (bool, bool) {
+fn sound_row(ui: &mut egui::Ui, id: &str, name: &str, about: Option<&str>, plays: bool, can: (bool, bool)) -> (bool, bool) {
     let mut pressed = (false, false);
     Row::new().fill_width().show(ui, |ui, _| {
         let (icon, label) = if plays { ("square", tlf!("Stop {name}", name = name)) } else { ("play_filled", tlf!("Listen to {name}", name = name)) };
         pressed.0 = IconButton::new(IconId::new(icon)).label(label).enabled(can.0 || plays).automation_key(format!("sounds.play.{id}")).show(ui).clicks > 0;
-        Stack::new().sizing(Sizing::FillWidth).gap(Gap::Hairline).show(ui, |ui, _| {
+        Stack::new().sizing(Sizing::FillWidth).gap(Gap::None).show(ui, |ui, _| {
             Text::new(name.to_string()).sizing(Sizing::FillWidth).show(ui);
             if let Some(about) = about {
-                note(ui, about);
+                note(ui, about.to_string());
             }
         });
         pressed.1 = Button::new(tl!("Add"))
@@ -229,7 +230,7 @@ fn built_in(app: &mut FilmcraftApp, ui: &mut egui::Ui, page: Page) -> Option<Act
                 let label = match seconds {
                     0 => tl!("As long as my video").to_string(),
                     1..60 => tlf!("{n} seconds", n = seconds),
-                    _ => tlf!("{time} minutes", time = format!("{}:{:02}", seconds / 60, seconds % 60)),
+                    _ => tlf!("{time} min", time = format!("{}:{:02}", seconds / 60, seconds % 60)),
                 };
                 Entry::new(seconds, label)
             })
@@ -253,9 +254,9 @@ fn built_in(app: &mut FilmcraftApp, ui: &mut egui::Ui, page: Page) -> Option<Act
         }
         Stack::new().fill_width().gap(Gap::Tight).show(ui, |ui, _| {
             Text::new(t(group)).role(TypeRole::BodyStrong).show(ui);
-            for sound in sounds {
+            for &sound in &sounds {
                 let plays = now_playing.as_deref() == Some(sound.id);
-                let about = (making == Some(sound.id)).then(|| tl!("One moment, the sound is being made…").to_string());
+                let about = (making == Some(sound.id)).then(|| tl!("One moment, the sound is being made…"));
                 let idle = making.is_none();
                 match sound_row(ui, sound.id, t(sound.name), about, plays, (idle, idle && has_sequence)) {
                     (true, _) if plays => action = Some(Action::Stop),
@@ -418,7 +419,8 @@ mod online {
                 .show(ui);
             let entered = typed.response.has_focus() && ui.input(|input| input.key_pressed(egui::Key::Enter));
             let can = !busy && !app.sounds.online.query.trim().is_empty();
-            let button = Button::new(if busy { tl!("Searching…") } else { tl!("Search") }).variant(Variant::PRIMARY).enabled(can).automation_key("sounds.online.search");
+            let button =
+                Button::new(if busy { tl!("Searching…") } else { tl!("Search") }).variant(Variant::PRIMARY).enabled(can).automation_key("sounds.online.search");
             if button.show(ui).clicked() || (entered && can) {
                 todo = Some(Do::Search);
             }
@@ -427,7 +429,8 @@ mod online {
         let has_sequence = app.session.active_sequence().is_some();
         let online = &app.sounds.online;
         if let Some(fetching) = &online.fetching {
-            let what = if fetching.add { tlf!("Adding {name}…", name = fetching.track.title) } else { tlf!("Fetching {name}…", name = fetching.track.title) };
+            let what =
+                if fetching.add { tlf!("Adding {name}…", name = fetching.track.title) } else { tlf!("Fetching {name}…", name = fetching.track.title) };
             let shown = Notice::new(Tone::Neutral, what)
                 .layout(NoticeLayout::Inline)
                 .content(ProgressBar::new(fetching.progress.fraction()), |_| {})
@@ -450,8 +453,9 @@ mod online {
             for track in found {
                 let plays = now_playing.as_deref() == Some(track.id.as_str());
                 let time = format!("{}:{:02}", track.seconds as u64 / 60, track.seconds as u64 % 60);
-                let about = [track.creator.as_str(), time.as_str(), license(track)].iter().filter(|part| !part.is_empty()).copied().collect::<Vec<_>>().join(" · ");
-                match sound_row(ui, &track.id, &track.title, Some(about), plays, (idle, idle && has_sequence)) {
+                let about =
+                    [track.creator.as_str(), time.as_str(), license(track)].iter().filter(|part| !part.is_empty()).copied().collect::<Vec<_>>().join(" · ");
+                match sound_row(ui, &track.id, &track.title, Some(&about), plays, (idle, idle && has_sequence)) {
                     (true, _) if plays => todo = Some(Do::Stop),
                     (true, _) => todo = Some(Do::Fetch(track.clone(), false)),
                     (_, true) => todo = Some(Do::Fetch(track.clone(), true)),
@@ -470,10 +474,22 @@ mod online {
                 }
             }
             if !found.is_empty() {
-                note(ui, tl!("Openverse passes on what the makers say about their music. For important work, check the licence on the maker's page. YeluFilm puts the names you have to mention in the description of your YouTube video."));
+                note(
+                    ui,
+                    tl!(
+                        "Openverse passes on what the makers say about their music. For important work, check the licence on the maker's page. YeluFilm puts the names you have to mention in the description of your YouTube video."
+                    ),
+                );
             }
         }
-        if Button::new(tl!("Found with Openverse")).variant(Variant::GHOST).size(ControlSize::Sm).tooltip(OPENVERSE).automation_key("sounds.online.about").show(ui).clicked() {
+        if Button::new(tl!("Found with Openverse"))
+            .variant(Variant::GHOST)
+            .size(ControlSize::Sm)
+            .tooltip(OPENVERSE)
+            .automation_key("sounds.online.about")
+            .show(ui)
+            .clicked()
+        {
             todo = Some(Do::Visit(OPENVERSE.into()));
         }
         match todo {

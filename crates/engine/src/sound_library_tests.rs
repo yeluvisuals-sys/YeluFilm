@@ -49,10 +49,23 @@ fn music_longer_than_the_video_stops_with_it_and_its_credit_is_listed() {
     assert!(clip(&s, &whole["clip"]).end() > video_end);
     assert!(crate::sound_library::credits(&s).is_empty());
 
-    let fitted = s.execute("sounds.addFile", json!({"path": path, "time": 0, "fit": true, "credit": "Song by A (CC BY)", "source": "https://example.org/a"})).unwrap();
+    let fitted =
+        s.execute("sounds.addFile", json!({"path": path, "time": 0, "fit": true, "credit": "Song by A (CC BY)", "source": "https://example.org/a"})).unwrap();
     let placed = clip(&s, &fitted["clip"]);
     assert_eq!(placed.end(), video_end);
     let fades = s.active_sequence().unwrap().audio_tracks.iter().flat_map(|t| &t.transitions).filter(|t| t.from == Some(placed.id)).count();
     assert_eq!(fades, 1);
     assert_eq!(crate::sound_library::credits(&s), ["Song by A (CC BY)"]);
+}
+
+/// `length` is how long the music is, never where it goes.
+#[test]
+fn music_of_a_length_starts_at_the_playhead() {
+    let mut s = demo();
+    s.execute("playhead.set", json!({"seconds": 2.0})).unwrap();
+    let playhead = s.playhead();
+    let added = s.execute("sounds.add", json!({"id": "morning-light", "length": 12, "dir": dir("length")})).unwrap();
+    let placed = clip(&s, &added["clip"]);
+    assert_eq!(placed.start, playhead);
+    assert!((11.0..14.0).contains(&placed.duration.seconds()), "{:?}", placed.duration);
 }

@@ -119,7 +119,11 @@ fn hits(id: &str) -> Option<Mix> {
         }
         "impact-metal" => {
             let ring: Vec<f32> = fill(2.2, |t| {
-                [(211.0, 0.9), (347.0, 0.7), (523.0, 0.5), (811.0, 0.4), (1290.0, 0.25), (2117.0, 0.15)].iter().map(|(f, tau)| sine(*f, t) * decay(t, *tau)).sum::<f32>() * 0.3
+                [(211.0, 0.9), (347.0, 0.7), (523.0, 0.5), (811.0, 0.4), (1290.0, 0.25), (2117.0, 0.15)]
+                    .iter()
+                    .map(|(f, tau)| sine(*f, t) * decay(t, *tau))
+                    .sum::<f32>()
+                    * 0.3
             });
             let mut dry = Mix::new(3.4);
             dry.add(0.0, &play::big_drum(1.0), 0.9, 0.0);
@@ -213,7 +217,9 @@ fn screen(id: &str) -> Option<Mix> {
         "success" => notes(&[(0.0, 72.0), (0.1, 76.0), (0.2, 79.0), (0.32, 84.0)], 1.4),
         "wrong" => {
             let (mut a, mut b) = (Saw::new(0.0), Saw::new(0.0));
-            Mix::mono(fill(0.75, |t| (a.next(110.0) + b.next(116.5)) * 0.4 * (envelope(t, 0.005, 0.2, 0.05) + if t > 0.32 { envelope(t - 0.32, 0.005, 0.3, 0.08) } else { 0.0 })))
+            Mix::mono(fill(0.75, |t| {
+                (a.next(110.0) + b.next(116.5)) * 0.4 * (envelope(t, 0.005, 0.2, 0.05) + if t > 0.32 { envelope(t - 0.32, 0.005, 0.3, 0.08) } else { 0.0 })
+            }))
         }
         "coin" => notes(&[(0.0, 83.0), (0.075, 88.0)], 1.0),
         "camera" => shutter(),
@@ -367,7 +373,8 @@ fn nature(id: &str) -> Option<Mix> {
         }
         "thunder" => {
             let out = weather(7.0, 137, |x, f, t, side| {
-                let roll: f32 = [(0.0, 1.0), (0.7, 0.6), (1.5, 0.7), (2.9, 0.4)].iter().filter(|(at, _)| t >= *at).map(|(at, gain)| gain * decay(t - at, 0.7)).sum();
+                let roll: f32 =
+                    [(0.0, 1.0), (0.7, 0.6), (1.5, 0.7), (2.9, 0.4)].iter().filter(|(at, _)| t >= *at).map(|(at, gain)| gain * decay(t - at, 0.7)).sum();
                 f.run(x, 90.0 + 900.0 * decay(t, 0.25) + 20.0 * side, 0.7).low * roll
             });
             with_room(out, 0.9, 0.6)

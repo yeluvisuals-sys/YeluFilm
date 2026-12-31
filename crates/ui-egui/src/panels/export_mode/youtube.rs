@@ -199,7 +199,9 @@ fn failure_text(failure: &Failure) -> String {
         Failure::File(error) => tlf!("This file could not be used: {error}", error = error),
         Failure::SignedOut => tl!("YouTube wants you to sign in again. Your video file is ready.").to_string(),
         Failure::Refused => tl!("Google did not get your permission. Sign in again and choose Continue.").to_string(),
-        Failure::WrongRegistration => tl!("This is not the right file. Make a client of the type Desktop app at Google and choose the file you download there.").to_string(),
+        Failure::WrongRegistration => {
+            tl!("This is not the right file. Make a client of the type Desktop app at Google and choose the file you download there.").to_string()
+        }
         Failure::ServiceOff => tl!("Turn on YouTube Data API v3 for your project at Google, wait a few minutes and try again.").to_string(),
         Failure::NoChannel => tl!("This Google account has no YouTube channel yet. Make one on YouTube and try again.").to_string(),
         Failure::Other(error) => tlf!("YouTube gave an error: {error}", error = error),
@@ -207,6 +209,7 @@ fn failure_text(failure: &Failure) -> String {
 }
 
 enum Do {
+    Explain,
     Visit(String),
     Choose,
     SignIn,
@@ -268,7 +271,7 @@ fn outcome(app: &FilmcraftApp, ui: &mut egui::Ui, todo: &mut Option<Do>) {
                 Some(Audience::Unlisted) => tl!("Your video is on YouTube. Everyone with the link can see it."),
                 _ => tl!("Your video is on YouTube. Only you can see it."),
             };
-            let shown = Notice::new(Tone::Success, text)
+            let shown = Notice::new(Tone::Good, text)
                 .layout(NoticeLayout::Inline)
                 .action(NoticeAction::new(tl!("Open on YouTube")).part("open"))
                 .automation_key("export.youtube.done")
@@ -278,7 +281,7 @@ fn outcome(app: &FilmcraftApp, ui: &mut egui::Ui, todo: &mut Option<Do>) {
             }
         }
         Some(Outcome::Ready(path)) => {
-            let shown = Notice::new(Tone::Success, tlf!("Your video is ready. Choose this file on YouTube's page: {path}", path = path.display()))
+            let shown = Notice::new(Tone::Good, tlf!("Your video is ready. Choose this file on YouTube's page: {path}", path = path.display()))
                 .layout(NoticeLayout::Inline)
                 .action(NoticeAction::new(tl!("Open YouTube again")).part("open"))
                 .automation_key("export.youtube.ready")
@@ -377,7 +380,10 @@ fn connection(app: &mut FilmcraftApp, ui: &mut egui::Ui, todo: &mut Option<Do>) 
                 }
             } else {
                 note(ui, tl!("You set this up once. It is free."));
-                note(ui, tl!("Step 1. Open Google's page. Make a project, turn on YouTube Data API v3 and make a client of the type Desktop app. The Help column shows each step."));
+                note(ui, tl!("Step 1. Open Google's page. Make a project, turn on YouTube Data API v3 and make a client of the type Desktop app."));
+                if wide(tl!("Show me every step"), "steps").icon(IconId::new("chat")).show(ui).clicked() {
+                    *todo = Some(Do::Explain);
+                }
                 if wide(tl!("Open Google's page"), "console").show(ui).clicked() {
                     *todo = Some(Do::Visit(youtube::CONSOLE.into()));
                 }
@@ -388,7 +394,12 @@ fn connection(app: &mut FilmcraftApp, ui: &mut egui::Ui, todo: &mut Option<Do>) 
             }
             if registered
                 && !waiting
-                && Button::new(tl!("Remove the connection")).variant(Variant::GHOST).size(ControlSize::Sm).automation_key("export.youtube.forget").show(ui).clicked()
+                && Button::new(tl!("Remove the connection"))
+                    .variant(Variant::GHOST)
+                    .size(ControlSize::Sm)
+                    .automation_key("export.youtube.forget")
+                    .show(ui)
+                    .clicked()
             {
                 *todo = Some(Do::Forget);
             }
@@ -399,7 +410,14 @@ fn connection(app: &mut FilmcraftApp, ui: &mut egui::Ui, todo: &mut Option<Do>) 
                     (tl!("Google's privacy policy"), "privacy", youtube::GOOGLE_PRIVACY),
                     (tl!("Permissions at Google"), "permissions", youtube::PERMISSIONS),
                 ] {
-                    if Button::new(label).variant(Variant::GHOST).size(ControlSize::Sm).tooltip(url).automation_key(format!("export.youtube.{key}")).show(ui).clicked() {
+                    if Button::new(label)
+                        .variant(Variant::GHOST)
+                        .size(ControlSize::Sm)
+                        .tooltip(url)
+                        .automation_key(format!("export.youtube.{key}"))
+                        .show(ui)
+                        .clicked()
+                    {
                         *todo = Some(Do::Visit(url.into()));
                     }
                 }
@@ -411,6 +429,10 @@ fn connection(app: &mut FilmcraftApp, ui: &mut egui::Ui, todo: &mut Option<Do>) 
 fn act(app: &mut FilmcraftApp, ctx: &egui::Context, todo: Do) {
     let failed = |app: &mut FilmcraftApp, failure| app.youtube.outcome = Some(Outcome::Failed(failure, None));
     match todo {
+        Do::Explain => {
+            app.ui.help.open = true;
+            app.ui.help.topic = Some("youtube".into());
+        }
         Do::Visit(url) => crate::links::open(app, ctx, &url),
         Do::Choose => app.pick_ui(craft::host::PickRequest::open("google-registration").filter("JSON", &["json"]), move |app, picked| {
             let Some(path) = picked.first_path() else { return };

@@ -186,8 +186,12 @@ mod tests {
                 "url":"{url}","foreign_landing_url":"https://example.org/{id}","duration":61500,"filetype":null,"attribution":"Song {id} by Ann","genres":null}}"#
             )
         };
-        let results =
-            [entry("a", "cc0", "https://x.org/a.ogg"), entry("b", "by", "https://x.org/b"), entry("c", "by-nc", "https://x.org/c.mp3"), entry("d", "by", "file:///etc")];
+        let results = [
+            entry("a", "cc0", "https://x.org/a.ogg"),
+            entry("b", "by", "https://x.org/b"),
+            entry("c", "by-nc", "https://x.org/c.mp3"),
+            entry("d", "by", "file:///etc"),
+        ];
         let server = Server::start(vec![(200, vec![], format!(r#"{{"result_count":4,"results":[{}]}}"#, results.join(",")))]);
         let found = search_at(&server.address("/v1/audio/"), "zachte piano", Kind::Music).unwrap();
         assert_eq!(found.iter().map(|t| (t.id.as_str(), t.extension.as_str())).collect::<Vec<_>>(), [("a", "ogg"), ("b", "mp3")]);

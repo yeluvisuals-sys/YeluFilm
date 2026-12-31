@@ -212,10 +212,7 @@ impl Mix {
 
     /// The room around a sound: `size` 0 is small, 1 is a hall.
     pub(crate) fn room(&self, size: f32) -> Mix {
-        let mut out = Mix {
-            left: reverb(&self.left, size, 0),
-            right: reverb(&self.right, size, 23),
-        };
+        let mut out = Mix { left: reverb(&self.left, size, 0), right: reverb(&self.right, size, 23) };
         out.high_pass(160.0);
         out
     }
