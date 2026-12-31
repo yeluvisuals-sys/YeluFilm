@@ -87,6 +87,7 @@ impl FilmcraftApp {
             forms: Default::default(),
             mask_pen: None,
             second_press: None,
+            steady_point: None,
             eyedropper: Default::default(),
             graphics_tools: Default::default(),
             theme,
@@ -438,7 +439,7 @@ impl FilmcraftApp {
                     }
                 }
                 filmcraft_engine::Event::RevealInProject(item) => self.reveal_in_project(item),
-                filmcraft_engine::Event::Toast { message, .. } => self.status(message),
+                filmcraft_engine::Event::Toast { message, .. } => self.status(crate::i18n::t(&message).to_string()),
                 filmcraft_engine::Event::ProjectChanged { .. } => {}
             }
         }

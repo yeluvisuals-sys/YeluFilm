@@ -69,6 +69,7 @@ pub mod settings;
 pub(crate) mod shortcuts;
 pub mod slip_monitor;
 pub mod speech_model;
+pub mod stabilize;
 pub mod text;
 pub mod time_display;
 pub mod timecode;

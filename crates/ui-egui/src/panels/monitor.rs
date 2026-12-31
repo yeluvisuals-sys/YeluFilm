@@ -293,8 +293,12 @@ fn picture_canvas(app: &mut FilmcraftApp, ui: &mut egui::Ui, picture: PicturePas
     if which == Which::Program && !reference && app.eyedropper.focus {
         canvas = canvas.request_focus(FocusRequest::Take);
     }
-    let armed = which == Which::Program && !reference && !cinema && crate::panels::eyedropper::is_armed(app);
-    if armed {
+    let pointing = which == Which::Program && !reference && !cinema && app.steady_point.is_some();
+    if pointing && crate::panels::stabilize::take_focus(app) {
+        canvas = canvas.request_focus(FocusRequest::Take);
+    }
+    let armed = pointing || which == Which::Program && !reference && !cinema && crate::panels::eyedropper::is_armed(app);
+    if armed && !pointing {
         crate::panels::eyedropper::prepare(app);
     }
     if which == Which::Source && !reference && !cinema {
@@ -333,7 +337,11 @@ fn picture_canvas(app: &mut FilmcraftApp, ui: &mut egui::Ui, picture: PicturePas
                                 point.x >= 0.0 && point.y >= 0.0 && point.x < doc.x1 && point.y < doc.y1
                             }));
                     }
-                    if armed {
+                    if pointing {
+                        if let Some(tool) = crate::panels::stabilize::tool(app) {
+                            hosted = Some(ToolHost::new().run(ui, &pass, tool));
+                        }
+                    } else if armed {
                         if let Some(tool) = crate::panels::eyedropper::tool(app) {
                             hosted = Some(ToolHost::new().run(ui, &pass, tool));
                         }
@@ -449,7 +457,9 @@ fn picture_canvas(app: &mut FilmcraftApp, ui: &mut egui::Ui, picture: PicturePas
             saved.pan = [pan.x, pan.y];
         }
     }
-    if armed {
+    if pointing {
+        crate::panels::stabilize::finish(app);
+    } else if armed {
         app.eyedropper.focus = false;
         crate::panels::eyedropper::finish(app);
     }
@@ -632,9 +642,16 @@ pub fn show(app: &mut FilmcraftApp, ui: &mut egui::Ui, rect: Rect, which: Which)
     if cinema {
         picture_content(app, ui, rect, &data);
     } else {
+        let pointing = which == Which::Program && app.steady_point.is_some();
         let app = std::cell::RefCell::new(app);
         Stack::new()
             .fill()
+            .header(|ui, _| {
+                // over the picture it would hide spots that can be clicked
+                if pointing {
+                    crate::panels::stabilize::hint(&mut app.borrow_mut(), ui);
+                }
+            })
             .footer(|ui, _| {
                 let mut app = app.borrow_mut();
                 crate::panels::monitor_controls::controls(&mut app, ui, which, &strip);

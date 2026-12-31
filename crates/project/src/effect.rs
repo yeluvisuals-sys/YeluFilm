@@ -220,7 +220,24 @@ pub struct StabilizerAnalysis {
     /// written by older builds; [`steps_identity`] recomputes it then.
     #[serde(default)]
     pub identity: u64,
+    /// Steadied around a point the person chose: where it is on the clip's first frame, in analysis
+    /// pixels. The steps then follow the point, with the turn and zoom of the whole picture.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub point: Option<[f32; 2]>,
+    /// Frames on which that point could not be seen (hidden or out of the picture).
+    #[serde(default, skip_serializing_if = "is_zero")]
+    pub lost: u32,
 }
+
+fn is_zero(n: &u32) -> bool {
+    *n == 0
+}
+
+/// Warp Stabilizer's chosen point in clip pixels, and the media time in seconds it was chosen at.
+/// Hidden flags like [`REFERENCE_SIGN`]: `clip.stabilizePoint` sets them, Effect Controls shows
+/// them on the Stabilize row instead of as numbers.
+pub const STABILIZE_POINT: &str = "steady_point";
+pub const STABILIZE_POINT_TIME: &str = "steady_point_time";
 
 /// FNV-1a identity of a packed `steps` string (the renderer's stored-path cache key).
 pub fn steps_identity(steps: &str) -> u64 {
@@ -1300,6 +1317,8 @@ mod tests {
             detailed: false,
             identity: steps_identity(&steps),
             steps,
+            point: Some([12.5, 40.0]),
+            lost: 3,
         };
         assert!(unpack_steps(&a.steps).unwrap().is_empty());
         let json = serde_json::to_string(&a).unwrap();

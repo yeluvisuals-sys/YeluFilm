@@ -5,9 +5,13 @@
 //! frame analysis in a background job (`jobs.list` shows it, `jobs.cancel` stops it). Rendering
 //! then reads the cached camera path; it never starts an analysis on its own.
 //!
-//! Changing any other parameter of the effect clears `stabilize` and stops the running analysis
-//! ([`cancel`]), so the button has to be pressed again — as in Premiere. `effects.stopStabilize`
-//! stops the job and clears the flag in one step.
+//! Changing what the analysis measures (Method, Detailed Analysis) clears `stabilize` and stops the
+//! running analysis ([`cancel`]), so the button has to be pressed again. The other parameters only
+//! say what is done with the analysis ([`needs_new_analysis`]) and show at once.
+//! `effects.stopStabilize` stops the job and clears the flag in one step.
+//!
+//! `clip.stabilize` and `clip.stabilizePoint` do it all in one go on clips: they add the effect when
+//! it isn't there and start the analysis, of the whole picture or around a point in it.
 //!
 //! The invariant behind all of it: an effect's `stabilize` flag is on only while an analysis runs
 //! for it or while it holds an analysis the renderer can use. Whatever invalidates the analysis
@@ -18,8 +22,11 @@ use std::sync::Arc;
 use std::sync::Mutex;
 use std::sync::atomic::{AtomicBool, Ordering};
 
-use filmcraft_project::effect::StabilizerAnalysis;
-use filmcraft_project::{ClipId, EffectInstance, ItemId, MediaRef, ParamValue, Sequence, TrackItem, TrackMethod};
+use filmcraft_geom::Vec2;
+use filmcraft_project::effect::{STABILIZE_POINT, STABILIZE_POINT_TIME, StabilizerAnalysis};
+use filmcraft_project::{ClipId, EffectInstance, ItemId, ItemKind, MediaRef, Param, ParamValue, Sequence, TrackItem, TrackKind, TrackMethod};
+use filmcraft_render::vfx::{StabilizerError, SteadyPoint, Steadying};
+use filmcraft_time::Tick;
 use serde_json::{Value, json};
 
 use crate::commands::{CommandSpec, bad, bool_p, clip_p, has_seq};
@@ -61,19 +68,74 @@ fn write_status(status: &Mutex<String>, settled: &AtomicBool, text: impl FnOnce(
     }
 }
 
+/// What the person hears when the chosen point can't be followed.
+const TOO_PLAIN: &str = "There is too little to see at that point to hold on to. Choose a spot with a clear edge or pattern.";
+/// Said when the point went out of sight for long enough to notice.
+const POINT_LOST: &str = "The point was out of sight for a while. If the picture jumps there, choose another spot.";
+const NOTICED_SECONDS: f64 = 0.25;
+
+/// Whether changing this parameter of Warp Stabilizer asks for a new analysis. The rest only says
+/// what is done with the camera's path, which rendering works out from the stored analysis.
+pub(crate) fn needs_new_analysis(param: &str) -> bool {
+    !matches!(param, "result" | "smoothness" | "preserve_scale" | "framing" | "max_scale" | "action_safe" | "additional_scale" | "crop_less")
+}
+
 /// The identity used to follow an effect through stack edits: its settings, masks and switches
-/// with the per-job `stabilize` flag and stored analysis removed.
+/// with the per-job `stabilize` flag, the stored analysis and what may change meanwhile removed.
 fn effect_identity(e: &EffectInstance) -> EffectInstance {
     let mut c = e.clone();
     c.analysis = None;
     // The flag is what the job sets, not part of the effect's identity: a sparse instance has no
     // parameter before `set_flag` inserts it, and both must still match the same effect.
-    c.params.remove("stabilize");
+    c.params.retain(|id, _| id != "stabilize" && needs_new_analysis(id));
     c
 }
 
+/// The point the effect steadies its clip around, in clip pixels, and the media time (seconds) it
+/// was chosen at; `None` when it steadies the whole picture.
+pub fn chosen_point(e: &EffectInstance) -> Option<(Vec2, f64)> {
+    let at = e.params.get(STABILIZE_POINT)?.value.as_vec2()?;
+    let time = e.params.get(STABILIZE_POINT_TIME)?.value.as_f64()?;
+    (at.x.is_finite() && at.y.is_finite() && time.is_finite()).then_some((at, time))
+}
+
+/// Back to the whole picture: a point means something in its own clip only.
+pub(crate) fn forget_point(e: &mut EffectInstance) {
+    if e.effect == "warp_stabilizer" {
+        e.params.remove(STABILIZE_POINT);
+        e.params.remove(STABILIZE_POINT_TIME);
+    }
+}
+
+/// How long (seconds) the chosen point could not be seen, when the clip is steady around one.
+pub fn point_lost(s: &Session, clip: ClipId, effect: usize) -> Option<f64> {
+    let (q, it) = s.active_sequence().and_then(|q| q.find_item(clip).map(|(_, it)| (q, it)))?;
+    let e = it.effects.get(effect).filter(|e| flag_on(e))?;
+    let a = e.analysis.as_ref().filter(|a| a.point.is_some() && a.lost > 0)?;
+    analysis_ready(q, it, effect).then(|| f64::from(a.lost) / a.fps.max(1.0))
+}
+
 pub(crate) fn commands() -> Vec<CommandSpec> {
+    let clip = |id, label, params, run| CommandSpec {
+        id,
+        label,
+        menu: &["Clip"],
+        shortcut: None,
+        params,
+        enabled: has_picture,
+        run,
+        journal: true,
+        named: crate::commands::NamedKeys::NONE,
+    };
     vec![
+        clip(
+            AUTO,
+            "Stabilize Automatically",
+            r#"{"clips":[id]? (default: the selected clips, else the one under the playhead),"wait":bool=false}"#,
+            stabilize_clips,
+        ),
+        clip(ON_POINT, "Stabilize on a Point…", r#"{"at":[x,y] (sequence pixels, at the playhead),"clip":id?,"wait":bool=false}"#, stabilize_point),
+        clip(REMOVE, "Remove Stabilization", r#"{"clips":[id]?}"#, remove),
         CommandSpec {
             id: "effects.stabilize",
             label: "Stabilize",
@@ -97,6 +159,151 @@ pub(crate) fn commands() -> Vec<CommandSpec> {
             named: crate::commands::NamedKeys::NONE,
         },
     ]
+}
+
+const AUTO: &str = "clip.stabilize";
+const ON_POINT: &str = "clip.stabilizePoint";
+const REMOVE: &str = "clip.removeStabilization";
+
+/// Whether `it` shows footage of its own: not a title, an adjustment layer or sound.
+fn has_footage(s: &Session, it: &TrackItem) -> bool {
+    s.project.item(it.item).is_some_and(|i| !matches!(i.kind, ItemKind::Graphic { .. } | ItemKind::AdjustmentLayer { .. }))
+        && filmcraft_render::source_size(&s.project, it.item).is_some()
+}
+
+/// The video clips a clip command is about: those named, else the selected ones, else the topmost
+/// one under the playhead.
+fn footage(s: &Session, p: &Value) -> Vec<ClipId> {
+    let Some(q) = s.active_sequence() else { return Vec::new() };
+    let named = crate::commands::clips_p(s, p);
+    let mut out: Vec<ClipId> = Vec::new();
+    for c in named {
+        let video = q.find_item(c).is_some_and(|(t, it)| q.track(t).is_some_and(|t| t.kind == TrackKind::Video) && has_footage(s, it));
+        if video && !out.contains(&c) {
+            out.push(c);
+        }
+    }
+    if out.is_empty() && p.get("clips").is_none() && p.get("clip").is_none() {
+        let ph = s.playhead();
+        let under = q.video_tracks.iter().rev().filter(|t| t.enabled).flat_map(|t| &t.items);
+        out.extend(under.filter(|it| it.enabled && it.start <= ph && ph < it.end()).find(|it| has_footage(s, it)).map(|it| it.id));
+    }
+    out
+}
+
+fn has_picture(s: &Session) -> std::result::Result<(), String> {
+    has_seq(s)?;
+    if footage(s, &Value::Null).is_empty() { Err("select a video clip in the timeline".into()) } else { Ok(()) }
+}
+
+/// Steadies `clip` in one go: the effect is added when it isn't there, set to the whole picture or
+/// to `point`, and analysed.
+fn steady(s: &mut Session, clip: ClipId, point: Option<(Vec2, f64)>, wait: bool) -> Result<Value> {
+    let at = s.active_sequence().and_then(|q| q.find_item(clip)).map(|(_, it)| it.effects.iter().position(|e| e.effect == "warp_stabilizer"));
+    let idx = match at.ok_or_else(|| bad(AUTO, "no such clip"))? {
+        Some(idx) => idx,
+        None => {
+            let done = s.execute("effects.apply", json!({"clips": [clip.0], "effect": "warp_stabilizer"}))?;
+            done["applied"][0]["index"].as_u64().and_then(|i| usize::try_from(i).ok()).ok_or_else(|| bad(AUTO, "the effect could not be added"))?
+        }
+    };
+    if running(s, clip, idx) {
+        cancel(s, clip, idx);
+    }
+    s.edit_sequence("Stabilize Clip", |q, _, _| {
+        let (_, it) = q.find_item_mut(clip).ok_or(filmcraft_edit::EditError::NoItem(clip))?;
+        let e = it.effects.get_mut(idx).ok_or_else(|| bad(AUTO, "the effect is gone"))?;
+        e.enabled = true;
+        clear_analysis(e);
+        // a point is held still, the whole picture glides; the other way stays a choice afterwards
+        if chosen_point(e).is_some() != point.is_some() {
+            e.params.insert("result".into(), Param::new(ParamValue::Choice(u32::from(point.is_some()))));
+        }
+        forget_point(e);
+        if let Some((at, time)) = point {
+            e.params.insert(STABILIZE_POINT.into(), Param::new(ParamValue::Vec2(at)));
+            e.params.insert(STABILIZE_POINT_TIME.into(), Param::new(ParamValue::Float(time)));
+        }
+        Ok(())
+    })?;
+    stabilize(s, &json!({"clip": clip.0, "effect": idx, "wait": wait}))
+}
+
+fn stabilize_clips(s: &mut Session, p: &Value) -> Result<Value> {
+    let clips = footage(s, p);
+    if clips.is_empty() {
+        return Err(bad(AUTO, "select a video clip in the timeline"));
+    }
+    let wait = bool_p(p, "wait").unwrap_or(false);
+    let started = s.edit_group("Stabilize Clip", |s| clips.iter().map(|c| steady(s, *c, None, wait)).collect::<Result<Vec<Value>>>())?;
+    // one clip answers as `effects.stabilize` does
+    Ok(json!({"job": started.first().map(|v| v["job"].clone()), "started": started}))
+}
+
+/// The clip whose own picture shows at the sequence point `at`: one of `only` when it is there, and
+/// the point in that clip's unsteadied pixels.
+fn clip_at(s: &Session, at: Vec2, time: Tick, only: &[ClipId]) -> Option<(TrackItem, Vec2)> {
+    let q = s.active_sequence()?;
+    let provider = s.media.provider(s.project.clone(), s.services.clone());
+    let hit = |it: &TrackItem| -> Option<(TrackItem, Vec2)> {
+        if !it.enabled || time < it.start || time >= it.end() || !has_footage(s, it) {
+            return None;
+        }
+        let size = filmcraft_render::source_size(&s.project, it.item)?;
+        let par = filmcraft_render::source_par(&s.project, it.item);
+        let shown = filmcraft_render::layer_matrix(&s.project, q, it, size, par, it.effect_time_at(time));
+        let steadied = filmcraft_render::vfx::stabilizer_matrix(&s.project, q, it, &provider, time).unwrap_or(filmcraft_geom::Affine::IDENTITY);
+        let p = shown.then_apply(&steadied).inverse()?.apply(at);
+        ((0.0..f64::from(size.0)).contains(&p.x) && (0.0..f64::from(size.1)).contains(&p.y)).then(|| (it.clone(), p))
+    };
+    let layers = || q.video_tracks.iter().rev().filter(|t| t.enabled).flat_map(|t| &t.items);
+    layers().filter(|it| only.contains(&it.id)).find_map(hit).or_else(|| layers().find_map(hit))
+}
+
+fn stabilize_point(s: &mut Session, p: &Value) -> Result<Value> {
+    let at = p.get("at").and_then(Value::as_array).and_then(|a| Some(Vec2::new(a.first()?.as_f64()?, a.get(1)?.as_f64()?)));
+    let at = at.ok_or_else(|| bad(ON_POINT, "need `at`: the point to keep still"))?;
+    let rate = s.active_sequence().ok_or(EngineError::NoSequence)?.settings.frame_rate;
+    let time = rate.tick_of(rate.frame_at(s.playhead()));
+    let named = clip_p(p, "clip");
+    let only = named.map_or_else(|| footage(s, &Value::Null), |c| vec![c]);
+    let (it, point) =
+        clip_at(s, at, time, &only).filter(|(it, _)| named.is_none_or(|c| c == it.id)).ok_or_else(|| bad(ON_POINT, "There is no video at that point."))?;
+    let wait = bool_p(p, "wait").unwrap_or(false);
+    let moment = it.source_time_at(time).seconds();
+    s.edit_group("Stabilize Clip", |s| steady(s, it.id, Some((point, moment)), wait))
+}
+
+fn remove(s: &mut Session, p: &Value) -> Result<Value> {
+    let mut removed = Vec::new();
+    s.edit_group("Remove Stabilization", |s| {
+        for clip in footage(s, p) {
+            while let Ok(idx) = effect_index(s, clip, &Value::Null) {
+                cancel(s, clip, idx);
+                s.execute("effects.remove", json!({"clip": clip.0, "index": idx}))?;
+                removed.push(clip.0);
+            }
+        }
+        Ok(())
+    })?;
+    if removed.is_empty() {
+        return Err(bad(REMOVE, "This clip is not stabilized."));
+    }
+    Ok(json!({"removed": removed}))
+}
+
+/// The effect's point on the clip's own frames: the frame it was chosen on, as the analysis counts
+/// them. An error when the clip was cut or slipped past that frame.
+fn steady_point(e: &EffectInstance, it: &TrackItem, fps: f64) -> Result<Option<SteadyPoint>> {
+    let Some((at, time)) = chosen_point(e) else { return Ok(None) };
+    let fps = fps.max(1.0);
+    let frames = ((it.duration.seconds() * fps).round() as usize).clamp(1, 20_000);
+    let off = |k: usize| (it.source_time_at(it.start + Tick::from_seconds_f64(k as f64 / fps)).seconds() - time).abs();
+    let near = (0..frames).map(|k| (k, off(k))).min_by(|a, b| a.1.total_cmp(&b.1));
+    match near {
+        Some((frame, off)) if off <= 1.5 * it.speed.abs().max(1.0) / fps => Ok(Some(SteadyPoint { at, frame })),
+        _ => Err(bad("effects.stabilize", "The chosen point is no longer in this clip. Choose it again.")),
+    }
 }
 
 /// The effect an `effect` parameter (index or id) names on the clip.
@@ -291,6 +498,7 @@ fn stabilize(s: &mut Session, p: &Value) -> Result<Value> {
     if cfg!(target_arch = "wasm32") {
         return Err(bad("effects.stabilize", "Warp Stabilizer analysis is not available in the browser build"));
     }
+    let point = steady_point(item.effects.get(idx).ok_or_else(|| bad("effects.stabilize", "the effect is gone"))?, &item, seq.settings.frame_rate.as_f64())?;
     if running(s, clip, idx) {
         return Err(bad("effects.stabilize", "this clip is already being stabilized"));
     }
@@ -335,13 +543,13 @@ fn stabilize(s: &mut Session, p: &Value) -> Result<Value> {
             write_status(&status.status, &settled_for_frames, || format!("Analysing frame {k} ({done} of {frames})"));
         };
         let analysis = filmcraft_media::cancel::with_cancel(&stop_for_run, || {
-            filmcraft_render::vfx::analyze_stabilizer(&project, &seq, &item, &provider, method, detailed, Some(&on_frame))
+            filmcraft_render::vfx::analyze_stabilizer(&project, &seq, &item, &provider, Steadying { method, detailed, point }, Some(&on_frame))
         });
         let stopped = prog.cancel.load(Ordering::Relaxed) || stop_for_run.load(Ordering::Relaxed);
         let seconds = start.elapsed().as_secs_f64();
         let set_status = |text: String| write_status(&prog.status, &settled_for_run, || text);
         let r = match analysis {
-            Some(path) if !stopped => {
+            Ok(path) if !stopped => {
                 // hand the analysis to `poll`, which saves it into the effect's project data
                 *analysis_for_run.lock().unwrap_or_else(|e| e.into_inner()) = Some(path.to_analysis(filmcraft_render::vfx::clip_key(&item), method, detailed));
                 set_status(format!("Analysed {frames} frame(s) in {seconds:.1}s"));
@@ -359,8 +567,12 @@ fn stabilize(s: &mut Session, p: &Value) -> Result<Value> {
                 set_status("Stopped".to_string());
                 Err("stopped".to_string())
             }
-            _ => {
-                let msg = "Warp Stabilizer could not analyse this clip".to_string();
+            r => {
+                let msg = match r {
+                    Err(StabilizerError::TooPlain) => TOO_PLAIN,
+                    _ => "Warp Stabilizer could not analyse this clip",
+                }
+                .to_string();
                 set_status(msg.clone());
                 Err(msg)
             }
@@ -537,9 +749,13 @@ pub fn poll(s: &mut Session) {
         if s.state.active_sequence != Some(seq) {
             continue;
         }
+        if stored && resolved.and_then(|at| point_lost(s, clip, at)).is_some_and(|seconds| seconds >= NOTICED_SECONDS) {
+            s.events.push(crate::Event::Toast { message: POINT_LOST.into(), error: false });
+        }
         if !stopped && (failed || error.is_some()) {
             let msg = error.unwrap_or_else(|| "Warp Stabilizer analysis failed".into());
-            s.error_toast("effects.stabilize", format!("Warp Stabilizer: {msg}"));
+            let msg = if msg == TOO_PLAIN { msg } else { format!("Warp Stabilizer: {msg}") };
+            s.error_toast("effects.stabilize", msg);
         }
     }
 }

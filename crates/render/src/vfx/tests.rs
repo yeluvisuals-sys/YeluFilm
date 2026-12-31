@@ -2388,6 +2388,99 @@ fn transform_shutter_uses_the_sequence_frame_rate_without_env() {
     }
 }
 
+/// A textured disc walks through a shaking picture of its own texture. `hide` puts a plain bar in
+/// front of it for a few frames.
+fn walker_at(t: f64) -> (f64, f64) {
+    let (dx, dy) = jitter(t);
+    (110.0 + 40.0 * t - dx, 90.0 + 8.0 * (t * 5.0).sin() - dy)
+}
+fn walker(x: f64, y: f64, t: f64) -> [f32; 3] {
+    let (cx, cy) = walker_at(t);
+    if (x - cx).hypot(y - cy) < 26.0 {
+        let [v, _, _] = texture((x - cx) * 1.7 + 500.0, (y - cy) * 1.7 + 700.0);
+        return [v, v * 0.8, v * 0.5];
+    }
+    shaky(x, y, t)
+}
+fn hidden_walker(x: f64, y: f64, t: f64) -> [f32; 3] {
+    if (0.45..0.7).contains(&t) && (walker_at(0.57).0 - x).abs() < 45.0 { [0.02; 3] } else { walker(x, y, t) }
+}
+
+/// Where a point of the picture ends up on each frame once the clip is steadied around it.
+fn steadied_walker(pic: fn(f64, f64, f64) -> [f32; 3], framing: u32) -> (Vec<Vec2>, u32) {
+    let (w, h) = (320, 180);
+    let env = |now: f64| ClipEnv { w, h, fps: 24.0, secs: 1.5, now, key: 0x57EA_D1E5, seq: (w as u32, h as u32), pic };
+    let from = 8;
+    let (x, y) = walker_at(from as f64 / 24.0);
+    let method = filmcraft_project::TrackMethod::PositionScaleRotation;
+    let path = steady::point_path(&env(0.0), SteadyPoint { at: Vec2::new(x, y), frame: from }, method, None).unwrap();
+    let mut e = inst("warp_stabilizer");
+    set(&mut e, "result", ParamValue::Choice(1));
+    set(&mut e, "framing", ParamValue::Choice(framing));
+    set(&mut e, "stabilize", ParamValue::Bool(true));
+    e.analysis = Some(path.to_analysis(env(0.0).clip_key(), method, false));
+    let places = (0..36)
+        .map(|k| {
+            let now = f64::from(k) / 24.0;
+            let (x, y) = walker_at(now);
+            let m = temporal::stabilizing(&e, &env(now), filmcraft_time::Tick::ZERO, now, w as f64).unwrap().matrix;
+            m.apply(Vec2::new(x, y))
+        })
+        .collect();
+    (places, path.lost)
+}
+
+fn spread(places: &[Vec2]) -> f64 {
+    places.iter().flat_map(|a| places.iter().map(move |b| (*a - *b).length())).fold(0.0, f64::max)
+}
+
+#[test]
+fn a_chosen_point_stays_where_it_is_while_its_subject_moves() {
+    let raw: Vec<Vec2> = (0..36).map(|k| walker_at(f64::from(k) / 24.0)).map(|(x, y)| Vec2::new(x, y)).collect();
+    let (places, lost) = steadied_walker(walker, 0);
+    assert!(spread(&raw) > 50.0, "the subject does move: {}", spread(&raw));
+    assert!(spread(&places) < 1.5, "it stands still: {}", spread(&places));
+    assert_eq!(lost, 0);
+}
+
+#[test]
+fn a_hidden_point_is_reported_and_found_again() {
+    let (places, lost) = steadied_walker(hidden_walker, 0);
+    assert!(lost > 0, "the frames it could not be seen on are counted");
+    let after: Vec<Vec2> = places.iter().copied().enumerate().filter(|(k, _)| !(9..20).contains(k)).map(|(_, p)| p).collect();
+    assert!(spread(&after) < 3.0, "before and after it stands in the same place: {}", spread(&after));
+    let jump = places.windows(2).map(|p| (p[1] - p[0]).length()).fold(0.0, f64::max);
+    assert!(jump < 12.0, "no jump when it shows again: {jump}");
+}
+
+#[test]
+fn a_plain_spot_is_refused() {
+    let plain = |_: f64, _: f64, _: f64| [0.4f32; 3];
+    let env = ClipEnv { w: 160, h: 90, fps: 24.0, secs: 0.5, now: 0.0, key: 0x91A1_1111, seq: (160, 90), pic: plain };
+    let r = steady::point_path(&env, SteadyPoint { at: Vec2::new(80.0, 45.0), frame: 2 }, filmcraft_project::TrackMethod::PositionScaleRotation, None);
+    assert_eq!(r.err(), Some(StabilizerError::TooPlain));
+}
+
+/// A camera that wanders further than the allowed zoom can hide: the picture follows it as far as
+/// needed, so no frame shows a border.
+#[test]
+fn auto_scale_never_leaves_a_border() {
+    use super::temporal::{StabilizerPath, corrections, cover_scale};
+    let steps: Vec<Affine> = (0..200).map(|k| Affine::translate(2.0 + f64::from(k % 5) - 2.0, f64::from(k % 3) - 1.0)).collect();
+    for point in [None, Some(Vec2::new(60.0, 40.0))] {
+        let path = StabilizerPath { w: 480, h: 270, steps: steps.clone(), fps: 30.0, point, lost: 0 };
+        for still in [false, true] {
+            let max = 1.3;
+            let free = corrections(&path, 15.0, still, false, None);
+            let held = corrections(&path, 15.0, still, false, Some(max));
+            let shows = |corr: &[Affine]| corr.iter().any(|c| cover_scale(c, 480.0, 270.0, 1e3) > max + 1e-6);
+            assert!(!still || shows(&free), "holding this path still would show borders");
+            assert!(!shows(&held), "still {still}, point {point:?}");
+            assert!(held.iter().any(|c| c.e.abs() + c.f.abs() > 0.5), "it is still steadied");
+        }
+    }
+}
+
 /// The corrections of an analysed path are worked out once per set of settings, not for every
 /// rendered frame: smoothing the whole path took 0.8 ms per frame for a 30 s clip, 7 ms for 2
 /// minutes and 15 ms for 10 minutes.
@@ -2404,17 +2497,17 @@ mod stabilizer_corrections_cache {
                 Affine::translate(j as f64 * 0.4 - 2.0, ((k * 104_729 + seed) % 11) as f64 * 0.3 - 1.4)
             })
             .collect();
-        Arc::new(StabilizerPath { w: 480, h: 270, steps, fps: 30.0 })
+        Arc::new(StabilizerPath { w: 480, h: 270, steps, fps: 30.0, point: None, lost: 0 })
     }
 
     #[test]
     fn the_same_path_and_settings_are_worked_out_once_and_match_the_direct_result() {
         let p = path(400, 1);
         let cache = CorrectedCache::default();
-        let a = cache.get(&p, 15.0, false, false);
-        let b = cache.get(&p, 15.0, false, false);
+        let a = cache.get(&p, 15.0, false, false, None);
+        let b = cache.get(&p, 15.0, false, false, None);
         assert!(Arc::ptr_eq(&a, &b), "a second frame reuses the first frame's corrections");
-        let direct = corrections(&p, 15.0, false, false);
+        let direct = corrections(&p, 15.0, false, false, None);
         assert_eq!(a.corr.len(), direct.len());
         assert!(a.corr.iter().zip(&direct).all(|(x, y)| (x.a, x.b, x.c, x.d, x.e, x.f) == (y.a, y.b, y.c, y.d, y.e, y.f)), "same numbers as `corrections`");
     }
@@ -2423,22 +2516,22 @@ mod stabilizer_corrections_cache {
     fn other_settings_or_another_path_get_their_own_corrections() {
         let p = path(300, 2);
         let cache = CorrectedCache::default();
-        let base = cache.get(&p, 15.0, false, false);
+        let base = cache.get(&p, 15.0, false, false, None);
         for other in [
-            cache.get(&p, 16.0, false, false),
-            cache.get(&p, 15.0, true, false),
-            cache.get(&p, 15.0, false, true),
-            cache.get(&path(300, 2), 15.0, false, false),
+            cache.get(&p, 16.0, false, false, None),
+            cache.get(&p, 15.0, true, false, None),
+            cache.get(&p, 15.0, false, true, None),
+            cache.get(&path(300, 2), 15.0, false, false, None),
         ] {
             assert!(!Arc::ptr_eq(&base, &other));
         }
-        assert!(Arc::ptr_eq(&base, &cache.get(&p, 15.0, false, false)), "and the first set is still there");
+        assert!(Arc::ptr_eq(&base, &cache.get(&p, 15.0, false, false, None)), "and the first set is still there");
     }
 
     #[test]
     fn the_worst_border_matches_a_direct_scan_for_each_zoom_limit() {
         let p = path(500, 3);
-        let c = CorrectedCache::default().get(&p, 4.0, false, false);
+        let c = CorrectedCache::default().get(&p, 4.0, false, false, None);
         for max in [1.0, 1.2, 1.5, 4.0] {
             let direct = c.corr.iter().map(|x| cover_scale(x, 480.0, 270.0, max)).fold(1.0, f64::max);
             assert_eq!(c.worst_cover(480.0, 270.0, max), direct, "max {max}");
@@ -2453,8 +2546,8 @@ mod stabilizer_corrections_cache {
         let cache = CorrectedCache::default();
         for k in 0..100 {
             let smooth = 5.0 + k as f64 * 0.1;
-            let c = cache.get(&p, smooth, false, false);
-            let direct = corrections(&p, smooth, false, false);
+            let c = cache.get(&p, smooth, false, false, None);
+            let direct = corrections(&p, smooth, false, false, None);
             assert_eq!(c.corr[60].e, direct[60].e, "smooth {smooth}");
         }
     }
@@ -2534,17 +2627,17 @@ mod hostile_work {
 
     #[test]
     fn stabilizer_with_a_nan_smoothness_stays_finite() {
-        let path = StabilizerPath { w: 8, h: 8, steps: vec![Affine::translate(1.0, 0.5); 5], fps: 24.0 };
-        for a in corrections(&path, f64::NAN, false, false) {
+        let path = StabilizerPath { w: 8, h: 8, steps: vec![Affine::translate(1.0, 0.5); 5], fps: 24.0, point: None, lost: 0 };
+        for a in corrections(&path, f64::NAN, false, false, None) {
             assert!([a.a, a.b, a.c, a.d, a.e, a.f].iter().all(|v| v.is_finite()), "{a:?}");
         }
     }
 
     #[test]
     fn stabilizer_smoothing_radius_is_bounded() {
-        let path = StabilizerPath { w: 8, h: 8, steps: vec![Affine::IDENTITY; 3], fps: 24.0 };
+        let path = StabilizerPath { w: 8, h: 8, steps: vec![Affine::IDENTITY; 3], fps: 24.0, point: None, lost: 0 };
         let t = Instant::now();
-        let c = corrections(&path, 1e12, false, false);
+        let c = corrections(&path, 1e12, false, false, None);
         assert_eq!(c.len(), 4);
         assert!(t.elapsed() < Duration::from_secs(5), "{:?}", t.elapsed());
     }

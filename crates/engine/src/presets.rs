@@ -801,6 +801,7 @@ pub fn capture(it: &TrackItem, idx: &[usize], name: &str, description: &str, mod
         e.essential = false;
         // a preset file never carries a clip-specific analysis
         crate::stabilizer::clear_analysis(e);
+        crate::stabilizer::forget_point(e);
         for p in params_mut(e) {
             match mode {
                 None => {
@@ -862,6 +863,7 @@ pub fn instantiate(p: &EffectPreset, target: &TrackItem, size: (u32, u32)) -> Ve
     for e in &mut out {
         // an analysis belongs to the clip it was taken from (a preset file may carry one)
         crate::stabilizer::clear_analysis(e);
+        crate::stabilizer::forget_point(e);
         // Point params scale only when they are positions (the def kind says so)
         let point_ids: Vec<String> = e
             .def()

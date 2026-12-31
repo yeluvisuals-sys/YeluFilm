@@ -130,6 +130,10 @@ fn dist_to_poly(poly: &[Vec2], p: Vec2) -> f64 {
         .fold(f64::INFINITY, f64::min)
 }
 
+fn sum(parts: &[[f32; 3]]) -> [f32; 3] {
+    parts.iter().fold([0.0; 3], |s, p| [s[0] + p[0], s[1] + p[1], s[2] + p[2]])
+}
+
 /// Shi–Tomasi corners inside `region` (a polygon in `g`'s pixels), strongest first.
 pub fn features(g: &Gray, region: &[Vec2], max: usize, min_dist: f32) -> Vec<[f32; 2]> {
     if region.len() < 3 {
@@ -146,8 +150,22 @@ pub fn features(g: &Gray, region: &[Vec2], max: usize, min_dist: f32) -> Vec<[f3
         return Vec::new();
     }
     let (bw, bh) = ((x1 - x0 + 1) as usize, (y1 - y0 + 1) as usize);
-    // structure tensor response (min eigenvalue) over a 7×7 window, at pixels inside the region
+    // structure tensor response (min eigenvalue) over a 7×7 window, at pixels inside the region:
+    // the window's sums are taken along the rows first and then down the columns
     let r = 3;
+    let side = 2 * r as usize + 1;
+    let along: Vec<[f32; 3]> = (y0 - r..y1 + r + 1)
+        .into_par_iter()
+        .flat_map_iter(|y| {
+            let products: Vec<[f32; 3]> = (x0 - r..=x1 + r)
+                .map(|x| {
+                    let (gx, gy) = g.grad(x, y);
+                    [gx * gx, gx * gy, gy * gy]
+                })
+                .collect();
+            products.windows(side).map(sum).collect::<Vec<_>>()
+        })
+        .collect();
     let resp: Vec<f32> = (0..bw * bh)
         .into_par_iter()
         .map(|i| {
@@ -156,15 +174,8 @@ pub fn features(g: &Gray, region: &[Vec2], max: usize, min_dist: f32) -> Vec<[f3
             if !point_in(region, p.x, p.y) || dist_to_poly(region, p) < r as f64 {
                 return 0.0;
             }
-            let (mut a, mut b, mut c) = (0.0f32, 0.0f32, 0.0f32);
-            for dy in -r..=r {
-                for dx in -r..=r {
-                    let (gx, gy) = g.grad(x + dx, y + dy);
-                    a += gx * gx;
-                    b += gx * gy;
-                    c += gy * gy;
-                }
-            }
+            let column: [[f32; 3]; 7] = std::array::from_fn(|k| along[i + k * bw]);
+            let [a, b, c] = sum(&column);
             let tr = (a + c) * 0.5;
             tr - ((a - c) * (a - c) * 0.25 + b * b).sqrt()
         })

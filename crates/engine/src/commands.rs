@@ -4210,7 +4210,7 @@ fn build() -> Vec<CommandSpec> {
                 // otherwise malformed `mask` targets the effect's own parameter in both, instead
                 // of being "present" to the checks and "absent" to the edit.
                 let mask_arg = u64_p(p, "mask").map(|m| m as usize);
-                let stops_stabilizer = pid != "stabilize" && mask_arg.is_none();
+                let stops_stabilizer = pid != "stabilize" && mask_arg.is_none() && crate::stabilizer::needs_new_analysis(&pid);
                 // switching the flag off stops a running analysis (the stored one stays, so on again
                 // works while it is usable); on needs an analysis to show, so the next check can refuse it
                 let stabilize_off = pid == "stabilize" && mask_arg.is_none() && val.as_bool() == Some(false);
@@ -4256,12 +4256,11 @@ fn build() -> Vec<CommandSpec> {
                             format!("`{pid}` applies to new Lens Distortion instances only; this one was saved before it existed and ignores it"),
                         ));
                     }
-                    // Warp Stabilizer runs only while its Stabilize flag is set: changing any other
-                    // parameter stops the analysis (the caller cancels the job) and needs the
-                    // Stabilize button again, as Premiere does.
+                    // Warp Stabilizer runs only while its Stabilize flag is set: changing what it
+                    // measures stops the analysis (the caller cancels the job) and needs the
+                    // Stabilize button again.
                     if e.effect == "warp_stabilizer"
-                        && pid != "stabilize"
-                        && mask_arg.is_none()
+                        && stops_stabilizer
                         && let Some(sp) = e.param_mut("stabilize")
                     {
                         sp.value = filmcraft_project::ParamValue::Bool(false);
@@ -4491,7 +4490,7 @@ fn build() -> Vec<CommandSpec> {
                 }
                 Ok(())
             })?;
-            if let Some(idx) = effect_at {
+            if let Some(idx) = effect_at.filter(|_| crate::stabilizer::needs_new_analysis(&pid)) {
                 crate::stabilizer::cancel(s, c, idx);
             }
             Ok(Value::Null)
@@ -4895,10 +4894,13 @@ fn reset_params(e: &mut filmcraft_project::EffectInstance, only: Option<&str>, f
             }
         }
     }
-    // any reset of Warp Stabilizer changes what was analysed: the flag goes off and the analysis
-    // goes with it, so the button has to be pressed again
-    if any {
+    // a reset that changes what Warp Stabilizer analysed: the flag goes off and the analysis goes
+    // with it, so the button has to be pressed again
+    if any && only.is_none_or(crate::stabilizer::needs_new_analysis) {
         crate::stabilizer::clear_analysis(e);
+    }
+    if only.is_none() {
+        crate::stabilizer::forget_point(e);
     }
     any
 }
