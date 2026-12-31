@@ -396,6 +396,11 @@ pub struct Mask {
     /// dropping it.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub color: Option<serde_json::Value>,
+    /// A picture per frame that takes the path's place: the selection of a person, the sky or an object. Feather,
+    /// expansion, opacity, inverted and mode work on it as on a path. An optional field, so no schema step: a build
+    /// without it falls back to the path, which outlines the selection's box.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub matte: Option<std::sync::Arc<crate::matte::Matte>>,
 }
 
 /// Mask parameter ids (keyframe commands address them with `"mask": n`).
@@ -413,6 +418,7 @@ impl Mask {
             mode: MaskMode::Add,
             track_method: TrackMethod::default(),
             color: None,
+            matte: None,
         }
     }
     pub fn param(&self, id: &str) -> Option<&Param> {
