@@ -142,9 +142,9 @@ impl Editor {
 }
 
 struct Open {
+    // First, so it is closed before the editor goes: it shows a part of it.
+    window: window::Window,
     editor: Editor,
-    // Closed before the editor goes: it shows a part of it.
-    window: Option<window::Window>,
 }
 
 thread_local! {
@@ -163,11 +163,9 @@ pub fn tick() {
     if state.is_some() || !values.is_empty() {
         open.editor.show(state.as_deref(), &values);
     }
-    let closed = open.window.as_ref().is_none_or(window::Window::is_closed);
+    let closed = open.window.is_closed();
     publish(&mut open.editor, closed);
-    if closed {
-        end(open);
-    } else {
+    if !closed {
         OPEN.set(Some(open));
     }
 }
@@ -186,14 +184,9 @@ fn publish(editor: &mut Editor, last: bool) {
     });
 }
 
-fn end(mut open: Open) {
-    drop(open.window.take());
-}
-
 fn close() {
     if let Some(mut open) = OPEN.take() {
         publish(&mut open.editor, true);
-        end(open);
     }
 }
 
@@ -210,7 +203,7 @@ impl PluginWindow for Windows {
             let editor = Editor::new(Arc::clone(&entry), instance, &values, &state);
             let window = window::Window::open(&editor.instance, &entry.info.name)?;
             *lock(&SHARED) = Some(Shared { entry: Some(entry), open: true, values, state, ..Shared::default() });
-            OPEN.set(Some(Open { editor, window: Some(window) }));
+            OPEN.set(Some(Open { window, editor }));
             Ok(())
         });
         opened.unwrap_or_else(|| Err("no thread for sound plug-ins".into()))
