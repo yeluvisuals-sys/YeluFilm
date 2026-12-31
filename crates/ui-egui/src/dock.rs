@@ -809,7 +809,7 @@ mod legacy {
 }
 
 /// Height of the Color Nodes strip in the Color workspace: its rows, whatever the window size.
-const NODES_HEIGHT: f32 = 146.0;
+const NODES_HEIGHT: f32 = 176.0;
 /// The width of the Tools panel in the built-in workspaces, in points: one column of tools, with the rail's padding
 /// on both sides.
 const TOOLS_WIDTH: f32 = 40.0;
