@@ -304,6 +304,8 @@ pub struct FilmcraftApp {
     /// The second press of a double click on the Program picture, while the transform box that the first click let go
     /// of holds it.
     pub(crate) second_press: Option<panels::transform_handles::SecondPress>,
+    /// The Smart Selection panel's state.
+    pub(crate) smart: panels::smart_select::SmartState,
     /// The click in the Program picture that stabilizing on a point waits for.
     pub(crate) steady_point: Option<panels::stabilize::Pointing>,
     /// The armed eyedropper.

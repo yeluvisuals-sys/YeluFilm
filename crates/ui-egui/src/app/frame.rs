@@ -115,6 +115,10 @@ impl FilmcraftApp {
                                 tl!("Downloading").to_string()
                             } else if let Some(clip) = job.label.strip_prefix("Stabilizing ") {
                                 format!("{} {clip}", tl!("Stabilizing"))
+                            } else if job.label.starts_with("Smart Selection: ") {
+                                tl!("Selecting").to_string()
+                            } else if job.label.starts_with("Follow: ") {
+                                tl!("Following").to_string()
                             } else if job.label.starts_with("Transcribe ") {
                                 tl!("Transcribing").to_string()
                             } else {

@@ -1,0 +1,16 @@
+[package]
+name = "filmcraft-select"
+description = "YeluFilm smart selection: finds a person, an object or the sky in a picture and follows it through a clip, on this computer (MobileSAM, YOLOX and DeepLab on rten, CPU)"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+rayon = { workspace = true }
+rten = { version = "0.28", default-features = false, features = ["onnx_format"] }
+rten-tensor = "0.28"
+thiserror = { workspace = true }

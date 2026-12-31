@@ -79,6 +79,7 @@ pub(crate) fn point(app: &mut FilmcraftApp) -> Result<Value, String> {
         app.stop();
     }
     crate::panels::eyedropper::disarm(app);
+    crate::panels::smart_select::stop_pointing(app);
     app.show_panel(crate::dock::PanelKind::Program);
     app.steady_point = Some(Pointing::default());
     Ok(json!({"waiting": "point"}))

@@ -16,11 +16,13 @@
 //! linear ramp across the boundary: exact for straight edges, antialiased everywhere), and a
 //! feathered mask falls off smoothly over `feather` pixels centred on the (expanded) edge — a true
 //! distance falloff, so corners round off and the width is the same along the whole contour.
+//! A mask with a [`filmcraft_project::Matte`] reads its coverage from that picture instead ([`Raster`]): as it is, or,
+//! once it is feathered or expanded, from the signed distance to its half-covered edge with the same falloff.
 //! Masks combine top to bottom with their [`MaskMode`]. All of this runs in linear light on the
 //! premultiplied working image: a masked effect is `lerp(original, effected, coverage)` per
 //! channel, an opacity mask scales the layer's premultiplied pixels.
 
-use filmcraft_project::{EffectInstance, Mask, MaskMode};
+use filmcraft_project::{EffectInstance, Mask, MaskMode, Matte};
 use filmcraft_time::Tick;
 use rayon::prelude::*;
 
@@ -40,6 +42,125 @@ pub struct FlatMask {
     pub opacity: f32,
     pub inverted: bool,
     pub mode: MaskMode,
+    /// The picture that takes the polygon's place (`pts` is empty then).
+    pub raster: Option<Raster>,
+}
+
+/// A matte frame placed on the working image. `GpuMask` doesn't draw it: masked layers render on the CPU.
+#[derive(Clone, Debug, PartialEq)]
+pub struct Raster {
+    w: usize,
+    h: usize,
+    /// Matte pixels per working pixel.
+    scale: [f32; 2],
+    /// The coverage 0..1, or with `distance` the signed distance to the edge in working pixels (positive inside).
+    values: Vec<f32>,
+    distance: bool,
+}
+
+impl Raster {
+    fn new(matte: &Matte, t: Tick, px_scale: f32, distance: bool) -> Option<Self> {
+        let (w, h) = (matte.width() as usize, matte.height() as usize);
+        let coverage = matte.coverage_at(t)?;
+        let across = |side: usize, clip: u32| side as f32 / (clip as f32 * px_scale).max(1e-3);
+        let scale = [across(w, matte.clip().0), across(h, matte.clip().1)];
+        let mut values: Vec<f32> = coverage.into_iter().map(|c| f32::from(c) / 255.0).collect();
+        if distance {
+            values = signed_distance(&values, w, h);
+            // matte pixels → working pixels
+            let k = 2.0 / (scale[0] + scale[1]).max(1e-6);
+            values.iter_mut().for_each(|d| *d *= k);
+        }
+        Some(Self { w, h, scale, values, distance })
+    }
+
+    /// The value at a working-pixel position, bilinear, held at the picture's border.
+    fn sample(&self, x: f32, y: f32) -> f32 {
+        let at = |v: f32, scale: f32, n: usize| {
+            let v = (v * scale - 0.5).clamp(0.0, (n - 1) as f32);
+            let i = (v as usize).min(n - 1);
+            (i, (i + 1).min(n - 1), v - i as f32)
+        };
+        let (x0, x1, fx) = at(x, self.scale[0], self.w);
+        let (y0, y1, fy) = at(y, self.scale[1], self.h);
+        let row = |y: usize| {
+            let (a, b) = (self.values[y * self.w + x0], self.values[y * self.w + x1]);
+            a + (b - a) * fx
+        };
+        let (a, b) = (row(y0), row(y1));
+        a + (b - a) * fy
+    }
+
+    /// The mask's shape at a working-pixel position, before opacity and inversion.
+    fn shape(&self, m: &FlatMask, x: f32, y: f32) -> f32 {
+        let v = self.sample(x, y);
+        if self.distance { falloff(v + m.expansion, m.feather) } else { v }
+    }
+}
+
+/// Signed distance in pixels from every pixel to the half-covered edge of `coverage` (positive inside): the exact
+/// Euclidean transform of Felzenszwalb & Huttenlocher (Theory of Computing 8, 2012), rows then columns, once for each
+/// side of the edge.
+fn signed_distance(coverage: &[f32], w: usize, h: usize) -> Vec<f32> {
+    let to = |inside: bool| -> Vec<f32> {
+        let mut d: Vec<f32> = coverage.iter().map(|c| if (*c >= 0.5) == inside { 0.0 } else { FAR }).collect();
+        d.par_chunks_mut(w).for_each(distance_line);
+        let mut turned: Vec<f32> = vec![0.0; d.len()];
+        turned.par_chunks_mut(h).enumerate().for_each(|(x, column)| {
+            for (y, v) in column.iter_mut().enumerate() {
+                *v = d[y * w + x];
+            }
+            distance_line(column);
+        });
+        turned
+    };
+    let (inner, outer) = (to(false), to(true));
+    (0..w * h)
+        .map(|i| {
+            let at = (i % w) * h + i / w;
+            let (a, b) = (inner[at].sqrt(), outer[at].sqrt());
+            // the edge runs half a pixel before the first pixel of the other side
+            if a > 0.0 { a - 0.5 } else { 0.5 - b }
+        })
+        .collect()
+}
+
+/// Squared distance of a pixel with no edge anywhere.
+const FAR: f32 = 1e12;
+
+/// One pass of the distance transform: `f[i] = min over j of f[j] + (i - j)²`.
+fn distance_line(f: &mut [f32]) {
+    let n = f.len();
+    let source: Vec<f32> = f.to_vec();
+    // the parabolas of the lower envelope and where each one starts
+    let mut hull: Vec<(usize, f32)> = Vec::with_capacity(n);
+    for (q, &fq) in source.iter().enumerate() {
+        if fq >= FAR {
+            continue;
+        }
+        let mut start = f32::NEG_INFINITY;
+        while let Some(&(p, from)) = hull.last() {
+            let (qf, pf) = (q as f32, p as f32);
+            start = ((fq + qf * qf) - (source[p] + pf * pf)) / (2.0 * (qf - pf));
+            if start > from {
+                break;
+            }
+            hull.pop();
+            start = f32::NEG_INFINITY;
+        }
+        hull.push((q, start));
+    }
+    if hull.is_empty() {
+        return;
+    }
+    let mut k = 0;
+    for (i, out) in f.iter_mut().enumerate() {
+        while hull.get(k + 1).is_some_and(|next| next.1 < i as f32) {
+            k += 1;
+        }
+        let p = hull[k].0;
+        *out = (i as f32 - p as f32).powi(2) + source[p];
+    }
 }
 
 /// Flatten the active masks (mode ≠ None) at clip time `t`. `px_scale` = working pixels per clip pixel.
@@ -49,16 +170,16 @@ pub fn prepare(masks: &[Mask], t: Tick, px_scale: f32) -> Vec<FlatMask> {
         .iter()
         .filter(|m| m.mode != MaskMode::None)
         .map(|m| {
-            let path = m.path_at(t);
-            let pts = path.flatten(FLATTEN_TOLERANCE / s.max(1e-6)).into_iter().map(|p| [(p.x * s) as f32, (p.y * s) as f32]).collect();
-            FlatMask {
-                pts,
-                feather: (m.feather.f64_at(t).max(0.0) * s) as f32,
-                expansion: (m.expansion.f64_at(t) * s) as f32,
-                opacity: (m.opacity.f64_at(t) / 100.0).clamp(0.0, 1.0) as f32,
-                inverted: m.inverted,
-                mode: m.mode,
-            }
+            let feather = (m.feather.f64_at(t).max(0.0) * s) as f32;
+            let expansion = (m.expansion.f64_at(t) * s) as f32;
+            let raster = m.matte.as_ref().and_then(|matte| Raster::new(matte, t, px_scale, feather > 0.0 || expansion != 0.0));
+            // a matte that can't be read selects nothing, rather than the box its path outlines
+            let pts = if m.matte.is_some() {
+                Vec::new()
+            } else {
+                m.path_at(t).flatten(FLATTEN_TOLERANCE / s.max(1e-6)).into_iter().map(|p| [(p.x * s) as f32, (p.y * s) as f32]).collect()
+            };
+            FlatMask { pts, feather, expansion, opacity: (m.opacity.f64_at(t) / 100.0).clamp(0.0, 1.0) as f32, inverted: m.inverted, mode: m.mode, raster }
         })
         .collect()
 }
@@ -92,6 +213,13 @@ fn seg_dist2(px: f32, py: f32, a: [f32; 2], b: [f32; 2]) -> f32 {
 fn mask_row(m: &FlatMask, y: usize, out: &mut [f32]) {
     let n = m.pts.len();
     let py = y as f32 + 0.5;
+    if let Some(raster) = &m.raster {
+        for (x, o) in out.iter_mut().enumerate() {
+            let c = raster.shape(m, x as f32 + 0.5, py);
+            *o = m.opacity * if m.inverted { 1.0 - c } else { c };
+        }
+        return;
+    }
     let b = band(m);
     let value = |sd: f32| {
         let c = falloff(sd + m.expansion, m.feather);
@@ -230,7 +358,7 @@ pub fn coverage_at(masks: &[FlatMask], x: f32, y: f32) -> Option<f32> {
         }
         let d = if n < 3 { band(m) } else { d2.sqrt().min(band(m)) };
         let sd = if wind != 0 && n >= 3 { d } else { -d };
-        let c = falloff(sd + m.expansion, m.feather);
+        let c = m.raster.as_ref().map_or_else(|| falloff(sd + m.expansion, m.feather), |raster| raster.shape(m, x, y));
         let v = m.opacity * if m.inverted { 1.0 - c } else { c };
         acc = m.mode.combine(acc, v).clamp(0.0, 1.0);
     }
@@ -321,6 +449,50 @@ mod tests {
                 assert!((r - c[y * w + x]).abs() < 1e-5, "({x},{y}) {r} vs {}", c[y * w + x]);
             }
         }
+    }
+
+    /// A 40 × 40 clip with a matte that covers x 10..30, y 10..30 (20 × 20 matte pixels).
+    fn square_matte(feather: f64) -> Mask {
+        let mut matte = Matte::new(20, 20, (40, 40)).unwrap();
+        let px: Vec<u8> = (0..400).map(|i| if (5..15).contains(&(i % 20)) && (5..15).contains(&(i / 20)) { 255 } else { 0 }).collect();
+        assert!(matte.put(Tick(0), &px));
+        let mut m = mask(MaskPath::rect(0.0, 0.0, 40.0, 40.0), feather);
+        m.matte = Some(std::sync::Arc::new(matte));
+        m
+    }
+
+    #[test]
+    fn a_matte_covers_where_its_picture_does() {
+        for scale in [1.0, 0.5] {
+            let side = (40.0 * scale) as usize;
+            let c = effect_coverage(&[square_matte(0.0)], Tick(0), scale, side, side).unwrap();
+            let at = |x: f32, y: f32| c[(y * scale) as usize * side + (x * scale) as usize];
+            assert_eq!((at(20.0, 20.0), at(4.0, 20.0), at(20.0, 36.0)), (1.0, 0.0, 0.0), "scale {scale}");
+        }
+    }
+
+    #[test]
+    fn a_matte_grows_and_softens_like_a_path() {
+        let path = mask(MaskPath::rect(10.0, 10.0, 30.0, 30.0), 6.0);
+        for expansion in [-4.0, 0.0, 4.0] {
+            let cover = |mut m: Mask| {
+                m.expansion.value = filmcraft_project::ParamValue::Float(expansion);
+                effect_coverage(&[m], Tick(0), 1.0, 40, 40).unwrap()
+            };
+            let (a, b) = (cover(square_matte(6.0)), cover(path.clone()));
+            // along the middle row, where both edges are straight
+            for x in 0..40 {
+                let (a, b) = (a[20 * 40 + x], b[20 * 40 + x]);
+                assert!((a - b).abs() < 0.15, "expansion {expansion}, x {x}: {a} vs {b}");
+            }
+        }
+    }
+
+    #[test]
+    fn an_unreadable_matte_selects_nothing() {
+        let mut m = square_matte(0.0);
+        m.matte = Some(std::sync::Arc::new(Matte::new(20, 20, (40, 40)).unwrap()));
+        assert!(effect_coverage(&[m], Tick(0), 1.0, 40, 40).unwrap().iter().all(|c| *c == 0.0));
     }
 
     /// An effect's mask outline is placed by the uncapped ratio, not the capped effect-size scale.

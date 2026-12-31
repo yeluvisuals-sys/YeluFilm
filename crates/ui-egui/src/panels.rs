@@ -68,6 +68,7 @@ pub mod sequence_settings;
 pub mod settings;
 pub(crate) mod shortcuts;
 pub mod slip_monitor;
+pub(crate) mod smart_select;
 pub(crate) mod sounds;
 pub mod speech_model;
 pub mod stabilize;
@@ -242,6 +243,7 @@ pub fn show(app: &mut FilmcraftApp, ui: &mut egui::Ui, p: PanelKind, rect: egui:
         PanelKind::AudioMeters => meters::show(app, ui),
         PanelKind::LumetriColor => lumetri::show(app, ui, rect),
         PanelKind::ColorNodes => nodes::show(app, ui, rect),
+        PanelKind::SmartSelect => smart_select::show(app, ui, rect),
         PanelKind::Properties if graphics::graphic_selected(app) => graphics::properties(app, ui, rect),
         PanelKind::Properties if text::caption_selected(app) => text::caption_properties(app, ui, rect),
         PanelKind::Properties => effect_controls::properties_panel(app, ui, rect),

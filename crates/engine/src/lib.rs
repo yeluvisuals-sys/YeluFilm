@@ -26,6 +26,7 @@ pub mod export_tools;
 mod folder_edit;
 #[cfg(not(target_arch = "wasm32"))]
 mod folder_recovery;
+pub mod follow;
 pub mod graphic_templates;
 pub mod graphics;
 pub mod interchange;
@@ -74,6 +75,7 @@ pub mod settings;
 pub mod shortcut_presets;
 pub mod shortcuts;
 pub mod slip;
+pub mod smart_select;
 pub mod social;
 pub mod sound_library;
 pub mod source_monitor;
@@ -732,6 +734,10 @@ pub struct Session {
     pub media_jobs: Vec<proxies::PendingJob>,
     /// Mask tracking jobs whose keyframes are still being written.
     pub mask_jobs: Vec<masks::PendingTrack>,
+    /// Clips that are learning to follow something in the picture.
+    pub follow_jobs: Vec<follow::PendingFollow>,
+    /// Smart selections whose frames are still being made.
+    pub select_jobs: Vec<smart_select::PendingSelect>,
     /// Scene Edit Detection jobs whose results are applied when they finish.
     pub scene_jobs: Vec<scene_detect::PendingScene>,
     /// Warp Stabilizer analyses still running (the effect's Stabilize button).
@@ -926,6 +932,8 @@ impl Session {
             offline: Default::default(),
             media_jobs: Vec::new(),
             mask_jobs: Vec::new(),
+            follow_jobs: Vec::new(),
+            select_jobs: Vec::new(),
             scene_jobs: Vec::new(),
             stabilizer_jobs: Vec::new(),
             plugin_window: None,
@@ -1037,6 +1045,8 @@ impl Session {
     pub fn poll_persistence(&mut self) {
         proxies::poll(self);
         masks::poll(self);
+        follow::poll(self);
+        smart_select::poll(self);
         scene_detect::poll(self);
         stabilizer::poll(self);
         self.poll_reads();
@@ -1155,6 +1165,12 @@ impl Session {
         // `poll_persistence`: apply background mask tracking before each command (#3302)
         if self.exec_depth == 0 && !self.mask_jobs.is_empty() {
             masks::poll(self);
+        }
+        if self.exec_depth == 0 && !self.follow_jobs.is_empty() {
+            follow::poll(self);
+        }
+        if self.exec_depth == 0 && !self.select_jobs.is_empty() {
+            smart_select::poll(self);
         }
         // Likewise, a finished Warp Stabilizer analysis is saved into the project before the
         // next headless command (e.g. `jobs.list`, then `file.save`), not only on a UI frame.

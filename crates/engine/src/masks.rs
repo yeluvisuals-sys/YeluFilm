@@ -721,6 +721,9 @@ fn track(s: &mut Session, p: &Value) -> Result<Value> {
         .or(sel.filter(|x| x.clip == clip && x.effect == ei).map(|x| x.mask))
         .ok_or_else(|| bad("masks.track", "need `mask`"))?;
     let mask = it.effects[ei].masks.get(mi).cloned().ok_or_else(|| bad("masks.track", format!("no mask {mi}")))?;
+    if mask.matte.is_some() {
+        return Err(bad("masks.track", "a smart selection already follows the picture"));
+    }
     if s.mask_jobs.iter().any(|j| j.target.clip == clip && j.target.effect == ei && j.target.mask == mi) {
         return Err(bad("masks.track", "this mask is already being tracked"));
     }

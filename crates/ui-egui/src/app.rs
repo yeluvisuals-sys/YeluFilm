@@ -91,6 +91,7 @@ impl FilmcraftApp {
             second_press: None,
             steady_point: None,
             eyedropper: Default::default(),
+            smart: Default::default(),
             graphics_tools: Default::default(),
             theme,
             catalog_cache: None,

@@ -29,6 +29,8 @@ pub enum PanelKind {
     AudioTrackMixer,
     LumetriColor,
     ColorNodes,
+    /// Smart Selection: AI masks, cutting out and following.
+    SmartSelect,
     LumetriScopes,
     EssentialGraphics,
     EssentialSound,
@@ -48,7 +50,7 @@ pub enum PanelKind {
 }
 
 impl PanelKind {
-    pub const ALL: [PanelKind; 31] = [
+    pub const ALL: [PanelKind; 32] = [
         PanelKind::Project,
         PanelKind::MediaBrowser,
         PanelKind::Libraries,
@@ -67,6 +69,7 @@ impl PanelKind {
         PanelKind::AudioTrackMixer,
         PanelKind::LumetriColor,
         PanelKind::ColorNodes,
+        PanelKind::SmartSelect,
         PanelKind::LumetriScopes,
         PanelKind::EssentialGraphics,
         PanelKind::EssentialSound,
@@ -105,6 +108,7 @@ impl PanelKind {
             PanelKind::AudioTrackMixer => "Audio Track Mixer",
             PanelKind::LumetriColor => "Color Grading",
             PanelKind::ColorNodes => "Color Nodes",
+            PanelKind::SmartSelect => "Smart Selection",
             PanelKind::LumetriScopes => "Video Scopes",
             PanelKind::EssentialGraphics => "Essential Graphics",
             PanelKind::EssentialSound => "Essential Sound",
@@ -869,7 +873,7 @@ fn workspace_root(name: &str) -> Node<PanelKind> {
                 hsplit(Ratio(0.5), tabs(&[Source, EffectControls, AudioClipMixer], 1), tabs(&[Program], 0)),
                 hsplit(Ratio(0.3), tabs(&[Project, MediaBrowser, Info, Markers, History], 0), bottom_editing()),
             ),
-            vsplit(Ratio(0.5), tabs(&[Effects], 0), tabs(&[EssentialGraphics], 0)),
+            vsplit(Ratio(0.5), tabs(&[Effects], 0), tabs(&[SmartSelect, EssentialGraphics], 0)),
         ),
         "Audio" => hsplit(
             Ratio(0.8),
@@ -931,7 +935,7 @@ fn workspace_root(name: &str) -> Node<PanelKind> {
             hsplit(
                 Ratio(0.72),
                 hsplit(Ratio(0.5), tabs(&[Source, EffectControls, AudioClipMixer, Metadata], 0), tabs(&[Program], 0)),
-                tabs(&[Properties, EssentialGraphics, Text, MusicAndSounds], 0),
+                tabs(&[Properties, SmartSelect, EssentialGraphics, Text, MusicAndSounds], 0),
             ),
             hsplit(Ratio(0.29), tabs(&[Project, MediaBrowser, Libraries, Info, Effects, Markers, History], 0), bottom_editing()),
         ),

@@ -1,0 +1,8 @@
+asset:        sam_decoder.onnx
+title:        MobileSAM prompt encoder and mask decoder
+author:       Chaoning Zhang and the MobileSAM authors; based on Segment Anything by Meta Platforms, Inc. and affiliates
+source:       https://github.com/ChaoningZhang/MobileSAM (weights/mobile_sam.pt)
+license:      Apache-2.0
+license-file: LICENSE-APACHE (repository root)
+added:        2026-12-30 by YeluFilm contributors
+notes:        Changed from the original: converted to ONNX, weights stored in half precision.

@@ -1,7 +1,7 @@
 use serde_json::json;
 
 use crate::Session;
-use filmcraft_project::ClipId;
+use filmcraft_project::{ClipId, MaskMode, TrackKind};
 use filmcraft_time::Tick;
 
 fn demo() -> (Session, ClipId) {
@@ -641,4 +641,113 @@ fn a_mask_edit_past_the_out_point_leaves_one_key_in_the_last_frame() {
     s.execute("masks.set", set).unwrap();
     assert_eq!(times(&s), vec![mt], "the key saved on the last tick is replaced");
     assert_eq!(s.execute("masks.list", json!({"clip": clip.0})).unwrap()["masks"][0]["feather"], 25.0);
+}
+
+/// The tracking session with a sticker (a graphic clip) from frame 5 to 40 on a track above the footage.
+fn sticker_session() -> (Session, ClipId) {
+    let (mut s, _) = tracking_session();
+    let rate = filmcraft_time::FrameRate::FPS_24;
+    let seq = s.state.active_sequence.unwrap();
+    let mut p = (*s.project).clone();
+    let item = p.add_item("sticker", filmcraft_project::Label::Iris, filmcraft_project::ItemKind::Graphic { width: 320, height: 240, rate }, None);
+    let range = filmcraft_time::TimeRange::new(rate.tick_of(5), rate.tick_of(35));
+    let sticker = p.make_track_item(item, TrackKind::Video, rate.tick_of(5), range, rate).unwrap();
+    let id = sticker.id;
+    let mut above = p.sequence(seq).unwrap().video_tracks[0].clone();
+    above.id = filmcraft_project::TrackId(987_654);
+    above.items = vec![sticker];
+    p.sequence_mut(seq).unwrap().video_tracks.push(above);
+    s.project = std::sync::Arc::new(p);
+    s.state.selection = vec![id];
+    (s, id)
+}
+
+#[test]
+fn a_sticker_follows_the_thing_under_it() {
+    let (mut s, id) = sticker_session();
+    let rate = filmcraft_time::FrameRate::FPS_24;
+    s.set_playhead(rate.tick_of(20));
+    let spot = filmcraft_geom::Vec2::new(12.0, -8.0);
+    let at = truth(20.0).apply(spot);
+    s.execute("motion.follow", json!({"at": [at.x, at.y], "scale": true, "rotation": true, "wait": true})).unwrap();
+    assert!(s.follow_jobs.is_empty());
+    let sticker = |s: &Session| s.active_sequence().unwrap().find_item(id).unwrap().1.clone();
+    let it = sticker(&s);
+    let motion = it.effect("motion").unwrap();
+    // the sticker's centre rides on the same spot of the disc on every frame both clips show
+    let centre = truth(20.0).inverse().unwrap().apply(filmcraft_geom::Vec2::new(160.0, 120.0));
+    for f in 5i64..40 {
+        let t = it.effect_time_at(rate.tick_of(f));
+        let (now, due) = (motion.vec2_at("position", t), truth(f as f64).apply(centre));
+        assert!((now - due).length() < 2.5, "frame {f}: {now:?}, due {due:?}");
+    }
+    assert_eq!(motion.params["position"].keyframes.len(), 35);
+    s.execute("motion.stopFollowing", json!({})).unwrap();
+    assert!(!sticker(&s).effect("motion").unwrap().is_animated());
+    s.execute("edit.undo", json!({})).unwrap();
+    s.execute("edit.undo", json!({})).unwrap();
+    assert!(!sticker(&s).effect("motion").unwrap().is_animated(), "following is one undo step");
+}
+
+#[test]
+fn following_says_why_it_cannot_start() {
+    let (mut s, _) = sticker_session();
+    let rate = filmcraft_time::FrameRate::FPS_24;
+    assert!(s.execute("motion.follow", json!({"at": [150, 120], "wait": true})).is_err(), "the playhead is before the sticker");
+    s.set_playhead(rate.tick_of(20));
+    assert!(s.execute("motion.follow", json!({"at": [900, 120], "wait": true})).is_err(), "no picture there");
+    s.execute("motion.follow", json!({"at": [3, 3], "radius": 4, "wait": true})).unwrap();
+    assert!(!s.active_sequence().unwrap().find_item(s.state.selection[0]).unwrap().1.effect("motion").unwrap().is_animated(), "no detail to hold on to");
+}
+
+/// Smart selections in tests take what is bright: here the disc.
+#[test]
+fn a_smart_selection_covers_every_frame_and_is_one_undo_step() {
+    let (mut s, id) = tracking_session();
+    let rate = filmcraft_time::FrameRate::FPS_24;
+    let clip = |s: &Session| s.active_sequence().unwrap().find_item(id).unwrap().1.clone();
+    let before = clip(&s).effects.len();
+    s.set_playhead(rate.tick_of(12));
+    s.execute("masks.smartSelect", json!({"what": "person", "use": "blur", "wait": true})).unwrap();
+    let it = clip(&s);
+    assert_eq!(it.effects.len(), before + 1);
+    let blur = it.effects.last().unwrap();
+    let matte = blur.masks[0].matte.clone().unwrap();
+    assert!(blur.masks[0].inverted, "the background is blurred, not the person");
+    let shown = (0..).map(|f| rate.tick_of(f)).take_while(|t| *t < it.end()).count();
+    assert_eq!(matte.frames().len(), shown);
+    // one more thing joins the selection, another leaves it
+    let at = blur_index(&it);
+    s.execute("masks.smartSelect", json!({"what": "sky", "effect": at, "mode": "add", "wait": true})).unwrap();
+    s.execute("masks.smartSelect", json!({"what": "sky", "effect": at, "mode": "subtract", "wait": true})).unwrap();
+    let masks = clip(&s).effects[at].masks.clone();
+    assert_eq!(masks.iter().map(|m| (m.inverted, m.mode)).collect::<Vec<_>>(), [(true, MaskMode::Add), (true, MaskMode::Intersect), (false, MaskMode::Add)]);
+    for _ in 0..3 {
+        s.execute("edit.undo", json!({})).unwrap();
+    }
+    assert_eq!(clip(&s).effects.len(), before);
+}
+
+fn blur_index(it: &filmcraft_project::TrackItem) -> usize {
+    it.effects.iter().position(|e| e.effect == "gaussian_blur").unwrap()
+}
+
+#[test]
+fn undoing_a_smart_selection_while_it_is_made_stops_it() {
+    let (mut s, id) = tracking_session();
+    s.execute("masks.smartSelect", json!({"what": "person"})).unwrap();
+    let start = std::time::Instant::now();
+    let selected = |s: &Session| s.active_sequence().unwrap().find_item(id).unwrap().1.effect("opacity").unwrap().masks.len();
+    while selected(&s) == 0 && start.elapsed().as_secs() < 60 {
+        s.poll_persistence();
+        std::thread::yield_now();
+    }
+    assert_eq!(selected(&s), 1);
+    s.execute("edit.undo", json!({})).unwrap();
+    while !s.select_jobs.is_empty() && start.elapsed().as_secs() < 60 {
+        s.poll_persistence();
+        std::thread::yield_now();
+    }
+    assert!(s.select_jobs.is_empty());
+    assert_eq!(selected(&s), 0);
 }
