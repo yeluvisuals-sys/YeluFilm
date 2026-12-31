@@ -21,6 +21,13 @@ BIZ UDMincho, Noto Sans CJK SC, Noto Sans Arabic, Noto Sans Thai, Noto Sans Geor
 Public-domain film and NASA frames and CC0 music shown in README screenshots (docs/images/) — public domain / CC0-1.0. See ATTRIBUTION.md.
 
 
+Selection models (crates/select/models, part of the program) - Apache-2.0, see LICENSE-APACHE
+--------------------------------------------------------------------------------------------
+MobileSAM, copyright Chaoning Zhang and the MobileSAM authors, based on Segment Anything,
+copyright Meta Platforms, Inc. and affiliates. YOLOX-s, copyright Megvii Inc. and its affiliates.
+DeepLab v3+ (MobileNet v2, ADE20K), copyright The TensorFlow Authors. All four files were converted
+to ONNX or to half precision for YeluFilm. Details are in ATTRIBUTION.md.
+
 egui icon font subset (dependency asset)
 ----------------------------------------
 epaint_default_fonts 0.37 embeds egui-icons.ttf, a five-glyph subset of

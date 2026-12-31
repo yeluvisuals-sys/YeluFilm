@@ -97,6 +97,10 @@ pub(crate) fn canvas_controls(app: &mut FilmcraftApp, ui: &mut egui::Ui) {
         return;
     }
     let Some(mask) = item.effects.get(sel.effect).and_then(|e| e.masks.get(sel.mask)) else { return };
+    // a smart selection has no path to drag
+    if mask.matte.is_some() {
+        return;
+    }
     let mt = item.effect_time_at(ph);
     let Some(to_doc) = clip_to_doc(app, &item, mt) else { return };
     let path = mask.path_at(mt);

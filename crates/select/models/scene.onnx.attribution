@@ -1,0 +1,8 @@
+asset:        scene.onnx
+title:        DeepLab v3+ (MobileNet v2, ADE20K classes)
+author:       The TensorFlow Authors
+source:       https://github.com/tensorflow/models/tree/master/research/deeplab (deeplabv3_mnv2_ade20k_train_2018_12_03)
+license:      Apache-2.0
+license-file: LICENSE-APACHE (repository root)
+added:        2026-12-30 by YeluFilm contributors
+notes:        Changed from the original: converted to ONNX, weights stored in half precision; tells sky, water, plants and buildings apart.

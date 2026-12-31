@@ -293,8 +293,12 @@ fn picture_canvas(app: &mut FilmcraftApp, ui: &mut egui::Ui, picture: PicturePas
     if which == Which::Program && !reference && app.eyedropper.focus {
         canvas = canvas.request_focus(FocusRequest::Take);
     }
-    let armed = which == Which::Program && !reference && !cinema && crate::panels::eyedropper::is_armed(app);
-    if armed {
+    let pointing = which == Which::Program && !reference && !cinema && crate::panels::smart_select::is_pointing(app);
+    if pointing && crate::panels::smart_select::take_focus(app) {
+        canvas = canvas.request_focus(FocusRequest::Take);
+    }
+    let armed = pointing || which == Which::Program && !reference && !cinema && crate::panels::eyedropper::is_armed(app);
+    if armed && !pointing {
         crate::panels::eyedropper::prepare(app);
     }
     if which == Which::Source && !reference && !cinema {
@@ -333,7 +337,11 @@ fn picture_canvas(app: &mut FilmcraftApp, ui: &mut egui::Ui, picture: PicturePas
                                 point.x >= 0.0 && point.y >= 0.0 && point.x < doc.x1 && point.y < doc.y1
                             }));
                     }
-                    if armed {
+                    if pointing {
+                        if let Some(tool) = crate::panels::smart_select::tool(app) {
+                            hosted = Some(ToolHost::new().run(ui, &pass, tool));
+                        }
+                    } else if armed {
                         if let Some(tool) = crate::panels::eyedropper::tool(app) {
                             hosted = Some(ToolHost::new().run(ui, &pass, tool));
                         }
@@ -446,7 +454,9 @@ fn picture_canvas(app: &mut FilmcraftApp, ui: &mut egui::Ui, picture: PicturePas
             saved.pan = [pan.x, pan.y];
         }
     }
-    if armed {
+    if pointing {
+        crate::panels::smart_select::finish(app);
+    } else if armed {
         app.eyedropper.focus = false;
         crate::panels::eyedropper::finish(app);
     }

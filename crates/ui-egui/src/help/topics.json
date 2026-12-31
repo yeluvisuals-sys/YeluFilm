@@ -593,6 +593,60 @@
   }
  },
  {
+  "id": "smartselect",
+  "action": "window.panel.SmartSelect",
+  "youtube": {
+   "nl": "achtergrond verwijderen video zonder green screen",
+   "en": "remove video background without green screen"
+  },
+  "keywords": "ai masker mask maskers uitknippen achtergrond verwijderen vervagen wazig persoon lucht hemel voorwerp object selecteren slim cut out remove background blur person sky select roto rotoscope zwart-wit kleur",
+  "nl": {
+   "title": "Een persoon, de lucht of een voorwerp uitknippen",
+   "steps": [
+    "Zet de afspeelkop op een beeld waar je het goed ziet en open {panel:SmartSelect}.",
+    "Kies wat je wilt doen: {t:Cut out}, {t:Blur background}, {t:Change color} of {t:Rest black and white}.",
+    "Klik op {t:Person} of {t:Sky}. Voor iets anders klik je op {t:Click an object} en daarna op het ding in het beeld.",
+    "Klopt het nog niet helemaal? Gebruik {t:Add something} of {t:Take something away}."
+   ]
+  },
+  "en": {
+   "title": "Cut out a person, the sky or an object",
+   "steps": [
+    "Put the playhead where you can see it well and open {panel:SmartSelect}.",
+    "Choose what to do: {t:Cut out}, {t:Blur background}, {t:Change color} or {t:Rest black and white}.",
+    "Click {t:Person} or {t:Sky}. For anything else, click {t:Click an object} and then the thing in the picture.",
+    "Not quite right? Use {t:Add something} or {t:Take something away}."
+   ]
+  }
+ },
+ {
+  "id": "follow",
+  "action": "window.panel.SmartSelect",
+  "youtube": {
+   "nl": "tekst laten meebewegen met voorwerp video motion tracking",
+   "en": "make text follow object in video motion tracking"
+  },
+  "keywords": "volgen meebewegen tracken tracking track sticker tekst titel vastplakken bewegen follow attach pin text title moving object",
+  "nl": {
+   "title": "Tekst of een sticker laten meebewegen",
+   "steps": [
+    "Zet je titel of sticker op een spoor boven de video en selecteer hem.",
+    "Zet de afspeelkop op een moment waar je allebei ziet en open {panel:SmartSelect}.",
+    "Klik op {t:Choose what to follow} en klik in het beeld op wat hij moet volgen.",
+    "Met {t:Stop following} blijft hij weer op zijn plek staan."
+   ]
+  },
+  "en": {
+   "title": "Make text or a sticker follow something",
+   "steps": [
+    "Put your title or sticker on a track above the video and select it.",
+    "Put the playhead where you see both and open {panel:SmartSelect}.",
+    "Click {t:Choose what to follow} and then click the thing in the picture.",
+    "{t:Stop following} makes it stay in place again."
+   ]
+  }
+ },
+ {
   "id": "greenscreen",
   "action": "window.panel.Effects",
   "youtube": {

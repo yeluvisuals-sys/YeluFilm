@@ -1,0 +1,8 @@
+asset:        objects.onnx
+title:        YOLOX-s object detector
+author:       Megvii Inc. and its affiliates (YOLOX authors)
+source:       https://github.com/Megvii-BaseDetection/YOLOX/releases/tag/0.1.1rc0 (yolox_s.onnx)
+license:      Apache-2.0
+license-file: LICENSE-APACHE (repository root)
+added:        2026-12-30 by YeluFilm contributors
+notes:        Changed from the original: weights stored in half precision; finds people, animals and everyday things (COCO classes).

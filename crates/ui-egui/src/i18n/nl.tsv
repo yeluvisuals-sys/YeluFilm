@@ -4805,3 +4805,55 @@ audio.volume	Level	Niveau
 	Worn Poster	Versleten
 	Wrinkles	Kreukels
 	Y2K Chrome	Chroom blauw
+	Smart Selection	Slim selecteren
+	Stop Smart Selection	Slim selecteren stoppen
+	Follow Something in the Picture	Iets in beeld volgen
+	Stop Following	Volgen stoppen
+	Smart Selection: {name}	Slim selecteren: {name}
+	Put a video on the timeline first.	Zet eerst een video op de tijdlijn.
+	Click on it in the picture. Press Enter for the middle of the picture.	Klik erop in het beeld. Druk op Enter voor het midden van het beeld.
+	Selecting it in the whole clip. You can keep working.	Het wordt in de hele clip geselecteerd. Je kunt gewoon verder werken.
+	Learning how it moves. You can keep working.	De beweging wordt gevolgd. Je kunt gewoon verder werken.
+	{percent}% done	{percent}% klaar
+	1. What do you want to do?	1. Wat wil je doen?
+	2. What do you want to select?	2. Wat wil je selecteren?
+	3. Not quite right?	3. Nog niet helemaal goed?
+	Cut out	Uitknippen
+	Only what you select stays visible, without a green screen.	Alleen wat je selecteert blijft zichtbaar, zonder green screen.
+	Blur background	Achtergrond vervagen
+	Everything you don't select becomes blurry.	Alles wat je niet selecteert wordt wazig.
+	Change color	Kleur aanpassen
+	Changes the colors of only what you select.	Verandert alleen de kleuren van wat je selecteert.
+	Rest black and white	Rest zwart-wit
+	Only what you select keeps its color.	Alleen wat je selecteert houdt zijn kleur.
+	Person	Persoon
+	Object	Voorwerp
+	Plants	Planten
+	Water	Water
+	Buildings	Gebouwen
+	Click an object	Voorwerp aanklikken
+	Then click on anything in the picture: an animal, a car, a logo.	Klik daarna op iets in het beeld: een dier, een auto, een logo.
+	Add something	Iets toevoegen
+	Take something away	Iets weghalen
+	Remove selection	Selectie verwijderen
+	Remove Selection	Selectie verwijderen
+	How blurry	Hoe wazig
+	Let text or a sticker follow along	Tekst of sticker laten meebewegen
+	Select a title or sticker on the timeline, above your video.	Selecteer op de tijdlijn een titel of sticker boven je video.
+	Choose what to follow	Kies wat je wilt volgen
+	Then click on something in the picture, best a spot with a clear edge or pattern.	Klik daarna op iets in het beeld, liefst een plek met een duidelijke rand of een patroon.
+	Stop following	Niet meer volgen
+	nothing like that was found in this picture	Zoiets is in dit beeld niet gevonden. Ga naar een beeld waar het duidelijk te zien is.
+	this build of YeluFilm can't make smart selections	Deze versie van YeluFilm kan niet slim selecteren.
+	there is no video at that point	Op die plek is geen video.
+	move the playhead to a video clip	Zet de afspeelkop op een videoclip.
+	this clip is still being selected; wait or press Stop	Deze clip wordt nog geselecteerd. Wacht even of klik op Stoppen.
+	that clip has no picture to select in	Die clip heeft geen beeld om in te selecteren.
+	select the title or sticker that has to follow	Selecteer de titel of sticker die moet volgen.
+	this clip is already learning to follow	Deze clip leert al volgen.
+	move the playhead to where the title or sticker shows	Zet de afspeelkop op een moment waar de titel of sticker te zien is.
+	there is no video to follow at that point	Op die plek is geen video om te volgen.
+	that clip has no picture to follow	Die clip heeft geen beeld om te volgen.
+	the clips share only one frame	De clips overlappen maar één beeld.
+	there is too little detail there to follow; point at something with a clear edge or pattern	Daar is te weinig detail om te volgen. Kies iets met een duidelijke rand of een patroon.
+	it was lost right away; point at something with a clear edge or pattern	Het was meteen kwijt. Kies iets met een duidelijke rand of een patroon.
