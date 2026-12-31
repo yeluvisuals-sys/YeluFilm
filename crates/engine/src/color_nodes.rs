@@ -1,7 +1,8 @@
 //! Colour nodes and the user's own LUTs.
 //!
 //! A clip's nodes are its Color Grading effects in order: the picture runs through them from first to last, so every
-//! node renders, keyframes, masks and saves as the effect it is. The commands here add, order, name and copy them.
+//! node renders, keyframes, masks and saves as the effect it is. Nodes with the same `group` number stand side by side:
+//! together they are one step, and what each changes is added up. The commands here add, order, name and copy them.
 //! Switching a node on or off, resetting it or deleting it are the `effects.*` commands with its `index`.
 //!
 //! My LUTs is the folder `<data dir>/LUTs`: `.cube` and `.3dl` files offered in every project. A LUT that is used is
@@ -138,6 +139,16 @@ pub fn node_name(project: &filmcraft_project::Project, node: &EffectInstance) ->
     node.label.clone().or_else(|| lut("look_lut")).or_else(|| lut("input_lut"))
 }
 
+/// The nodes of a clip by their place in its effects, one list for each step: nodes side by side are one step.
+pub fn steps(effects: &[EffectInstance]) -> Vec<Vec<usize>> {
+    let nodes = effects.chunk_by(|a, b| a.beside(b)).scan(0, |at, step| {
+        let first = *at;
+        *at += step.len();
+        Some((first, step))
+    });
+    nodes.filter(|(_, step)| step.first().is_some_and(|e| e.effect == NODE)).map(|(first, step)| (first..first + step.len()).collect()).collect()
+}
+
 /// The video clip a command is about: `clip`, else the first selected one.
 fn target(s: &Session, p: &Value, cmd: &str) -> Result<ClipId> {
     let seq = s.active_sequence().ok_or_else(|| bad(cmd, "no active sequence"))?;
@@ -154,8 +165,10 @@ pub(crate) fn nodes(s: &mut Session, p: &Value) -> Result<Value> {
         .active_sequence()
         .and_then(|q| q.find_item(clip))
         .map(|(_, it)| {
-            let nodes = it.effects.iter().enumerate().filter(|(_, e)| e.effect == NODE);
-            nodes.map(|(i, e)| json!({"index": i, "name": node_name(&s.project, e), "enabled": e.enabled, "masks": e.masks.len()})).collect()
+            let node = |step: usize, i: usize| {
+                it.effects.get(i).map(|e| json!({"index": i, "name": node_name(&s.project, e), "enabled": e.enabled, "masks": e.masks.len(), "step": step}))
+            };
+            steps(&it.effects).into_iter().enumerate().flat_map(|(n, step)| step.into_iter().filter_map(move |i| node(n, i))).collect()
         })
         .unwrap_or_default();
     Ok(json!({"clip": clip.0, "nodes": list}))
@@ -169,6 +182,7 @@ pub(crate) fn add(s: &mut Session, p: &Value) -> Result<Value> {
         (Some(name), _) => Some(saved_path(s, name, CMD)?.to_string_lossy().into_owned()),
         (None, path) => path.map(str::to_string),
     };
+    let beside = p.get("beside").and_then(Value::as_bool).unwrap_or(false);
     let label = str_p(p, "name").map(str::trim).filter(|n| !n.is_empty()).map(|n| n.chars().take(MAX_NAME).collect::<String>());
     let given = str_p(p, "lut").unwrap_or_default().to_string();
     if !given.is_empty() && filmcraft_render::luts::resolve(Some(&s.project), &given).is_none() {
@@ -187,7 +201,18 @@ pub(crate) fn add(s: &mut Session, p: &Value) -> Result<Value> {
         s.edit_sequence("Add Color Node", |q, _, _| {
             let (_, it) = q.find_item_mut(clip).ok_or(filmcraft_edit::EditError::NoItem(clip))?;
             let last = it.effects.iter().rposition(|e| e.effect == NODE);
-            let at = after.filter(|i| it.effects.get(*i).is_some_and(|e| e.effect == NODE)).or(last).map_or(it.effects.len(), |i| i + 1);
+            let after = after.filter(|i| it.effects.get(*i).is_some_and(|e| e.effect == NODE)).or(last);
+            let free = it.effects.iter().filter_map(|e| e.group).max().map_or(1, |n| n.wrapping_add(1));
+            let mut node = node;
+            let at = match after {
+                Some(i) if beside => {
+                    node.group = it.effects.get_mut(i).map(|e| *e.group.get_or_insert(free));
+                    i + 1
+                }
+                // a next step comes after everything that stands side by side
+                Some(i) => steps(&it.effects).iter().find(|step| step.contains(&i)).and_then(|step| step.last()).map_or(i, |last| *last) + 1,
+                None => it.effects.len(),
+            };
             it.effects.insert(at, node);
             Ok(at)
         })
@@ -209,6 +234,31 @@ fn given_node(s: &mut Session, p: &Value, cmd: &str) -> Result<(ClipId, usize)> 
     lumetri_clip(s, p, cmd)
 }
 
+/// Moves a node one step. One that stands beside others becomes a step of its own, before or after them; any other
+/// changes places with the whole next step. Returns where it is now, or `None` when there is nothing on that side.
+fn shift_node(effects: &mut Vec<EffectInstance>, index: usize, back: bool) -> Option<usize> {
+    let steps = steps(effects);
+    let own = steps.iter().position(|step| step.contains(&index))?;
+    if steps[own].len() > 1 {
+        let to = if back { *steps[own].first()? } else { *steps[own].last()? };
+        let mut node = effects.remove(index);
+        node.group = None;
+        effects.insert(to, node);
+        return Some(to);
+    }
+    let other = steps.get(if back { own.checked_sub(1)? } else { own + 1 })?;
+    let (first, last) = (*other.first()?, *other.last()?);
+    if other.len() == 1 {
+        // effects between the two stay where they are
+        effects.swap(index, first);
+        return Some(first);
+    }
+    let node = effects.remove(index);
+    let to = if back { first } else { last };
+    effects.insert(to, node);
+    Some(to)
+}
+
 pub(crate) fn shift(s: &mut Session, p: &Value) -> Result<Value> {
     const CMD: &str = "color.moveNode";
     let (clip, index) = given_node(s, p, CMD)?;
@@ -217,19 +267,11 @@ pub(crate) fn shift(s: &mut Session, p: &Value) -> Result<Value> {
         Some(1) => false,
         _ => return Err(bad(CMD, "`by` must be -1 or 1")),
     };
-    let to = s
-        .active_sequence()
-        .and_then(|q| q.find_item(clip))
-        .and_then(|(_, it)| {
-            let mut nodes = it.effects.iter().enumerate().filter(|(_, e)| e.effect == NODE).map(|(i, _)| i);
-            if back { nodes.filter(|i| *i < index).last() } else { nodes.find(|i| *i > index) }
-        })
-        .ok_or_else(|| bad(CMD, "the node is already at that end"))?;
-    s.edit_sequence("Move Color Node", |q, _, _| {
+    let to = s.edit_sequence("Move Color Node", |q, _, _| {
         let (_, it) = q.find_item_mut(clip).ok_or(filmcraft_edit::EditError::NoItem(clip))?;
-        it.effects.swap(index, to);
-        Ok(())
+        Ok(shift_node(&mut it.effects, index, back))
     })?;
+    let to = to.ok_or_else(|| bad(CMD, "the node is already at that end"))?;
     select(s, clip, to);
     Ok(json!({"clip": clip.0, "index": to}))
 }
@@ -282,6 +324,51 @@ mod tests {
 
     fn index(v: &Value) -> usize {
         v["index"].as_u64().unwrap() as usize
+    }
+
+    #[test]
+    fn nodes_side_by_side_are_one_step_and_moving_one_takes_it_out() {
+        let node = |name: &str, group| {
+            let mut e = find_effect(NODE).unwrap().instance();
+            (e.label, e.group) = (Some(name.into()), group);
+            e
+        };
+        let shown = |effects: &[EffectInstance]| -> String {
+            let step = |step: &Vec<usize>| step.iter().map(|i| effects[*i].label.clone().unwrap()).collect::<Vec<_>>().join("+");
+            steps(effects).iter().map(step).collect::<Vec<_>>().join(" ")
+        };
+        let row = || vec![node("a", None), node("b", Some(1)), node("c", Some(1)), node("d", None)];
+        for (index, back, after) in [
+            (0, true, None),
+            (0, false, Some("b+c a d")),
+            (3, true, Some("a d b+c")),
+            (2, true, Some("a c b d")),
+            (1, false, Some("a c b d")),
+            (3, false, None),
+        ] {
+            let mut effects = row();
+            let to = shift_node(&mut effects, index, back);
+            assert_eq!(to.is_some(), after.is_some(), "{index} {back}");
+            assert_eq!(shown(&effects), after.unwrap_or("a b+c d"), "{index} {back}");
+            assert_eq!(effects[to.unwrap_or(index)].label, row()[index].label);
+        }
+        let mut effects = row();
+        effects.remove(1);
+        assert_eq!(shown(&effects), "a c d", "the one that is left is a step of its own");
+    }
+
+    #[test]
+    fn a_node_can_be_added_beside_another_and_a_next_one_comes_after_both() {
+        let mut s = Session::default();
+        s.execute("file.openDemoProject", json!({})).unwrap();
+        let clip = s.active_sequence().unwrap().video_tracks[0].item_at(s.playhead()).unwrap().id;
+        let a = s.execute("color.addNode", json!({"clip": clip.0, "name": "A"})).unwrap();
+        s.execute("color.addNode", json!({"clip": clip.0, "name": "B", "after": index(&a), "beside": true})).unwrap();
+        s.execute("color.addNode", json!({"clip": clip.0, "name": "C", "after": index(&a)})).unwrap();
+        let list = s.execute("color.nodes", json!({"clip": clip.0})).unwrap()["nodes"].clone();
+        let last: Vec<(Value, u64)> = list.as_array().unwrap().iter().rev().take(3).map(|n| (n["name"].clone(), n["step"].as_u64().unwrap())).collect();
+        let step = last[0].1;
+        assert_eq!(last, [(json!("C"), step), (json!("B"), step - 1), (json!("A"), step - 1)]);
     }
 
     #[test]

@@ -19,7 +19,8 @@ mod window;
 impl FilmcraftApp {
     /// Build the app around one shared `FrameServer`, falling back to the default language on an unparsable preference and loading workspaces from the prefs
     /// directory. The theme store opens from the copy of the suite choice the preferences saved.
-    pub fn new(session: Session, ctx: &egui::Context) -> Self {
+    pub fn new(mut session: Session, ctx: &egui::Context) -> Self {
+        session.shows_windows = true;
         let frames = Arc::new(FrameServer::new(session.media.clone(), session.services.clone(), session.previews.clone(), FrameServer::default_workers()));
         Self::with_frames(session, frames, ctx)
     }
@@ -45,6 +46,8 @@ impl FilmcraftApp {
         // A session whose preferences are not persisted (tests, a run with no data folder) keeps its theme
         // selection to itself rather than sharing the suite folder with every suite app on the machine.
         // Tests and a run with no data folder keep no key, and never read one.
+        #[cfg(not(target_arch = "wasm32"))]
+        let youtube = panels::export_mode::youtube::Youtube::new(session.prefs_path.as_ref().and_then(|p| p.parent()));
         #[cfg(not(target_arch = "wasm32"))]
         let assistant = panels::help::assistant::Assistant::new(session.prefs_path.as_ref().and_then(|p| p.parent()));
         let theme = appearance::open_store(&session.prefs.appearance.last_suite, ctx, session.prefs_path.is_none());
@@ -86,6 +89,7 @@ impl FilmcraftApp {
             forms: Default::default(),
             mask_pen: None,
             second_press: None,
+            steady_point: None,
             eyedropper: Default::default(),
             smart: Default::default(),
             graphics_tools: Default::default(),
@@ -126,6 +130,9 @@ impl FilmcraftApp {
             dock_float_space: None,
             dock_focus: None,
             dock_focus_pass: None,
+            sounds: Default::default(),
+            #[cfg(not(target_arch = "wasm32"))]
+            youtube,
             #[cfg(not(target_arch = "wasm32"))]
             assistant,
             dock_raise: None,

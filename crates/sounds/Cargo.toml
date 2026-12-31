@@ -1,0 +1,10 @@
+[package]
+name = "filmcraft-sounds"
+description = "YeluFilm's own music and sound effects: every sound is computed by this code, so it is free to use anywhere"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[lints]
+workspace = true

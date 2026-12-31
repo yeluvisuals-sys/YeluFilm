@@ -60,6 +60,7 @@ const LAYERS: &[(&str, u8)] = &[
     ("captions", 2),
     ("speech", 2),
     ("tts", 2),
+    ("sounds", 2),
     ("tts-text", 2),
     ("interchange", 2),
     ("select", 2),
@@ -72,6 +73,7 @@ const LAYERS: &[(&str, u8)] = &[
     ("format", 3),
     ("engine", 4),
     ("assistant", 5),
+    ("online", 5),
     ("platform", 5),
     ("ui-egui", 5),
     ("automation", 5),
@@ -98,6 +100,7 @@ const SAME_LAYER: &[(&str, &str)] = &[
     ("cli", "filmcraft"),
     ("tts", "tts-text"),
     ("ui-egui", "assistant"),
+    ("ui-egui", "online"),
 ];
 
 /// Crates that must not appear below L5 (UI toolkits, windowing, OS audio/menus).

@@ -45,6 +45,8 @@ filmcraft-export = { path = "crates/export" }
 filmcraft-format = { path = "crates/format" }
 filmcraft-engine = { path = "crates/engine" }
 filmcraft-assistant = { path = "crates/assistant" }
+filmcraft-online = { path = "crates/online" }
+filmcraft-sounds = { path = "crates/sounds" }
 filmcraft-ui-egui = { path = "crates/ui-egui" }
 filmcraft-automation = { path = "crates/automation" }
 filmcraft-platform = { path = "crates/platform" }
@@ -165,6 +167,10 @@ opt-level = 3
 
 # Smart Selection's picture loops, which a debug build runs on every frame.
 [profile.dev.package.filmcraft-select]
+opt-level = 3
+
+# the music library is made by arithmetic on every sample
+[profile.dev.package.filmcraft-sounds]
 opt-level = 3
 
 [profile.release]

@@ -43,6 +43,7 @@ filmcraft-captions = { workspace = true }
 craft-asr = { workspace = true }
 filmcraft-tts = { workspace = true }
 filmcraft-select = { workspace = true, optional = true }
+filmcraft-sounds = { workspace = true }
 serde = { workspace = true }
 serde_json = { workspace = true }
 thiserror = { workspace = true }

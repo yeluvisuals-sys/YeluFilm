@@ -104,9 +104,7 @@ pub fn sample_lumetri(
         frame_rate: if frame_rate.is_finite() && frame_rate > 0.0 { frame_rate } else { 24.0 },
         working: pipe.working,
     };
-    for e in &graded {
-        effects::apply(&mut img, e, &cx);
-    }
+    crate::beside::run(&mut img, graded.iter(), || false, |img, e| effects::apply(img, e, &cx));
     let mut data = Vec::with_capacity(size * size * size);
     for p in img.px.as_chunks::<4>().0 {
         if !p.iter().all(|v| v.is_finite()) {

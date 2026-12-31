@@ -7,7 +7,8 @@
 //! Rendering smooths the accumulated camera path with a Gaussian
 //! (Smoothness) or holds it fixed (No Motion), warps each frame onto the smoothed path and frames
 //! the result (crop / auto-scale / synthesise edges). Perspective and Subspace Warp use the
-//! similarity model (no per-region warping).
+//! similarity model (no per-region warping). Around a chosen point the steps come from
+//! [`super::steady`] instead.
 
 use std::collections::HashMap;
 use std::sync::{Arc, Mutex, OnceLock};
@@ -113,7 +114,7 @@ pub(crate) fn combine_echoes(layers: &[(Image, f32)], op: u32) -> Image {
 
 // ------------------------------------------------------------------ analysis helpers
 
-fn gray_of(img: &Image) -> Gray {
+pub(super) fn gray_of(img: &Image) -> Gray {
     let px = img.px.par_chunks(4).map(|p| filmcraft_color::linear_to_srgb(luma([p[0], p[1], p[2]]).clamp(0.0, 1.0))).collect();
     Gray::new(img.w, img.h, px)
 }
@@ -254,6 +255,11 @@ pub struct StabilizerPath {
     pub h: usize,
     pub steps: Vec<Affine>,
     pub fps: f64,
+    /// The chosen point on frame 0 when the clip is steadied around one ([`super::steady`]): the
+    /// steps then carry it from frame to frame.
+    pub point: Option<Vec2>,
+    /// Frames on which that point could not be seen.
+    pub lost: u32,
 }
 
 impl StabilizerPath {
@@ -271,6 +277,8 @@ impl StabilizerPath {
             detailed,
             identity: filmcraft_project::effect::steps_identity(&steps),
             steps,
+            point: self.point.map(|p| [p.x as f32, p.y as f32]),
+            lost: self.lost,
         }
     }
 }
@@ -306,16 +314,20 @@ pub(super) fn chunked_steps<T: Send + Sync>(
     step: impl Fn(&T, &T, (usize, usize)) -> Affine + Sync,
     cancelled: impl Fn() -> bool + Sync,
 ) -> Option<(Vec<Affine>, (usize, usize))> {
-    chunked_steps_with(n, block, decode, size, step, cancelled, None)
+    chunked_steps_with(n, block, decode, size, step, cancelled, None, None)
 }
+
+/// See [`chunked_steps_with`].
+pub(super) type OnBlock<'a, T> = &'a mut dyn FnMut(&[Option<T>], &[Affine]) -> bool;
 
 /// The step between each pair of consecutive frames of `n`, and the size of the frames. `decode`
 /// makes frame `k` (`None` when it can't be read: its steps are the identity), `size` is a frame's
 /// (width, height), `step` the motion from one frame to the next given the size of the first frame
 /// that could be read. Frames are made `block` at a time, in parallel, and dropped once the steps
 /// they take part in are known; only the last frame of a block stays for the next one. `on_frame`
-/// hears each frame number as a decoded frame is done. `None` when cancelled or when no frame
-/// could be read.
+/// hears each frame number as a decoded frame is done. `on_block` sees the frames of each block in
+/// order with the steps between them (the frame carried over first) and ends the work with false.
+/// `None` when cancelled or ended, or when no frame could be read.
 #[allow(clippy::too_many_arguments)]
 pub(super) fn chunked_steps_with<T: Send + Sync>(
     n: usize,
@@ -325,6 +337,7 @@ pub(super) fn chunked_steps_with<T: Send + Sync>(
     step: impl Fn(&T, &T, (usize, usize)) -> Affine + Sync,
     cancelled: impl Fn() -> bool + Sync,
     on_frame: Option<&(dyn Fn(usize) + Sync)>,
+    mut on_block: Option<OnBlock<'_, T>>,
 ) -> Option<(Vec<Affine>, (usize, usize))> {
     let block = block.max(1);
     let mut steps = Vec::with_capacity(n.saturating_sub(1));
@@ -373,11 +386,23 @@ pub(super) fn chunked_steps_with<T: Send + Sync>(
                 _ => Affine::IDENTITY,
             })
             .collect();
+        if let Some(on_block) = on_block.as_mut()
+            && !on_block(&frames, &pairs)
+        {
+            return None;
+        }
         steps.extend(pairs);
         carried = frames.pop();
         next = end;
     }
     Some((steps, dims?))
+}
+
+/// The camera's motion from frame `a` to frame `b`, read from the whole picture.
+pub(super) fn whole_step(a: &Prepared, b: &Prepared, (w, h): (usize, usize), method: TrackMethod) -> Affine {
+    let m = 8.0;
+    let region = [Vec2::new(m, m), Vec2::new(w as f64 - m, m), Vec2::new(w as f64 - m, h as f64 - m), Vec2::new(m, h as f64 - m)];
+    track_step(a, b, &region, method).map(|s| s.transform).unwrap_or(Affine::IDENTITY)
 }
 
 fn path_key(env: &dyn FxEnv, method: TrackMethod, detailed: bool) -> u64 {
@@ -397,7 +422,7 @@ const MAX_ANALYSIS_FRAMES: usize = 20_000;
 const MAX_STEPS_TEXT: usize = (MAX_ANALYSIS_FRAMES * 16).div_ceil(3) * 4 + 8;
 
 /// Frames of a clip `clip_seconds` long at `fps`, as an analysis counts them.
-fn analysis_frames(clip_seconds: f64, fps: f64) -> usize {
+pub(super) fn analysis_frames(clip_seconds: f64, fps: f64) -> usize {
     ((clip_seconds * fps.max(1.0)).round() as usize).clamp(1, MAX_ANALYSIS_FRAMES)
 }
 
@@ -415,6 +440,10 @@ fn usable_steps(a: &StabilizerAnalysis, clip_key: u64, method: TrackMethod, deta
         return None;
     }
     if a.steps.len() > MAX_STEPS_TEXT {
+        return None;
+    }
+    // the point is in the picture, or a step past its edge
+    if a.point.is_some_and(|[x, y]| !(x.abs() <= 2.0 * a.width as f32 && y.abs() <= 2.0 * a.height as f32)) {
         return None;
     }
     let packed = filmcraft_project::effect::unpack_steps(&a.steps)?;
@@ -451,7 +480,7 @@ pub fn analysis_usable(a: &StabilizerAnalysis, clip_key: u64, method: TrackMetho
 
 /// Path key, packed-step identity, analysis rate and size, and the sequence rate and clip length
 /// that validated it: separate equality-checked fields, not a XOR that can cancel out.
-type StoredKey = (u64, u64, u64, u64, u64, u64, u64);
+type StoredKey = (u64, u64, u64, u64, u64, u64, u64, Option<[u32; 2]>);
 type StoredCache = Mutex<HashMap<StoredKey, Arc<StabilizerPath>>>;
 
 /// Identity of a packed `steps` string, memoised per allocation: a frame lookup does not rehash a
@@ -510,14 +539,23 @@ pub fn stored_stabilizer_path(env: &dyn FxEnv, e: &EffectInstance, method: Track
     // Memoised per allocation: no rehash on every frame, but a packed string whose contents no
     // longer match what was analysed still gets a different identity.
     let content = packed_identity(a);
-    let key: StoredKey =
-        (path_key(env, method, detailed), content, a.fps.to_bits(), a.width as u64, a.height as u64, env.frame_rate().to_bits(), env.clip_seconds().to_bits());
+    let key: StoredKey = (
+        path_key(env, method, detailed),
+        content,
+        a.fps.to_bits(),
+        a.width as u64,
+        a.height as u64,
+        env.frame_rate().to_bits(),
+        env.clip_seconds().to_bits(),
+        a.point.map(|p| p.map(f32::to_bits)),
+    );
     if let Some(p) = stored_cache().lock().ok().and_then(|c| c.get(&key).cloned()) {
         return Some(p);
     }
     let packed = usable_steps(a, ck, method, detailed, env.frame_rate(), env.clip_seconds())?;
     let steps: Vec<Affine> = packed.into_iter().map(|p| compose([p[0] as f64, p[1] as f64, p[2] as f64, p[3] as f64])).collect();
-    let path = Arc::new(StabilizerPath { w: a.width as usize, h: a.height as usize, steps, fps: a.fps });
+    let point = a.point.map(|[x, y]| Vec2::new(f64::from(x), f64::from(y)));
+    let path = Arc::new(StabilizerPath { w: a.width as usize, h: a.height as usize, steps, fps: a.fps, point, lost: a.lost });
     if let Ok(mut c) = stored_cache().lock() {
         if c.len() > 64 {
             c.clear();
@@ -555,19 +593,16 @@ pub fn stabilizer_path_with(
         ANALYSIS_BLOCK,
         |k| env.source_frame(k as f64 / fps - now, scale).map(|f| Prepared::new(gray_of(&f))),
         |p: &Prepared| (p.base().w, p.base().h),
-        |a: &Prepared, b: &Prepared, (w, h)| {
-            let m = 8.0;
-            let region = [Vec2::new(m, m), Vec2::new(w as f64 - m, m), Vec2::new(w as f64 - m, h as f64 - m), Vec2::new(m, h as f64 - m)];
-            track_step(a, b, &region, method).map(|s| s.transform).unwrap_or(Affine::IDENTITY)
-        },
+        |a: &Prepared, b: &Prepared, size| whole_step(a, b, size, method),
         filmcraft_media::cancel::cancelled,
         on_frame,
+        None,
     )?;
     // A stop that arrived during the last block still has to win: do not publish its path.
     if filmcraft_media::cancel::cancelled() {
         return None;
     }
-    let path = Arc::new(StabilizerPath { w, h, steps, fps });
+    let path = Arc::new(StabilizerPath { w, h, steps, fps, point: None, lost: 0 });
     if let Ok(mut c) = path_cache().lock() {
         if c.len() > 64 {
             c.clear();
@@ -591,11 +626,17 @@ fn compose(p: [f64; 4]) -> Affine {
 /// Widest smoothing kernel (Gaussian sigma, in frames) Warp Stabilizer applies: 50 s at 60 fps.
 const MAX_SMOOTH_SIGMA: f64 = 3_000.0;
 
-/// Per-frame correction transforms (current frame px → stabilised px, analysis pixels).
-pub(crate) fn corrections(path: &StabilizerPath, smooth_frames: f64, no_motion: bool, preserve_scale: bool) -> Vec<Affine> {
+/// Per-frame correction transforms (current frame px → stabilised px, analysis pixels). With
+/// `max_zoom`, the picture is held only as still as that zoom can hide the borders of: it follows
+/// the camera more the further the camera went.
+///
+/// Around a chosen point, No Motion keeps the point where it is and lets the turn and zoom of the
+/// picture glide, so a subject that turns or comes closer still looks natural.
+pub(crate) fn corrections(path: &StabilizerPath, smooth_frames: f64, no_motion: bool, preserve_scale: bool, max_zoom: Option<f64>) -> Vec<Affine> {
     let n = path.steps.len() + 1;
     // cumulative: frame 0 → frame k, about the frame centre for stable angle/scale decomposition
-    let (cxp, cyp) = (path.w as f64 / 2.0, path.h as f64 / 2.0);
+    // (or the chosen point, whose own way through the picture is then the translation)
+    let (cxp, cyp) = path.point.map_or((path.w as f64 / 2.0, path.h as f64 / 2.0), |p| (p.x, p.y));
     let to_c = Affine::translate(-cxp, -cyp);
     let from_c = Affine::translate(cxp, cyp);
     let mut cum = vec![Affine::IDENTITY; n];
@@ -610,10 +651,7 @@ pub(crate) fn corrections(path: &StabilizerPath, smooth_frames: f64, no_motion: 
         let wrap = (d / std::f64::consts::TAU).round() * std::f64::consts::TAU;
         params[k][2] -= wrap;
     }
-    let smoothed: Vec<[f64; 4]> = if no_motion {
-        let mean = params.iter().fold([0.0; 4], |a, p| [a[0] + p[0], a[1] + p[1], a[2] + p[2], a[3] + p[3]]).map(|v| v / n as f64);
-        vec![mean; n]
-    } else {
+    let glide = || -> Vec<[f64; 4]> {
         // the loop below runs 6 sigma + 1 times per frame: a project-supplied radius must not size it
         // a NaN smoothness falls back to the minimum (`clamp` would pass the NaN on)
         let sigma = if smooth_frames.is_nan() { 0.01 } else { smooth_frames.clamp(0.01, MAX_SMOOTH_SIGMA) };
@@ -634,19 +672,64 @@ pub(crate) fn corrections(path: &StabilizerPath, smooth_frames: f64, no_motion: 
             })
             .collect()
     };
-    (0..n)
-        .map(|k| {
-            let mut sp = smoothed[k];
-            if preserve_scale {
-                sp[3] = params[k][3];
+    let correct = |k: usize, mut to: [f64; 4]| {
+        if preserve_scale {
+            to[3] = params[k][3];
+        }
+        // in centred coordinates: smoothed ∘ raw⁻¹
+        let corr = compose(params[k]).inverse().map(|raw| compose(to).then_apply(&raw)).unwrap_or(Affine::IDENTITY);
+        from_c.then_apply(&corr).then_apply(&to_c)
+    };
+    // from the stillest to the least still: what a limited zoom has to fall back to
+    let mut wanted: Vec<Vec<[f64; 4]>> = Vec::with_capacity(3);
+    if no_motion && path.point.is_some() {
+        // halfway between its outermost places the point needs the least zoom
+        let middle = |c: usize| {
+            let (lo, hi) = params.iter().fold((f64::INFINITY, f64::NEG_INFINITY), |(lo, hi), p| (lo.min(p[c]), hi.max(p[c])));
+            (lo + hi) / 2.0
+        };
+        let (x, y) = (middle(0), middle(1));
+        let glide = glide();
+        wanted.push(glide.iter().map(|p| [x, y, p[2], p[3]]).collect());
+        wanted.push(glide);
+    } else if no_motion {
+        let mean = params.iter().fold([0.0; 4], |a, p| [a[0] + p[0], a[1] + p[1], a[2] + p[2], a[3] + p[3]]).map(|v| v / n as f64);
+        wanted.push(vec![mean; n]);
+        if max_zoom.is_some() {
+            wanted.push(glide());
+        }
+    } else {
+        wanted.push(glide());
+    }
+    wanted.push(params.clone());
+    let between = |a: &[[f64; 4]], b: &[[f64; 4]], t: f64| -> Vec<Affine> {
+        a.iter().zip(b).enumerate().map(|(k, (a, b))| correct(k, std::array::from_fn(|c| a[c] + (b[c] - a[c]) * t))).collect()
+    };
+    let (w, h) = (path.w as f64, path.h as f64);
+    let hidden = |corr: &[Affine]| max_zoom.is_none_or(|z| corr.iter().all(|c| covers(c, w, h, z.max(1.0))));
+    for pair in wanted.windows(2) {
+        let [still, looser] = pair else { continue };
+        let first = between(still, looser, 0.0);
+        if hidden(&first) {
+            return first;
+        }
+        let mut best = between(looser, looser, 0.0);
+        if !hidden(&best) {
+            continue;
+        }
+        let (mut lo, mut hi) = (0.0, 1.0);
+        for _ in 0..8 {
+            let mid = (lo + hi) / 2.0;
+            let corr = between(still, looser, mid);
+            if hidden(&corr) {
+                (hi, best) = (mid, corr);
+            } else {
+                lo = mid;
             }
-            // in centred coordinates: smoothed ∘ raw⁻¹
-            let raw = compose(params[k]);
-            let sm = compose(sp);
-            let corr = raw.inverse().map(|ri| sm.then_apply(&ri)).unwrap_or(Affine::IDENTITY);
-            from_c.then_apply(&corr).then_apply(&to_c)
-        })
-        .collect()
+        }
+        return best;
+    }
+    vec![Affine::IDENTITY; n]
 }
 
 /// The corrections of one analysed path for one set of Smoothness / Result / Preserve Scale
@@ -674,19 +757,23 @@ impl Corrected {
     }
 }
 
-type CorrectedKey = (usize, u64, bool, bool);
+type CorrectedKey = (usize, u64, bool, bool, Option<u64>);
 
 /// Corrections already worked out, by path and settings.
 #[derive(Default)]
 pub(crate) struct CorrectedCache(Mutex<HashMap<CorrectedKey, Arc<Corrected>>>);
 
 impl CorrectedCache {
-    pub(crate) fn get(&self, path: &Arc<StabilizerPath>, smooth_frames: f64, no_motion: bool, preserve_scale: bool) -> Arc<Corrected> {
-        let key = (Arc::as_ptr(path) as usize, smooth_frames.to_bits(), no_motion, preserve_scale);
+    pub(crate) fn get(&self, path: &Arc<StabilizerPath>, smooth_frames: f64, no_motion: bool, preserve_scale: bool, max_zoom: Option<f64>) -> Arc<Corrected> {
+        let key = (Arc::as_ptr(path) as usize, smooth_frames.to_bits(), no_motion, preserve_scale, max_zoom.map(f64::to_bits));
         if let Some(c) = self.0.lock().ok().and_then(|m| m.get(&key).cloned()) {
             return c;
         }
-        let c = Arc::new(Corrected { corr: corrections(path, smooth_frames, no_motion, preserve_scale), _path: path.clone(), worst: Mutex::new(Vec::new()) });
+        let c = Arc::new(Corrected {
+            corr: corrections(path, smooth_frames, no_motion, preserve_scale, max_zoom),
+            _path: path.clone(),
+            worst: Mutex::new(Vec::new()),
+        });
         if let Ok(mut m) = self.0.lock() {
             // a keyframed Smoothness makes a new key for every frame: don't keep them all
             if m.len() >= 16 {
@@ -701,20 +788,24 @@ impl CorrectedCache {
 /// [`corrections`] for `path`, computed once per set of settings instead of for every rendered
 /// frame: smoothing the whole path and finding its worst border took 0.8 ms per frame for a 30 s
 /// clip, 7 ms for 2 minutes and 15 ms for 10 minutes, on every frame of playback and export.
-pub(crate) fn corrected(path: &Arc<StabilizerPath>, smooth_frames: f64, no_motion: bool, preserve_scale: bool) -> Arc<Corrected> {
+pub(crate) fn corrected(path: &Arc<StabilizerPath>, smooth_frames: f64, no_motion: bool, preserve_scale: bool, max_zoom: Option<f64>) -> Arc<Corrected> {
     static CACHE: OnceLock<CorrectedCache> = OnceLock::new();
-    CACHE.get_or_init(Default::default).get(path, smooth_frames, no_motion, preserve_scale)
+    CACHE.get_or_init(Default::default).get(path, smooth_frames, no_motion, preserve_scale, max_zoom)
 }
+
+/// Whether `corr` with a zoom of `z` about the centre leaves no border of a `w` × `h` picture.
+fn covers(corr: &Affine, w: f64, h: f64, z: f64) -> bool {
+    let Some(inv) = corr.inverse() else { return true };
+    let (cx, cy) = (w / 2.0, h / 2.0);
+    [(0.0, 0.0), (w, 0.0), (0.0, h), (w, h)].iter().all(|&(x, y)| {
+        let q = inv.apply(Vec2::new(cx + (x - cx) / z, cy + (y - cy) / z));
+        q.x >= -0.5 && q.y >= -0.5 && q.x <= w + 0.5 && q.y <= h + 0.5
+    })
+}
+
 /// Smallest zoom about the centre (≥ 1) that hides the borders a correction exposes.
 pub(crate) fn cover_scale(corr: &Affine, w: f64, h: f64, max: f64) -> f64 {
-    let Some(inv) = corr.inverse() else { return 1.0 };
-    let (cx, cy) = (w / 2.0, h / 2.0);
-    let covered = |z: f64| {
-        [(0.0, 0.0), (w, 0.0), (0.0, h), (w, h)].iter().all(|&(x, y)| {
-            let q = inv.apply(Vec2::new(cx + (x - cx) / z, cy + (y - cy) / z));
-            q.x >= -0.5 && q.y >= -0.5 && q.x <= w + 0.5 && q.y <= h + 0.5
-        })
-    };
+    let covered = |z: f64| covers(corr, w, h, z);
     if covered(1.0) {
         return 1.0;
     }
@@ -733,40 +824,53 @@ pub(crate) fn cover_scale(corr: &Affine, w: f64, h: f64, max: f64) -> f64 {
     hi
 }
 
+/// How a frame is moved to stand steady, see [`stabilizing`].
+pub(super) struct Steadied {
+    /// Clip pixels → steadied clip pixels, for a layer `width` pixels wide.
+    pub(super) matrix: Affine,
+    corrected: Arc<Corrected>,
+    framing: u32,
+    /// The analysis size.
+    size: (f64, f64),
+}
+
+/// What the stabilizer `e` does to the frame `seconds` into its clip, for a layer `width` pixels
+/// wide; `None` while it isn't stabilizing.
+pub(super) fn stabilizing(e: &EffectInstance, env: &dyn FxEnv, t: filmcraft_time::Tick, seconds: f64, width: f64) -> Option<Steadied> {
+    // the Stabilize button analyses the clip (and sets this parameter); rendering only uses a
+    // cached analysis, so nothing is analysed here
+    if !bv(e, "stabilize") {
+        return None;
+    }
+    let f = |id: &str| e.f64_at(id, t);
+    let method = if chv(e, "method") == 0 { TrackMethod::Position } else { TrackMethod::PositionScaleRotation };
+    // only the analysis saved in the project is used (see `stored_stabilizer_path`)
+    let path = stored_stabilizer_path(env, e, method, bv(e, "detailed"))?;
+    let k = ((seconds * path.fps).round().max(0.0) as usize).min(path.steps.len());
+    let smooth = f("smoothness") / 100.0 * path.fps;
+    let crop_less = f("crop_less") / 100.0;
+    let framing = chv(e, "framing");
+    let (aw, ah) = (path.w as f64, path.h as f64);
+    let max_scale = (f("max_scale") / 100.0).max(1.0);
+    let limit = (framing == 2).then_some(max_scale);
+    let corrected = corrected(&path, smooth * (0.5 + crop_less), chv(e, "result") == 1, bv(e, "preserve_scale"), limit);
+    let zoom = match framing {
+        2 => corrected.worst_cover(aw, ah, max_scale) * (1.0 + f("action_safe") / 100.0),
+        _ => 1.0,
+    } * f("additional_scale")
+        / 100.0;
+    // analysis px → layer px
+    let s = width / aw;
+    let z = Affine::translate(aw / 2.0, ah / 2.0).then_apply(&Affine::scale(zoom, zoom)).then_apply(&Affine::translate(-aw / 2.0, -ah / 2.0));
+    let matrix = Affine::scale(s, s).then_apply(&z).then_apply(corrected.corr.get(k)?).then_apply(&Affine::scale(1.0 / s, 1.0 / s));
+    Some(Steadied { matrix, corrected, framing, size: (aw, ah) })
+}
+
 /// Warp Stabilizer: see the module docs.
 pub fn warp_stabilizer(img: &mut Image, e: &EffectInstance, cx: &FxCtx) {
     let Some(env) = cx.env else { return };
-    // the Stabilize button analyses the clip (and sets this parameter); rendering only uses a
-    // cached analysis and a parameter change clears the flag, so nothing is analysed here
-    if !bv(e, "stabilize") {
-        return;
-    }
-    let method = if chv(e, "method") == 0 { TrackMethod::Position } else { TrackMethod::PositionScaleRotation };
-    let detailed = bv(e, "detailed");
-    // only the analysis saved in the project is used (see `stored_stabilizer_path`)
-    let Some(path) = stored_stabilizer_path(env, e, method, detailed) else { return };
-    let n = path.steps.len() + 1;
-    let k = ((cx.seconds * path.fps).round().max(0.0) as usize).min(n - 1);
-    let smooth = fv(e, "smoothness", cx) as f64 / 100.0 * path.fps;
-    let crop_less = fv(e, "crop_less", cx) as f64 / 100.0;
-    let corrected = corrected(&path, smooth * (0.5 + crop_less), chv(e, "result") == 1, bv(e, "preserve_scale"));
-    let corr = &corrected.corr;
-    let framing = chv(e, "framing");
-    let (aw, ah) = (path.w as f64, path.h as f64);
-    let max_scale = (fv(e, "max_scale", cx) as f64 / 100.0).max(1.0);
-    let safe = 1.0 + fv(e, "action_safe", cx) as f64 / 100.0;
-    let extra = fv(e, "additional_scale", cx) as f64 / 100.0;
-    let zoom = match framing {
-        2 => corrected.worst_cover(aw, ah, max_scale) * safe,
-        _ => 1.0,
-    } * extra;
-    // analysis px → layer px
-    let s = img.w as f64 / aw;
-    let to_layer = Affine::scale(s, s);
-    let from_layer = Affine::scale(1.0 / s, 1.0 / s);
     let (lw, lh) = (img.w as f64, img.h as f64);
-    let z = Affine::translate(lw / 2.0, lh / 2.0).then_apply(&Affine::scale(zoom, zoom)).then_apply(&Affine::translate(-lw / 2.0, -lh / 2.0));
-    let m = z.then_apply(&to_layer).then_apply(&corr[k]).then_apply(&from_layer);
+    let Some(Steadied { matrix: m, corrected, framing, size: (aw, ah) }) = stabilizing(e, env, cx.t, cx.seconds, lw) else { return };
     let src = img.clone();
     affine_warp(img, &m);
     match framing {

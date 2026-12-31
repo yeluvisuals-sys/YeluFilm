@@ -87,6 +87,11 @@ impl CanvasTool for PointTool {
     }
 }
 
+/// Stops waiting for a click.
+pub(crate) fn stop_pointing(app: &mut FilmcraftApp) {
+    app.smart.pointing = None;
+}
+
 /// Whether a click in the Program monitor belongs to this panel.
 pub(crate) fn is_pointing(app: &FilmcraftApp) -> bool {
     app.smart.pointing.is_some()
@@ -130,6 +135,8 @@ pub(crate) fn finish(app: &mut FilmcraftApp) {
 }
 
 fn point(app: &mut FilmcraftApp, command: &'static str, params: Value) {
+    // one tool at a time waits for a click in the picture
+    app.steady_point = None;
     app.smart.pointing = Some(Pointing { command, params, tool: PointTool::default(), focus: true });
 }
 

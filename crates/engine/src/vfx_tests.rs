@@ -333,7 +333,7 @@ fn transition_duration_is_clamped_to_what_the_cut_supports() {
 }
 
 /// Warp Stabilizer is button-driven: applying it analyse nothing, the Stabilize command runs the
-/// analysis, and touching any other parameter stops it and clears the flag (the button is needed
+/// analysis, and changing what it measures stops it and clears the flag (the button is needed
 /// again). Stop clears the flag in one step.
 #[test]
 fn warp_stabilizer_is_button_driven_and_parameter_changes_stop_it() {
@@ -366,8 +366,9 @@ fn warp_stabilizer_is_button_driven_and_parameter_changes_stop_it() {
     let back = filmcraft_format::decode(&bytes).unwrap().project;
     let reopened = back.sequence(s.state.active_sequence.unwrap()).unwrap().find_item(ClipId(clip)).unwrap().1.effects[idx].analysis.clone();
     assert_eq!(reopened, Some(saved), "the saved analysis is written to the project file");
-    // touching any other parameter stops it, clears the flag and drops the analysis
-    s.execute("effects.setParam", json!({"clip": clip, "effect": idx, "param": "smoothness", "value": 60.0})).unwrap();
+    // changing what it measures stops it, clears the flag and drops the analysis
+    s.execute("effects.setParam", json!({"clip": clip, "effect": idx, "param": "detailed", "value": true})).unwrap();
+    s.execute("effects.setParam", json!({"clip": clip, "effect": idx, "param": "detailed", "value": false})).unwrap();
     assert!(!flag(&s));
     assert!(analysis(&s).is_none());
     // the button can start it again; Stop clears the flag and the analysis

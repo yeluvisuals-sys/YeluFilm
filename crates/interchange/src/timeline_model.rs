@@ -108,6 +108,7 @@ fn from_effect(effect: &shared::EffectInstance) -> Result<film::EffectInstance, 
         post_fader: ext.get("post_fader").and_then(serde_json::Value::as_bool).unwrap_or(false),
         essential: ext.get("essential").and_then(serde_json::Value::as_bool).unwrap_or(false),
         label: None,
+        group: None,
         layer: ext.get("layer").and_then(|v| serde_json::from_value(v.clone()).ok()),
         analysis: ext.get("analysis").and_then(|v| serde_json::from_value(v.clone()).ok()),
     })
@@ -988,13 +989,36 @@ pub(crate) fn import_prproj(bytes: &[u8], opts: &crate::ImportOptions, report: &
     let shared_opts =
         craft_timeline::ImportOptions { base_dir: opts.base_dir.as_deref(), name: opts.name.as_deref(), catalog: &catalog, namespace: "filmcraft" };
     let mut shared_report = craft_timeline::Report::default();
-    let result = craft_prproj::import_with_report_limit(bytes, &shared_opts, &mut shared_report, Some(crate::MAX_REPORT_ENTRIES));
-    merge_report(report, shared_report);
-    let imported = result.map_err(|e| match e {
+    let convert = |e| match e {
         craft_prproj::Error::Parse { format, message } => crate::Error::Parse { format, message },
         craft_prproj::Error::Empty => crate::Error::Empty,
-    })?;
-    into_film(imported, report)
+    };
+    let result = craft_prproj::read(bytes, shared_opts.base_dir, &mut shared_report).and_then(|mut document| {
+        let titles = crate::premiere_text::Titles::take(bytes, &mut document);
+        Ok((craft_prproj::import_document(&document, &shared_opts, &mut shared_report)?, document, titles))
+    });
+    shared_report.entries.retain(|e| !crate::premiere_text::settled(&e.message));
+    merge_report(report, shared_report);
+    let (imported, document, titles) = result.map_err(convert)?;
+    // the clips of titles, by the key they carry; and where each sequence of the document went: they are items in its order
+    let mut keys = std::collections::HashMap::new();
+    let mut sequences = Vec::new();
+    for (id, item) in &imported.project.items {
+        let shared::ItemKind::Sequence(seq) = &item.kind else { continue };
+        sequences.push(film::ItemId(id.0));
+        for clip in seq.video_tracks.iter().flat_map(|t| &t.items) {
+            let ext = clip.ext.as_deref().and_then(|e| serde_json::from_str::<serde_json::Value>(e).ok());
+            if let Some(key) = ext.as_ref().and_then(|e| e.pointer("/prproj/text")).and_then(serde_json::Value::as_str) {
+                keys.insert(film::ClipId(clip.id.0), key.to_owned());
+            }
+        }
+    }
+    sequences.sort();
+    let mut out = into_film(imported, report)?;
+    titles.place(&mut out.project, &keys, report);
+    let place = |uid: &str| document.sequences.iter().position(|s| s.object_uid == uid).and_then(|i| sequences.get(i)).copied();
+    crate::premiere_text::captions(&document, &mut out.project, place, report);
+    Ok(out)
 }
 
 /// Write `seq` with a shared timeline writer, after noting the marker details it cannot keep.
@@ -1701,6 +1725,7 @@ mod tests {
             essential: false,
             label: None,
             layer: None,
+            group: None,
             analysis: None,
         };
         effect.post_fader = true;

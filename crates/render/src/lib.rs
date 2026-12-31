@@ -11,6 +11,7 @@
 
 pub mod audio;
 pub mod audio_fx;
+mod beside;
 pub mod blend;
 pub mod color_match;
 pub mod colorman;
@@ -394,21 +395,26 @@ fn adjustment_layer(env: &vfx::ItemEnv, below: &Image) -> (Image, Blend) {
         working: seq.settings.color.working,
     };
     let ss = &seq.settings;
-    for e in item.effects.iter().filter(|e| e.def().is_some_and(|d| !d.intrinsic)) {
-        if vfx::reads_below(&e.effect) {
-            mask::apply_effect(&mut adj, e, &effects::FxCtx { env: Some(env), ..cx });
-            continue;
-        }
-        // no `env` here: a burn-in's Feet + Frames / Frames format comes as the sequence time in
-        // the `timecode` string
-        match vfx::film_time_format(e) {
-            Some(display) => {
-                let own = format_time(t, ss.frame_rate, ss.drop_frame, display, ss.sample_rate as i64);
-                mask::apply_effect(&mut adj, e, &effects::FxCtx { timecode: &own, ..cx });
+    let effects = item.effects.iter().filter(|e| e.def().is_some_and(|d| !d.intrinsic));
+    beside::run(
+        &mut adj,
+        effects,
+        || false,
+        |adj, e| {
+            if vfx::reads_below(&e.effect) {
+                return mask::apply_effect(adj, e, &effects::FxCtx { env: Some(env), ..cx });
             }
-            None => mask::apply_effect(&mut adj, e, &cx),
-        }
-    }
+            // no `env` here: a burn-in's Feet + Frames / Frames format comes as the sequence time in
+            // the `timecode` string
+            match vfx::film_time_format(e) {
+                Some(display) => {
+                    let own = format_time(t, ss.frame_rate, ss.drop_frame, display, ss.sample_rate as i64);
+                    mask::apply_effect(adj, e, &effects::FxCtx { timecode: &own, ..cx });
+                }
+                None => mask::apply_effect(adj, e, &cx),
+            }
+        },
+    );
     let (op, bl) = opacity_blend(item, mt);
     // Adjustment layer opacity (and opacity masks, in sequence pixels) weigh adjusted against original.
     let mut weight = Image::filled(w, h, [op; 4]);
@@ -700,11 +706,9 @@ pub(crate) fn item_layer_ex(
             frame_rate: seq.settings.frame_rate.as_f64(),
             working: seq.settings.color.working,
         };
-        for e in item.effects.iter().filter(|e| e.def().is_some_and(|d| !d.intrinsic) && !filmcraft_project::graphic::is_layer(e)) {
-            if filmcraft_media::cancel::cancelled() {
-                return None;
-            }
-            mask::apply_effect(&mut layer, e, &cx);
+        let effects = item.effects.iter().filter(|e| e.def().is_some_and(|d| !d.intrinsic) && !filmcraft_project::graphic::is_layer(e));
+        if !beside::run(&mut layer, effects, filmcraft_media::cancel::cancelled, |img, e| mask::apply_effect(img, e, &cx)) {
+            return None;
         }
     }
     mask::apply_opacity_masks(&mut layer, item, mt, mask_scale);

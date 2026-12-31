@@ -30,6 +30,8 @@ mod preview;
 mod queue;
 mod quick;
 mod settings;
+#[cfg(not(target_arch = "wasm32"))]
+pub(crate) mod youtube;
 
 #[cfg(test)]
 pub(crate) use preview::RANGES;
@@ -76,6 +78,9 @@ pub struct ExportUi {
     /// Range follows them again (Source In/Out with marks set, else Entire Source; #2749). Part of
     /// the state, so a `ui.set` of other export fields keeps it (and a chosen Range stays).
     pub range_for: Option<(u64, Option<i64>, Option<i64>)>,
+    /// The YouTube destination.
+    #[cfg(not(target_arch = "wasm32"))]
+    pub youtube: youtube::YoutubeUi,
     /// The Export page's render queue selection.
     #[serde(skip)]
     pub queue_selection: craft::behavior::Selection<craft::timeline::ui::RenderItemId>,
@@ -136,11 +141,24 @@ impl Default for ExportUi {
             default_dir: None,
             quick_preset: String::new(),
             range_for: None,
+            #[cfg(not(target_arch = "wasm32"))]
+            youtube: Default::default(),
             queue_selection: Default::default(),
             manager_dialog: None,
             picker: Default::default(),
         }
     }
+}
+
+/// Whether the export goes to YouTube.
+fn to_youtube(app: &FilmcraftApp) -> bool {
+    #[cfg(not(target_arch = "wasm32"))]
+    return app.ui.export.youtube.chosen;
+    #[cfg(target_arch = "wasm32")]
+    return {
+        let _ = app;
+        false
+    };
 }
 
 pub const CUSTOM: &str = "Custom";
@@ -266,8 +284,12 @@ pub fn show(app: &mut FilmcraftApp, ui: &mut egui::Ui) {
         Stack::new().label(tl!("Destinations")).surface(SurfaceKind::Panel).pad(Pad::Regular).fill().show(ui, |ui, _| queue_column(app, ui));
         // The settings and the preview stand off their panes' edges as production's did (14 px): the control pad
         // inside the panel's own.
-        Panel::new(tl!("Media File")).enabled(!locked).show(ui, |ui, _| {
+        Panel::new(if to_youtube(app) { tl!("YouTube") } else { tl!("Media File") }).enabled(!locked).show(ui, |ui, _| {
             if sequence.is_some() {
+                #[cfg(not(target_arch = "wasm32"))]
+                if to_youtube(app) {
+                    Stack::new().pad(Pad::Control).fill_width().show(ui, |ui, _| youtube::show(app, ui));
+                }
                 Stack::new().pad(Pad::Control).fill_width().show(ui, |ui, _| settings_column(app, ui));
             } else {
                 super::empty_state(tl!("Open a sequence to export")).show(ui);

@@ -56,11 +56,12 @@ platforms** G4, G9, G17; **performance** G16; **ecosystem** G11; **measurement**
 
 - **Have:** import through File ▸ Import, the Media Browser and `file.import`, on craft-libs'
   `craft-prproj`: sequences, bins, media, subclips, clips with speed and links, nested sequences,
-  transitions, markers with their colours, Motion, audio levels and basic Color Grading. What an
-  import leaves out, it reports.
+  transitions, markers with their colours, Motion, audio levels, basic Color Grading, captions and the
+  text layers of titles (words, font, size, colour, place). Titles are tested with files written here
+  after public samples, not yet with one from a recent Premiere. What an import leaves out, it reports.
   A folder import leaves Premiere projects out, so a job's auto-saves don't all import.
   File ▸ Open takes a `.prproj` too: it starts a new project and imports into it.
-- **Missing:** captions, graphics' layers, Opacity and blend modes, and effects
+- **Missing:** shapes and animation in graphics, legacy titles, Opacity and blend modes, and effects
   `craft-prproj` doesn't read; saving a `.prproj` ("Selection as Premiere Project"); measurement
   against real projects (G6).
 - **Impact:** the beta bar requires opening the target's main format; every switching editor's
@@ -259,9 +260,11 @@ platforms** G4, G9, G17; **performance** G16; **ecosystem** G11; **measurement**
 
 - **There is:** OpenFX video effects (`crates/platform/src/ofx`) and VST3 audio effects
   (`crates/platform/src/vst3`, Windows and Linux), listed under Plug-ins in the Effects panel. A second
-  copy of the program reads each new file, so a bad one is left out instead of ending the app.
-- **Missing:** plug-ins' own windows and on-screen handles, graphics-card rendering and curves for
-  OpenFX, side chains and saved states for VST3, instruments, Audio Units, VST3 on macOS,
+  copy of the program reads each new file, so a bad one is left out instead of ending the app. On
+  Windows, Open Window in Effect Controls shows a VST3 plug-in's own window; what is changed there is
+  saved with the clip.
+- **Missing:** on-screen handles, buttons (some open a plug-in's window), graphics-card rendering and curves for
+  OpenFX, side chains and windows outside Windows for VST3, instruments, Audio Units, VST3 on macOS,
   Premiere / After Effects plug-in APIs, UXP panels. A plug-in that crashes while a clip uses it still
   ends the app.
 - **Impact:** many professional editors depend on third-party effects and audio plug-ins.
@@ -381,7 +384,10 @@ platforms** G4, G9, G17; **performance** G16; **ecosystem** G11; **measurement**
   (and occlusion edges are soft), Color Grading HDR-aware maths,
   redesigned 26.0 mask tools (a stored, re-editable
   corner radius: rounding bakes fillets into the path, so a rounded corner cannot be re-rounded later).
-- **Have:** multicam sources with more than 16 angles are paged 4 × 4 in the Multi-Camera view;
+- **Have:** Clip › Stabilize Automatically and Stabilize on a Point… (`clip.stabilize`,
+  `clip.stabilizePoint`): the second holds a clicked point still, finds it again after something
+  passed in front of it, and both keep borders out of the picture within Maximum Scale;
+  multicam sources with more than 16 angles are paged 4 × 4 in the Multi-Camera view;
   Optical Flow time interpolation synthesises motion-compensated in-between frames (dense
   coarse-to-fine Lucas–Kanade, CPU; #780); Morph Cut morphs the subject along that optical flow
   instead of cross-dissolving (CPU; #805); Transform shutter angle motion blur (#415); Ultra Key

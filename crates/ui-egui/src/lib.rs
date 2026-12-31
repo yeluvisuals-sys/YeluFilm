@@ -306,6 +306,8 @@ pub struct FilmcraftApp {
     pub(crate) second_press: Option<panels::transform_handles::SecondPress>,
     /// The Smart Selection panel's state.
     pub(crate) smart: panels::smart_select::SmartState,
+    /// The click in the Program picture that stabilizing on a point waits for.
+    pub(crate) steady_point: Option<panels::stabilize::Pointing>,
     /// The armed eyedropper.
     pub(crate) eyedropper: panels::eyedropper::EyedropperSession,
     /// The graphics tools' state.
@@ -376,6 +378,9 @@ pub struct FilmcraftApp {
     /// (a measuring run before the real one), so every run passes it.
     pub(crate) dock_focus_pass: Option<PanelKind>,
     /// Asking Claude from the Help column.
+    pub(crate) sounds: panels::sounds::State,
+    #[cfg(not(target_arch = "wasm32"))]
+    pub(crate) youtube: panels::export_mode::youtube::Youtube,
     #[cfg(not(target_arch = "wasm32"))]
     pub(crate) assistant: panels::help::assistant::Assistant,
     /// The floating panel the app brought forward since the last dock pass (the last applied

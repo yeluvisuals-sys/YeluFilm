@@ -130,6 +130,9 @@ pub trait AudioEffect: Send {
     fn set_param(&mut self, id: &str, value: f32) -> bool;
     /// Current (target) value of a parameter.
     fn param(&self, id: &str) -> Option<f32>;
+    /// Everything a plug-in remembers besides its parameters, as text it made itself; empty for a new
+    /// one. Parameters set later win over it. Only plug-ins have one.
+    fn set_state(&mut self, _state: &str) {}
     /// Clear all internal state (delay lines, envelopes, filter memories); smoothed parameters
     /// jump to their targets.
     fn reset(&mut self);

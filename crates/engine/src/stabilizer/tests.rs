@@ -54,6 +54,8 @@ fn fake_analysis(s: &Session, clip: ClipId) -> StabilizerAnalysis {
         detailed: false,
         identity: filmcraft_project::effect::steps_identity(&steps),
         steps,
+        point: None,
+        lost: 0,
     }
 }
 /// Turn the flag on by hand, as the press does (without analysing).
@@ -102,9 +104,9 @@ fn set_param_off_stops_a_running_analysis() {
 }
 
 #[test]
-fn every_reset_of_warp_stabilizer_clears_the_flag_and_the_analysis() {
+fn a_reset_of_what_was_analysed_clears_the_flag_and_the_analysis() {
     let (mut s, clip, idx) = with_stabilizer();
-    for reset in [json!({"clip": clip.0, "effect": idx, "param": "smoothness"}), json!({"clip": clip.0, "effect": idx, "param": "stabilize"})] {
+    for reset in [json!({"clip": clip.0, "effect": idx, "param": "detailed"}), json!({"clip": clip.0, "effect": idx, "param": "stabilize"})] {
         press(&mut s, clip, idx);
         assert!(flag(&s, clip, idx) && analysis(&s, clip, idx).is_some());
         s.execute("effects.resetParam", reset).unwrap();
@@ -357,4 +359,71 @@ fn a_settled_job_ignores_a_late_worker_status() {
     // a worker that finishes after that must not replace the published status with its own
     write_status(&progress.status, &settled, || "Analysed 5 frame(s) in 0.1s".into());
     assert_eq!(*progress.status.lock().unwrap_or_else(|e| e.into_inner()), terminal);
+}
+
+#[test]
+fn clip_stabilize_adds_the_effect_and_analyses_in_one_undo_step() {
+    let mut s = demo();
+    let clip = ClipId(s.active_sequence().unwrap().video_tracks[0].items[0].id.0);
+    let (before, undo) = (item(&s, clip), s.history.undo.len());
+    s.execute("clip.stabilize", json!({"clips": [clip.0], "wait": true})).unwrap();
+    let idx = item(&s, clip).effects.iter().position(|e| e.effect == "warp_stabilizer").unwrap();
+    assert!(flag(&s, clip, idx) && analysis_ready(s.active_sequence().unwrap(), &item(&s, clip), idx));
+    // how it moves can be changed on the finished analysis, and put back
+    for (cmd, value) in [("effects.setParam", json!(80.0)), ("effects.resetParam", serde_json::Value::Null)] {
+        s.execute(cmd, json!({"clip": clip.0, "effect": idx, "param": "smoothness", "value": value})).unwrap();
+        assert!(flag(&s, clip, idx) && analysis(&s, clip, idx).is_some(), "{cmd}");
+        s.execute("edit.undo", json!({})).unwrap();
+    }
+    // a second press uses the same effect
+    s.execute("clip.stabilize", json!({"clips": [clip.0], "wait": true})).unwrap();
+    assert_eq!(item(&s, clip).effects.iter().filter(|e| e.effect == "warp_stabilizer").count(), 1);
+    s.execute("edit.undo", json!({})).unwrap();
+    assert_eq!(s.history.undo.len(), undo + 1);
+    s.execute("edit.undo", json!({})).unwrap();
+    assert_eq!(item(&s, clip), before);
+    // taking it off
+    s.execute("clip.stabilize", json!({"clips": [clip.0], "wait": true})).unwrap();
+    s.execute("clip.removeStabilization", json!({"clips": [clip.0]})).unwrap();
+    assert_eq!(item(&s, clip).effects, before.effects);
+    assert!(s.execute("clip.removeStabilization", json!({"clips": [clip.0]})).is_err(), "nothing to take off");
+}
+
+#[test]
+fn a_clicked_point_is_kept_in_the_clips_own_picture() {
+    let mut s = demo();
+    let clip = ClipId(s.active_sequence().unwrap().video_tracks[0].items[0].id.0);
+    let it = item(&s, clip);
+    s.set_playhead(it.start + Tick(it.duration.0 / 2));
+    let (w, h) = s.active_sequence().map(|q| (f64::from(q.settings.width), f64::from(q.settings.height))).unwrap();
+    // the demo pictures have plain areas: take the first spot with enough to see
+    let tried = [(0.5, 0.5), (0.3, 0.6), (0.7, 0.4), (0.25, 0.25), (0.5, 0.8)].map(|(x, y)| [x * w, y * h]);
+    tried
+        .into_iter()
+        .find(|at| s.execute("clip.stabilizePoint", json!({"at": at, "clip": clip.0, "wait": true})).is_ok())
+        .expect("a spot in the demo clip that can be followed");
+    let idx = item(&s, clip).effects.iter().position(|e| e.effect == "warp_stabilizer").unwrap();
+    let e = effect(&s, clip, idx).unwrap();
+    let (point, _) = chosen_point(&e).unwrap();
+    assert!(e.analysis.is_some_and(|a| a.point.is_some()));
+    // clicking where that point now shows, in the steadied picture, gives the same point of the clip
+    let now = s.active_sequence().unwrap().settings.frame_rate;
+    let time = now.tick_of(now.frame_at(s.playhead()));
+    let provider = s.media.provider(s.project.clone(), s.services.clone());
+    let (q, it) = (s.active_sequence().unwrap(), item(&s, clip));
+    let size = filmcraft_render::source_size(&s.project, it.item).unwrap();
+    let shown = filmcraft_render::layer_matrix(&s.project, q, &it, size, filmcraft_render::source_par(&s.project, it.item), it.effect_time_at(time))
+        .then_apply(&filmcraft_render::vfx::stabilizer_matrix(&s.project, q, &it, &provider, time).unwrap())
+        .apply(point);
+    let (_, again) = clip_at(&s, shown, time, &[clip]).unwrap();
+    assert!((again - point).length() < 1e-6, "{again:?} {point:?}");
+    // cut past the moment it was chosen at, the point is gone
+    let sid = s.state.active_sequence.unwrap();
+    Arc::make_mut(&mut s.project).sequence_mut(sid).unwrap().find_item_mut(clip).unwrap().1.source_in += it.duration;
+    let e = s.execute("effects.stabilize", json!({"clip": clip.0, "effect": idx, "wait": true})).unwrap_err().to_string();
+    assert!(e.contains("Choose it again"), "{e}");
+    // automatic lets go of it
+    Arc::make_mut(&mut s.project).sequence_mut(sid).unwrap().find_item_mut(clip).unwrap().1.source_in = it.source_in;
+    s.execute("clip.stabilize", json!({"clips": [clip.0], "wait": true})).unwrap();
+    assert!(chosen_point(&effect(&s, clip, idx).unwrap()).is_none());
 }

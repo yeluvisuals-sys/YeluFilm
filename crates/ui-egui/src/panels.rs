@@ -69,7 +69,9 @@ pub mod settings;
 pub(crate) mod shortcuts;
 pub mod slip_monitor;
 pub(crate) mod smart_select;
+pub(crate) mod sounds;
 pub mod speech_model;
+pub mod stabilize;
 pub mod text;
 pub mod time_display;
 pub mod timecode;
@@ -262,6 +264,7 @@ pub fn show(app: &mut FilmcraftApp, ui: &mut egui::Ui, p: PanelKind, rect: egui:
         PanelKind::Script => script::show(app, ui, rect),
         PanelKind::EssentialSound => essential_sound::show(app, ui),
         PanelKind::TextToSpeech => tts::show(app, ui),
+        PanelKind::MusicAndSounds => sounds::show(app, ui),
         PanelKind::ProjectNotes => notes::show(app, ui),
         other => {
             let text = tlf!("{panel} — coming in a later milestone", panel = crate::i18n::I18N.t(crate::i18n::lang(), other.title()));

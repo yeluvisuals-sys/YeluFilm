@@ -1,13 +1,14 @@
 //! Loading VST3 files, asking what is in them, and running their effects.
 
-use std::cell::Cell;
+use std::cell::{Cell, RefCell};
 use std::collections::BTreeMap;
 use std::ffi::c_void;
 use std::path::{Path, PathBuf};
-use std::sync::mpsc::{self, RecvTimeoutError, Sender};
+use std::sync::mpsc::{self, Receiver, RecvTimeoutError, Sender};
 use std::sync::{Mutex, OnceLock};
 use std::time::Duration;
 
+use base64::{Engine as _, engine::general_purpose::STANDARD as BASE64};
 use serde::{Deserialize, Serialize};
 use vst3::Steinberg::Vst::{
     AudioBusBuffers, AudioBusBuffers__type0, BusDirections_, IAudioProcessor, IAudioProcessorTrait, IComponent, IComponentHandler, IComponentTrait,
@@ -22,6 +23,7 @@ use vst3::Steinberg::{
 use vst3::{ComPtr, ComWrapper, Interface};
 
 use super::com::{App, Changes, NoEvents, Stream, wide};
+use super::editor;
 use crate::ofx::lock;
 
 /// The longest block a plug-in is given.
@@ -33,6 +35,26 @@ type Job = Box<dyn FnOnce() + Send>;
 
 thread_local! {
     static AT_HOME: Cell<bool> = const { Cell::new(false) };
+    static JOBS: RefCell<Option<Receiver<Job>>> = const { RefCell::new(None) };
+    /// A job or the window's work is running, so a message handled meanwhile must not start another.
+    static BUSY: Cell<bool> = const { Cell::new(false) };
+}
+
+/// Do what waits for the plug-in thread, for at most one job; `false` when there will be no more.
+/// Also called from a window's timer, because dragging a window or opening a menu in it keeps the
+/// thread in Windows' own loop.
+pub fn turn(wait: Duration) -> bool {
+    if BUSY.replace(true) {
+        return true;
+    }
+    let job = JOBS.with_borrow(|jobs| jobs.as_ref().map_or(Err(RecvTimeoutError::Disconnected), |j| j.recv_timeout(wait)));
+    let more = !matches!(job, Err(RecvTimeoutError::Disconnected));
+    if let Ok(job) = job {
+        job();
+    }
+    editor::tick();
+    BUSY.set(false);
+    more
 }
 
 /// Run `job` on the thread where plug-ins are made, set up and let go. Many count on that being one
@@ -47,13 +69,10 @@ pub fn at_home<R: Send + 'static>(job: impl FnOnce() -> R + Send + 'static) -> O
         let (send, receive) = mpsc::channel::<Job>();
         let run = move || {
             AT_HOME.set(true);
+            JOBS.set(Some(receive));
             start_messages();
-            loop {
-                match receive.recv_timeout(Duration::from_millis(30)) {
-                    Ok(job) => job(),
-                    Err(RecvTimeoutError::Timeout) => {}
-                    Err(RecvTimeoutError::Disconnected) => break,
-                }
+            // A shorter wait while a window is open, for the mouse.
+            while turn(Duration::from_millis(if editor::is_open() { 4 } else { 30 })) {
                 handle_messages();
             }
         };
@@ -138,6 +157,26 @@ impl ParamInfo {
             }
         };
         if at.is_finite() { at.clamp(0.0, 1.0) } else { self.default }
+    }
+}
+
+/// Undoes [`ParamInfo::position`].
+impl ParamInfo {
+    pub fn shown_at(&self, position: f64) -> f64 {
+        let at = position.clamp(0.0, 1.0);
+        if (at - self.default).abs() < 1e-9 {
+            return self.shown;
+        }
+        match &self.scale {
+            Scale::Percent => at * 100.0,
+            Scale::Names(names) => (at * (names.len().max(2) - 1) as f64).round(),
+            Scale::Table(t) => {
+                let x = at * (t.len().max(2) - 1) as f64;
+                let i = (x as usize).min(t.len().saturating_sub(2));
+                let (Some(a), Some(b)) = (t.get(i), t.get(i + 1)) else { return self.shown };
+                a + (b - a) * (x - i as f64)
+            }
+        }
     }
 }
 
@@ -258,10 +297,16 @@ fn load(_path: &Path) -> Result<GetFactory, String> {
     Err("YeluFilm can't use sound plug-ins on this system yet".into())
 }
 
+static LOADED: Mutex<BTreeMap<PathBuf, Result<Module, String>>> = Mutex::new(BTreeMap::new());
+
 impl Module {
+    #[cfg(all(test, windows))]
+    pub fn keep(path: &Path, module: Self) {
+        lock(&LOADED).insert(path.to_owned(), Ok(module));
+    }
+
     /// Load `path`, or take it from the ones loaded before. On the plug-in thread.
     pub fn open(path: &Path) -> Result<Self, String> {
-        static LOADED: Mutex<BTreeMap<PathBuf, Result<Module, String>>> = Mutex::new(BTreeMap::new());
         lock(&LOADED).entry(path.to_owned()).or_insert_with(|| Self::of(load(path)?)).clone()
     }
 
@@ -369,7 +414,7 @@ struct Parts {
     /// The controller is an object of its own, to be ended by itself.
     separate: bool,
     points: Option<(ComPtr<IConnectionPoint>, ComPtr<IConnectionPoint>)>,
-    _app: ComWrapper<App>,
+    app: ComWrapper<App>,
 }
 
 // SAFETY: made and ended on the plug-in thread; in between, one owner at a time calls `process`.
@@ -409,7 +454,7 @@ fn channel_count(arrangement: SpeakerArrangement) -> usize {
 
 impl Instance {
     fn start(module: &Module, id: &TUID, rate: f64) -> Result<Self, String> {
-        let app = ComWrapper::new(App);
+        let app = ComWrapper::new(App::default());
         let context = app.to_com_ptr::<IHostApplication>().ok_or("no host")?.upcast::<FUnknown>();
         let component = module.make::<IComponent>(id).ok_or("it could not be made")?;
         // SAFETY: valid objects of the plug-in's, called in the standard's order, with
@@ -456,7 +501,7 @@ impl Instance {
                 }
             }
         }
-        let parts = Parts { component, processor, controller, separate, points, _app: app };
+        let parts = Parts { component, processor, controller, separate, points, app };
         let mut instance = Self {
             parts: Some(parts),
             channels: 0,
@@ -562,6 +607,69 @@ impl Instance {
             let this = unsafe { &mut *this };
             this.activate(false);
             this.activate(true);
+        });
+    }
+
+    pub fn app(&self) -> Option<&App> {
+        self.parts.as_ref().map(|p| &*p.app)
+    }
+
+    pub fn controller(&self) -> Option<&ComPtr<IEditController>> {
+        self.parts.as_ref().map(|p| &p.controller)
+    }
+
+    /// Everything the plug-in remembers, as text: what the sound half gave, a point, and what the
+    /// settings half gave. On the plug-in thread.
+    pub fn state(&self) -> Option<String> {
+        let p = self.parts.as_ref()?;
+        let sound = ComWrapper::new(Stream::default());
+        // SAFETY: a plug-in that is set up, on its thread, and a stream that outlives the call.
+        if unsafe { p.component.getState(sound.as_com_ref::<IBStream>()?.as_ptr()) } != kResultOk {
+            return None;
+        }
+        let mut text = BASE64.encode(sound.take_bytes());
+        if p.separate {
+            let own = ComWrapper::new(Stream::default());
+            // SAFETY: as above.
+            if unsafe { p.controller.getState(own.as_com_ref::<IBStream>()?.as_ptr()) } == kResultOk {
+                text = format!("{text}.{}", BASE64.encode(own.take_bytes()));
+            }
+        }
+        Some(text)
+    }
+
+    pub fn state_at_home(&self) -> Option<String> {
+        let this = Carry(std::ptr::from_ref(self));
+        // SAFETY: `at_home` returns when this is done, and `self` is borrowed until then.
+        at_home(move || unsafe { &*this.open() }.state()).flatten()
+    }
+
+    /// Bring back what [`Self::state`] gave.
+    pub fn load(&mut self, state: &str) {
+        let (this, state) = (Carry(std::ptr::from_mut(self)), state.to_owned());
+        at_home(move || {
+            let this = this.open();
+            // SAFETY: `at_home` returns when this is done, and `self` is borrowed until then.
+            let Some(p) = (unsafe { &*this }).parts.as_ref() else { return };
+            let mut parts = state.split('.').map(|part| BASE64.decode(part).ok());
+            let Some(sound) = parts.next().flatten() else { return };
+            let stream = ComWrapper::new(Stream::of(sound));
+            let Some(sound) = stream.as_com_ref::<IBStream>() else { return };
+            // SAFETY: a plug-in that is set up, on its thread, and streams that outlive the calls.
+            unsafe {
+                p.component.setState(sound.as_ptr());
+                if p.separate {
+                    stream.rewind();
+                    p.controller.setComponentState(sound.as_ptr());
+                }
+            }
+            if let Some(own) = parts.next().flatten().filter(|_| p.separate) {
+                let stream = ComWrapper::new(Stream::of(own));
+                if let Some(own) = stream.as_com_ref::<IBStream>() {
+                    // SAFETY: as above.
+                    unsafe { p.controller.setState(own.as_ptr()) };
+                }
+            }
         });
     }
 

@@ -24,5 +24,8 @@ serde = { workspace = true }
 serde_json = { workspace = true }
 thiserror = { workspace = true }
 roxmltree = { workspace = true }
+# Titles in Premiere projects: gzip, and Source Text in base64
+flate2 = { version = "1", default-features = false, features = ["rust_backend"] }
+base64 = "0.23"
 [dev-dependencies]
 proptest = { workspace = true }

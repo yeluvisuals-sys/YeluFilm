@@ -20,6 +20,7 @@ mod distort;
 pub use distort::corner_pin_source;
 mod immersive;
 mod lights;
+mod steady;
 mod stylize;
 mod temporal;
 mod text;
@@ -43,6 +44,7 @@ use crate::effects::FxCtx;
 use crate::image::Image;
 use crate::{RenderOptions, SourceProvider};
 
+pub use steady::{StabilizerError, SteadyPoint};
 pub use temporal::{StabilizerPath, analysis_usable, cached_stabilizer_path, clear_stabilizer_cache, stabilizer_path};
 pub(crate) use text::film_time_format;
 
@@ -155,14 +157,9 @@ impl FxEnv for ItemEnv<'_> {
             frame_rate: self.seq.settings.frame_rate.as_f64(),
             working: self.seq.settings.color.working,
         };
-        for e in &self.item.effects {
-            if std::ptr::eq(e, upto) {
-                break;
-            }
-            if e.def().is_some_and(|d| !d.intrinsic) && !filmcraft_project::graphic::is_layer(e) && !is_temporal(&e.effect) {
-                crate::mask::apply_effect(&mut img, e, &cx);
-            }
-        }
+        let before = self.item.effects.iter().take_while(|e| !std::ptr::eq(*e, upto));
+        let effects = before.filter(|e| e.def().is_some_and(|d| !d.intrinsic) && !filmcraft_project::graphic::is_layer(e) && !is_temporal(&e.effect));
+        crate::beside::run(&mut img, effects, || false, |img, e| crate::mask::apply_effect(img, e, &cx));
         Some(img)
     }
     fn source_frame(&self, dt: f64, scale: f32) -> Option<Image> {
@@ -252,9 +249,18 @@ pub fn clip_key(item: &TrackItem) -> u64 {
     h
 }
 
+/// What an analysis for Warp Stabilizer has to follow.
+#[derive(Clone, Copy, Debug)]
+pub struct Steadying {
+    pub method: TrackMethod,
+    pub detailed: bool,
+    /// The spot to hold still; the whole picture without one.
+    pub point: Option<SteadyPoint>,
+}
+
 /// Analyse `item` for Warp Stabilizer without rendering it: the clip's frames are decoded small
 /// and tracked, and the result is cached for the renderer. This is what the Stabilize button runs
-/// in the background; it returns `None` when the clip has no picture or was cancelled.
+/// in the background; it is unreadable when the clip has no picture or was cancelled.
 ///
 /// `on_frame` is called with the frame number as each analysed frame is decoded (the caller's
 /// progress accounting), and the analysis honours [`filmcraft_media::cancel`].
@@ -263,10 +269,10 @@ pub fn analyze_stabilizer(
     seq: &Sequence,
     item: &TrackItem,
     sources: &dyn SourceProvider,
-    method: TrackMethod,
-    detailed: bool,
+    how: Steadying,
     on_frame: Option<&(dyn Fn(usize) + Sync)>,
-) -> Option<Arc<StabilizerPath>> {
+) -> Result<Arc<StabilizerPath>, StabilizerError> {
+    let Steadying { method, detailed, point } = how;
     let env = ItemEnv {
         project,
         seq,
@@ -280,7 +286,32 @@ pub fn analyze_stabilizer(
         tc: "",
         below: None,
     };
-    temporal::stabilizer_path_with(&env, 0.0, method, detailed, on_frame)
+    match point {
+        Some(point) => steady::point_path(&env, point, method, on_frame),
+        None => temporal::stabilizer_path_with(&env, 0.0, method, detailed, on_frame).ok_or(StabilizerError::Unreadable),
+    }
+}
+
+/// How the clip's own pixels move on `item`'s frame at `t` because of its Stabilizer: raw clip pixels
+/// to steadied clip pixels, `None` while it doesn't stabilize. A click on the steadied picture goes
+/// back through it.
+pub fn stabilizer_matrix(project: &Project, seq: &Sequence, item: &TrackItem, sources: &dyn SourceProvider, t: Tick) -> Option<Affine> {
+    let env = ItemEnv {
+        project,
+        seq,
+        item,
+        t,
+        opts: RenderOptions::default(),
+        sources,
+        want: 1.0,
+        layer_size: crate::output_size(seq, 1.0),
+        layer_to_output: Affine::IDENTITY,
+        tc: "",
+        below: None,
+    };
+    let e = item.effects.iter().find(|e| e.effect == "warp_stabilizer" && e.enabled)?;
+    let width = f64::from(env.source_size().0);
+    temporal::stabilizing(e, &env, item.effect_time_at(t), env.clip_offset(), width).map(|s| s.matrix)
 }
 
 // ------------------------------------------------------------------ parameters

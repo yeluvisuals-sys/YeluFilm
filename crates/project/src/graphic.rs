@@ -498,6 +498,7 @@ fn layer_instance(id: &str) -> EffectInstance {
         essential: false,
         label: None,
         layer: None,
+        group: None,
         analysis: None,
     })
 }

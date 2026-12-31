@@ -114,6 +114,7 @@ impl EffectDef {
             essential: false,
             label: None,
             layer: None,
+            group: None,
             analysis: None,
         }
     }
@@ -174,6 +175,11 @@ pub struct EffectInstance {
     /// The name the user gave this instance, such as a colour node's. Schema-optional.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub label: Option<String>,
+    /// Colour nodes only: neighbours with the same number stand side by side. They all get the same
+    /// picture, and what each changes is added up ([`Self::beside`]). Schema-optional: a build
+    /// without it runs them one after the other.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub group: Option<u32>,
     /// Graphic layers only: stable uid, per-character styles and responsive pin
     /// ([`crate::graphic_design::LayerExtra`]). Schema v12.
     #[serde(default, skip_serializing_if = "Option::is_none")]
@@ -214,7 +220,24 @@ pub struct StabilizerAnalysis {
     /// written by older builds; [`steps_identity`] recomputes it then.
     #[serde(default)]
     pub identity: u64,
+    /// Steadied around a point the person chose: where it is on the clip's first frame, in analysis
+    /// pixels. The steps then follow the point, with the turn and zoom of the whole picture.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub point: Option<[f32; 2]>,
+    /// Frames on which that point could not be seen (hidden or out of the picture).
+    #[serde(default, skip_serializing_if = "is_zero")]
+    pub lost: u32,
 }
+
+fn is_zero(n: &u32) -> bool {
+    *n == 0
+}
+
+/// Warp Stabilizer's chosen point in clip pixels, and the media time in seconds it was chosen at.
+/// Hidden flags like [`REFERENCE_SIGN`]: `clip.stabilizePoint` sets them, Effect Controls shows
+/// them on the Stabilize row instead of as numbers.
+pub const STABILIZE_POINT: &str = "steady_point";
+pub const STABILIZE_POINT_TIME: &str = "steady_point_time";
 
 /// FNV-1a identity of a packed `steps` string (the renderer's stored-path cache key).
 pub fn steps_identity(steps: &str) -> u64 {
@@ -256,6 +279,10 @@ pub fn unpack_steps(s: &str) -> Option<Vec<[f32; 4]>> {
 }
 
 impl EffectInstance {
+    /// Whether this and its neighbour `other` are colour nodes side by side.
+    pub fn beside(&self, other: &EffectInstance) -> bool {
+        self.group.is_some() && self.group == other.group && self.effect == other.effect
+    }
     pub fn def(&self) -> Option<&'static EffectDef> {
         find_effect(&self.effect)
     }
@@ -1290,6 +1317,8 @@ mod tests {
             detailed: false,
             identity: steps_identity(&steps),
             steps,
+            point: Some([12.5, 40.0]),
+            lost: 3,
         };
         assert!(unpack_steps(&a.steps).unwrap().is_empty());
         let json = serde_json::to_string(&a).unwrap();
