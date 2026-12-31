@@ -225,6 +225,7 @@ pub(crate) fn mapping(id: &str) -> Option<Mapping> {
             dsp: filmcraft_project::find_effect(id)?.id,
             preroll: |e, _| filmcraft_audio_dsp::effects::plug_ins().map_or(0.0, |p| p.preroll(&e.effect)),
             apply: |d, e, t| {
+                d.set_state(crate::plugins::state_of(e));
                 for (id, p) in &e.params {
                     d.set_param(id, p.scalar_at(t) as f32);
                 }

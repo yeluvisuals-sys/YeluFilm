@@ -81,7 +81,7 @@ pub(crate) fn effect_rows(app: &mut FilmcraftApp, b: &mut RowsBuild, clip: ClipI
         if !open {
             continue;
         }
-        if crate::panels::audio_fx_editor::has_editor(&e.effect) {
+        if crate::panels::audio_fx_editor::has_editor(&e.effect) || filmcraft_engine::plugin_window::can_open(&e.effect) {
             let content = RowContent::CustomSetup { effect: idx };
             b.infos.push(PropertyRowInfo::new(row_key(clip, &content), RowKind::Plain, tl!("Custom Setup").to_owned()).depth(1));
             b.content.push(content);
@@ -186,6 +186,15 @@ pub(crate) fn custom_setup_row(app: &mut FilmcraftApp, ui: &mut egui::Ui, clip: 
     use craft::ui::buttons::Button;
     use craft::ui::contract::{Props as _, Show as _};
 
+    if filmcraft_engine::plugin_window::can_open(effect) {
+        let open = Button::new(tl!("Open Window")).tooltip(tl!("Opens the plug-in's own window. What you change there is saved with the clip."));
+        if open.automation_key(format!("effectControls.effect.{effect}.window")).show(ui).clicked()
+            && let Err(err) = app.session.execute("effects.openPlugInWindow", json!({"clip": clip.0, "effect": idx}))
+        {
+            app.ui.status = crate::i18n::t(&err.to_string()).to_owned();
+        }
+        return;
+    }
     if Button::new(tl!("Edit…")).automation_key(format!("effectControls.effect.{effect}.edit")).show(ui).clicked() {
         crate::panels::audio_fx_editor::open(app, ui.ctx(), crate::panels::audio_fx_editor::FxTarget::Clip { clip: clip.0, index: idx });
     }

@@ -3,12 +3,13 @@
 //!
 //! [`install`] looks in the folders the standard names and in YeluFilm's own `Plug-ins` folder;
 //! `plugin_files` reads what they hold. A plug-in gets stereo sound (or mono, once for each
-//! channel) in 32 bit, and its settings for each block. What it doesn't get yet: its own window, side
-//! chains, notes, and saved states, so settings a plug-in only shows in its window can't be reached.
-//! Instruments are left out. Windows and Linux only. The interfaces come from the `vst3` crate
+//! channel) in 32 bit, and its settings for each block. On Windows
+//! `editor` opens the window a plug-in draws itself, and keeps what is changed there in the project.
+//! What it doesn't get yet: side chains and notes. Instruments are left out. Windows and Linux only. The interfaces come from the `vst3` crate
 //! (MIT OR Apache-2.0).
 
 mod com;
+mod editor;
 mod host;
 
 #[cfg(test)]
@@ -85,6 +86,24 @@ struct Ready {
     /// More than one when the plug-in takes fewer channels than there are.
     instances: Vec<Instance>,
     values: Vec<f32>,
+    /// The state from the project it was given last; empty for its own.
+    state: String,
+    /// Its own state, from before it was given one.
+    first: Option<String>,
+}
+
+impl Ready {
+    fn new(instances: Vec<Instance>, info: &PluginInfo) -> Self {
+        Self { instances, values: info.params.iter().map(|p| p.shown as f32).collect(), state: String::new(), first: None }
+    }
+
+    fn load(&mut self) {
+        if self.first.is_none() {
+            self.first = self.instances.first().and_then(Instance::state_at_home);
+        }
+        let state = if self.state.is_empty() { self.first.as_deref().unwrap_or("") } else { &self.state };
+        self.instances.iter_mut().for_each(|i| i.load(state));
+    }
 }
 
 struct Entry {
@@ -119,7 +138,7 @@ impl Entry {
         }
         let count = channels.div_ceil(self.info.channels.max(1));
         let instances = (0..count).map(|_| host::start(&self.path, &self.info.identifier, f64::from(rate))).collect::<Result<_, _>>()?;
-        Ok(Ready { instances, values: self.info.params.iter().map(|p| p.shown as f32).collect() })
+        Ok(Ready::new(instances, &self.info))
     }
 
     fn def(&self) -> EffectDef {
@@ -168,6 +187,8 @@ struct Running {
     ready: Option<Ready>,
     /// Settings that changed since the last block: the plug-in's id and the position, 0 to 1.
     changed: Vec<(u32, f64)>,
+    /// It was given another state, which it has yet to load.
+    load: bool,
 }
 
 impl AudioEffect for Running {
@@ -192,11 +213,22 @@ impl AudioEffect for Running {
     fn param(&self, id: &str) -> Option<f32> {
         self.ready.as_ref()?.values.get(*self.entry.index.get(id)?).copied()
     }
+    fn set_state(&mut self, state: &str) {
+        if let Some(ready) = self.ready.as_mut().filter(|r| r.state != state) {
+            state.clone_into(&mut ready.state);
+            self.load = true;
+        }
+    }
     fn reset(&mut self) {
         self.ready.iter_mut().flat_map(|r| &mut r.instances).for_each(Instance::reset);
     }
     fn process(&mut self, channels: &mut [&mut [f32]]) {
         let Some(ready) = &mut self.ready else { return };
+        if std::mem::take(&mut self.load) {
+            ready.load();
+            // The project's settings win over the ones in the state.
+            self.changed = self.entry.info.params.iter().zip(&ready.values).map(|(p, v)| (p.id, p.position(f64::from(*v)))).collect();
+        }
         let n = channels.iter().map(|c| c.len()).min().unwrap_or(0);
         let mut at = 0;
         while at < n {
@@ -217,7 +249,7 @@ impl AudioEffect for Running {
 impl Drop for Running {
     fn drop(&mut self) {
         // Settings that never reached it would be forgotten, so such an instance isn't kept.
-        let Some(ready) = self.ready.take().filter(|_| self.changed.is_empty()) else { return };
+        let Some(ready) = self.ready.take().filter(|_| self.changed.is_empty() && !self.load) else { return };
         let mut idle = lock(&self.entry.idle);
         if idle.len() < IDLE {
             idle.push((self.rate, self.channels, ready));
@@ -291,7 +323,7 @@ impl PlugIns for Shared {
             }
         }
         drop(failed);
-        Some(Box::new(Running { entry, rate, channels, ready: ready.ok(), changed: vec![] }))
+        Some(Box::new(Running { entry, rate, channels, ready: ready.ok(), changed: vec![], load: false }))
     }
 
     fn preroll(&self, id: &str) -> f64 {
@@ -337,6 +369,7 @@ pub fn install(data: &Path, wait: bool) {
     if !filmcraft_audio_dsp::effects::set_plug_ins(Box::new(Shared(Arc::clone(&host)))) {
         log::warn!("the sound plug-in host was already set");
     }
+    filmcraft_render::plugins::set_window(Box::new(editor::Windows(Arc::clone(&host))));
     let (listed, left) = (Arc::clone(&host), Arc::clone(&waiting));
     filmcraft_render::plugins::add_finder(Box::new(move || Found { plugins: listed.list(), waiting: left.load(Ordering::Relaxed) }));
     let search = Search { kind: KIND, version: CACHE_VERSION, files, cache: data.join("plug-ins-sound.json") };

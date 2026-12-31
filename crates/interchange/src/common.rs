@@ -726,6 +726,7 @@ pub(crate) fn transition_effect(name: &str, audio: bool, report: &mut Report) ->
         essential: false,
         label: None,
         layer: None,
+        group: None,
         analysis: None,
     })
 }

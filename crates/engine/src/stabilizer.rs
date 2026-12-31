@@ -721,6 +721,7 @@ pub(crate) fn pending_for_test(
                 essential: false,
                 label: None,
                 layer: None,
+                group: None,
                 analysis: None,
             }
         });

@@ -266,6 +266,9 @@ fn gpu_chain<'a>(project: &Project, item: &'a TrackItem, opts: RenderOptions) ->
     if !opts.effects {
         return Some(Vec::new());
     }
+    if crate::beside::any(item.effects.iter()) {
+        return None;
+    }
     let mut chain = Vec::new();
     for e in item.effects.iter().filter(|e| e.def().is_some_and(|d| !d.intrinsic) && !filmcraft_project::graphic::is_layer(e)) {
         if !e.enabled {
@@ -340,6 +343,7 @@ fn adjustment_ops(project: &Project, seq: &Sequence, it: &TrackItem, t: Tick, sc
         || op < 1.0 - 1e-6
         || bl != Blend::Normal
         || it.has_opacity_masks()
+        || crate::beside::any(it.effects.iter())
         || !crate::adjustment_covers_output(seq, it, project, mt, scale, w, h)
     {
         return None;

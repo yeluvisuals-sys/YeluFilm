@@ -4586,6 +4586,7 @@ dependencies = [
 name = "filmcraft-interchange"
 version = "0.23.0"
 dependencies = [
+ "base64 0.23.1",
  "craft-aaf",
  "craft-audio",
  "craft-prproj",
@@ -4596,6 +4597,7 @@ dependencies = [
  "filmcraft-media",
  "filmcraft-project",
  "filmcraft-time",
+ "flate2",
  "proptest",
  "roxmltree",
  "serde",
@@ -4659,6 +4661,7 @@ name = "filmcraft-platform"
 version = "0.23.0"
 dependencies = [
  "ash",
+ "base64 0.23.1",
  "craft-video",
  "filmcraft-audio-dsp",
  "filmcraft-bitstream",

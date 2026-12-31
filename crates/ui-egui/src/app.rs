@@ -19,7 +19,8 @@ mod window;
 impl FilmcraftApp {
     /// Build the app around one shared `FrameServer`, falling back to the default language on an unparsable preference and loading workspaces from the prefs
     /// directory. The theme store opens from the copy of the suite choice the preferences saved.
-    pub fn new(session: Session, ctx: &egui::Context) -> Self {
+    pub fn new(mut session: Session, ctx: &egui::Context) -> Self {
+        session.shows_windows = true;
         let frames = Arc::new(FrameServer::new(session.media.clone(), session.services.clone(), session.previews.clone(), FrameServer::default_workers()));
         Self::with_frames(session, frames, ctx)
     }
