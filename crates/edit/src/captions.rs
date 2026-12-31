@@ -47,7 +47,7 @@ pub fn add_caption(seq: &mut Sequence, track: TrackId, start: Tick, duration: Ti
         return Err(EditError::TooShort);
     }
     let id = ClipId(ctx.alloc());
-    t.captions.push(Caption { id, start, duration: dur, text: text.to_string(), speaker: None, cue_id: None, settings: String::new() });
+    t.captions.push(Caption { id, start, duration: dur, text: text.to_string(), speaker: None, cue_id: None, settings: String::new(), words: Vec::new() });
     t.sort();
     Ok(id)
 }
@@ -65,7 +65,7 @@ pub fn split_caption(seq: &mut Sequence, id: ClipId, t: Tick, ctx: &mut EditCtx)
     }
     let mut right = c.clone();
     right.id = new_id;
-    right.start = t;
+    right.restart(t);
     right.duration = c.end() - t;
     right.cue_id = None;
     c.duration = t - c.start;
@@ -109,11 +109,20 @@ pub fn merge_captions(seq: &mut Sequence, ids: &[ClipId]) -> Result<ClipId> {
         return Err(EditError::Nothing);
     };
     let end = tr.captions[last].end();
+    // the words keep their times when any of the captions knows them
+    let start = tr.captions[first].start;
+    let words: Vec<Tick> = if idx.iter().any(|&i| !tr.captions[i].words.is_empty()) {
+        let at = |c: &Caption| c.word_starts().into_iter().map(|w| Tick(w.0.saturating_add((c.start - start).0))).collect::<Vec<_>>();
+        idx.iter().flat_map(|&i| at(&tr.captions[i])).collect()
+    } else {
+        Vec::new()
+    };
     let text: Vec<String> = idx.iter().map(|&i| tr.captions[i].text.trim().to_string()).filter(|t| !t.is_empty()).collect();
     let keep = tr.captions[first].id;
     let c = &mut tr.captions[first];
     c.duration = end - c.start;
     c.text = text.join("\n");
+    c.words = words;
     tr.captions.drain(first + 1..=last);
     Ok(keep)
 }
@@ -124,6 +133,10 @@ pub fn set_caption(seq: &mut Sequence, id: ClipId, text: Option<&str>, speaker: 
     let c = track_mut(seq, tid)?.caption_mut(id).ok_or(EditError::NoItem(id))?;
     if let Some(t) = text {
         c.text = t.replace("\r\n", "\n");
+        // a corrected word keeps its time; with words added or removed the times no longer fit
+        if c.word_starts() != c.words {
+            c.words = Vec::new();
+        }
     }
     if let Some(s) = speaker {
         c.speaker = s.map(str::trim).filter(|s| !s.is_empty()).map(str::to_string);
@@ -142,7 +155,7 @@ pub fn set_caption_times(seq: &mut Sequence, id: ClipId, start: Tick, end: Tick,
         return Err(EditError::Other("captions would overlap".into()));
     }
     let c = tr.caption_mut(id).ok_or(EditError::NoItem(id))?;
-    c.start = start;
+    c.restart(start);
     c.duration = end - start;
     tr.sort();
     Ok(())
@@ -165,7 +178,7 @@ pub fn trim_caption(seq: &mut Sequence, id: ClipId, edge: Edge, delta: Tick, ctx
     }
     match edge {
         Edge::In => {
-            c.start += d;
+            c.restart(c.start + d);
             c.duration -= d;
         }
         Edge::Out => c.duration += d,
@@ -315,7 +328,7 @@ pub fn insert_gap(tr: &mut CaptionTrack, at: Tick, dur: Tick, ctx: &mut EditCtx)
     if let Some(c) = tr.caption_at(at).filter(|c| c.start < at).cloned() {
         let mut right = c.clone();
         right.id = ClipId(ctx.alloc());
-        right.start = at;
+        right.restart(at);
         right.duration = c.end() - at;
         right.cue_id = None;
         if let Some(l) = tr.caption_mut(c.id) {
@@ -344,6 +357,12 @@ pub fn extract_range(tr: &mut CaptionTrack, range: TimeRange) {
             let left = (a - s).max(Tick::ZERO);
             let right = (e - b).max(Tick::ZERO);
             if left + right > Tick::ZERO {
+                // words after the range move back with it, words inside it go to where it closed
+                for w in &mut c.words {
+                    let t = Tick(s.0.saturating_add(w.0));
+                    let t = if t >= b { t - range.duration } else { t.min(a) };
+                    *w = Tick(t.0.saturating_sub(s.min(a).0));
+                }
                 c.start = s.min(a);
                 c.duration = left + right;
                 out.push(c);
@@ -374,6 +393,7 @@ mod tests {
                 speaker: None,
                 cue_id: None,
                 settings: String::new(),
+                words: Vec::new(),
             });
         }
         seq.caption_tracks.push(tr);
@@ -459,6 +479,7 @@ mod tests {
             speaker: None,
             cue_id: Some("x".into()),
             settings: String::new(),
+            words: Vec::new(),
         };
         // across a's tail and all of b; then inside c (c is split around it)
         let ids = overwrite_captions(&mut seq, tid, &[copy(60, 95, "x"), copy(230, 40, "y")], &mut ctx(&mut n)).unwrap();
