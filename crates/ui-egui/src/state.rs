@@ -735,6 +735,9 @@ pub struct UiState {
     /// Text to Speech panel: the script and voice settings being written or edited.
     #[serde(default)]
     pub tts: crate::panels::tts::TtsDraft,
+    /// Music and Sounds panel: the page, the search and the length of new music.
+    #[serde(default)]
+    pub sounds: crate::panels::sounds::SoundsUi,
     /// The Help column: whether it is open, the question and the topic shown.
     #[serde(default)]
     pub help: crate::panels::help::HelpUi,

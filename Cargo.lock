@@ -4458,6 +4458,7 @@ dependencies = [
  "filmcraft-project",
  "filmcraft-render",
  "filmcraft-scopes",
+ "filmcraft-sounds",
  "filmcraft-testkit",
  "filmcraft-text",
  "filmcraft-time",
@@ -4655,6 +4656,20 @@ dependencies = [
 ]
 
 [[package]]
+name = "filmcraft-online"
+version = "0.22.0"
+dependencies = [
+ "base64 0.22.1",
+ "getrandom 0.3.4",
+ "serde",
+ "serde_json",
+ "sha2 0.10.9",
+ "tempfile",
+ "ureq",
+ "url",
+]
+
+[[package]]
 name = "filmcraft-platform"
 version = "0.22.0"
 dependencies = [
@@ -4737,6 +4752,10 @@ dependencies = [
  "serde",
  "serde_json",
 ]
+
+[[package]]
+name = "filmcraft-sounds"
+version = "0.22.0"
 
 [[package]]
 name = "filmcraft-testkit"

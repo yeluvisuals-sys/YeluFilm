@@ -87,6 +87,25 @@ impl FilmcraftApp {
     /// timeline playback first. Starting playback again takes the output back.
     pub fn play_tts_preview(&mut self) -> Result<f64, String> {
         let audio = self.session.tts_preview.clone().ok_or("nothing to preview")?;
+        let seconds = audio.seconds();
+        let rate = audio.sample_rate;
+        let samples = move |i: usize| {
+            let sample = audio.samples.get(i).copied().unwrap_or(0.0);
+            [sample, sample]
+        };
+        self.play_preview(rate, seconds, samples)
+    }
+
+    /// Play the last library sound (`Session::sound_preview`) the same way.
+    pub fn play_sound_preview(&mut self) -> Result<f64, String> {
+        let audio = self.session.sound_preview.clone().ok_or("nothing to preview")?;
+        let seconds = f64::from(audio.seconds());
+        let samples = move |i: usize| [&audio.left, &audio.right].map(|side| side.get(i).copied().unwrap_or(0.0));
+        self.play_preview(filmcraft_sounds::RATE, seconds, samples)
+    }
+
+    /// Plays sound outside the timeline; `samples` gives the left and right sample at an index.
+    fn play_preview(&mut self, rate: u32, seconds: f64, samples: impl Fn(usize) -> [f32; 2] + Send + 'static) -> Result<f64, String> {
         if self.playback.playing {
             self.stop();
         }
@@ -94,16 +113,22 @@ impl FilmcraftApp {
         let a = self.audio.as_mut().ok_or("no audio output (check Settings > Audio Hardware)")?;
         let sr = a.sample_rate().max(1);
         a.stop();
-        let step = f64::from(audio.sample_rate.max(1)) / f64::from(sr);
-        let seconds = audio.seconds();
+        let step = f64::from(rate.max(1)) / f64::from(sr);
         let mut pos = 0.0f64;
         let fill = Box::new(move |buf: &mut [f32], ch: usize| {
             for frame in buf.chunks_mut(ch.max(1)) {
                 let i = pos as usize;
                 let f = (pos - i as f64) as f32;
-                let x0 = audio.samples.get(i).copied().unwrap_or(0.0);
-                let x1 = audio.samples.get(i + 1).copied().unwrap_or(0.0);
-                frame.fill(x0 + (x1 - x0) * f);
+                let (now, next) = (samples(i), samples(i + 1));
+                let [left, right] = [0, 1].map(|side| now[side] + (next[side] - now[side]) * f);
+                match frame {
+                    [one] => *one = (left + right) * 0.5,
+                    [l, r, rest @ ..] => {
+                        (*l, *r) = (left, right);
+                        rest.fill(0.0);
+                    }
+                    [] => {}
+                }
                 pos += step;
             }
         });

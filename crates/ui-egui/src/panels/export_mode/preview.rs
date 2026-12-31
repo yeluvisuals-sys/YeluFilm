@@ -168,9 +168,13 @@ pub(super) fn preview_column(app: &mut FilmcraftApp, ui: &mut egui::Ui, seq_id: 
         tl!("Exporting")
     } else if active {
         tl!("Cancel")
+    } else if super::to_youtube(app) {
+        youtube_label(app)
     } else {
         tl!("Export")
     };
+    #[cfg(not(target_arch = "wasm32"))]
+    let queue_active = queue_active || (!active && app.youtube.uploading() && super::to_youtube(app));
     let send = std::cell::Cell::new(false);
     let go = std::cell::Cell::new(false);
     let burn = std::cell::Cell::new(false);
@@ -235,7 +239,16 @@ pub(super) fn preview_column(app: &mut FilmcraftApp, ui: &mut egui::Ui, seq_id: 
             }
         } else {
             match app.session.execute("file.exportMedia", export_params(app)) {
-                Ok(v) => app.ui.status = tlf!("Exporting {path}", path = v["path"].as_str().unwrap_or("")),
+                Ok(v) => {
+                    let path = v["path"].as_str().unwrap_or("");
+                    app.ui.status = tlf!("Exporting {path}", path);
+                    #[cfg(not(target_arch = "wasm32"))]
+                    if super::to_youtube(app)
+                        && let Some(job) = v["job"].as_u64()
+                    {
+                        super::youtube::follow(app, job, path);
+                    }
+                }
                 Err(e) => app.ui.status = e.to_string(),
             }
         }
@@ -250,6 +263,16 @@ pub(super) fn preview_column(app: &mut FilmcraftApp, ui: &mut egui::Ui, seq_id: 
             Err(e) => app.ui.status = e.to_string(),
         }
     }
+}
+
+/// What Export does with YouTube as the destination.
+fn youtube_label(app: &FilmcraftApp) -> &'static str {
+    #[cfg(not(target_arch = "wasm32"))]
+    if app.youtube.direct() {
+        return tl!("Export and upload");
+    }
+    let _ = app;
+    tl!("Export and open YouTube")
 }
 
 /// Would this video export lose visible caption text? Burn-in keeps every enabled track; a sidecar

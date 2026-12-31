@@ -1,0 +1,22 @@
+[package]
+name = "filmcraft-online"
+description = "What YeluFilm does on the internet when asked: finding free music through Openverse and uploading a film to YouTube (native only)"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+base64 = "0.22"
+getrandom = "0.3"
+serde = { workspace = true }
+serde_json = { workspace = true }
+sha2 = "0.10"
+ureq = { version = "3", default-features = false, features = ["rustls", "platform-verifier"] }
+url = { workspace = true }
+
+[dev-dependencies]
+tempfile = "3.27"
