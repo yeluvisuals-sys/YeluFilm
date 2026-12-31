@@ -36,6 +36,7 @@ mod mosaic;
 mod motion;
 mod special;
 pub mod wipe;
+mod yelu;
 
 #[cfg(test)]
 mod tests;
@@ -103,6 +104,7 @@ fn apply_with_pattern(e: &EffectInstance, a: &Image, b: &Image, p: f32, pattern:
         .or_else(|| lights::apply(id, &t))
         .or_else(|| grunge::apply(id, &t, pattern.unwrap_or(p)))
         .or_else(|| special::apply(id, &t))
+        .or_else(|| yelu::apply(id, &t))
         .unwrap_or_else(|| paint(t.w, t.h, |x, y| mix(t.sa(x, y), t.sb(x, y), p)))
 }
 

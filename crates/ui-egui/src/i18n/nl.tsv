@@ -4683,6 +4683,53 @@ audio.volume	Level	Niveau
 	Cut Clips on Every Beat	Clips knippen op elke beat
 	Cut Clips on Every 2nd Beat	Clips knippen op elke 2e beat
 	Cut Clips on Every 4th Beat	Clips knippen op elke 4e beat
+	Speed Ramp	Speedramp
+	Fast – Slow – Fast	Snel – langzaam – snel
+	Slow – Fast – Slow	Langzaam – snel – langzaam
+	Fast to Slow	Van snel naar langzaam
+	Slow to Fast	Van langzaam naar snel
+	On the Beat	Op de beat
+	Slow Speed	Langzame snelheid
+	Moment	Moment
+	Beats	Beats
+	Slow Shutter	Lange sluitertijd (slow shutter)
+	Smear	Uitvegen
+	Light Trails	Lichtsporen
+	Trail Length (seconds)	Lengte van het spoor (seconden)
+	Digital Glitch	Digitale glitch
+	Bursts per Second	Stoten per seconde
+	Burst Length	Duur van een stoot
+	Color Split	Kleurverschuiving
+	Fade Bursts	Stoten laten in- en uitvloeien
+	Flash Wipe	Flits-wipe
+	Passing Object	Passerend voorwerp
+	Object Width	Breedte van het voorwerp
+	Object Color	Kleur van het voorwerp
+	YeluFilm	YeluFilm
+	Speed Ramps	Speedramps
+	Slow Moment	Langzaam moment
+	Quick Burst	Snelle uitschieter
+	Land in Slow Motion	Landen in slow motion
+	Shoot Off	Wegschieten
+	Music Video	Videoclip
+	Dream	Droom
+	Heavy	Zwaar
+	Whole Clip	Hele clip
+	Fast, then slow motion in the middle, then fast again	Snel, dan slow motion in het midden, dan weer snel
+	Slow, a quick burst in the middle, then slow again	Langzaam, een snelle uitschieter in het midden, dan weer langzaam
+	Starts fast and ends in slow motion	Begint snel en eindigt in slow motion
+	Starts in slow motion and ends fast	Begint in slow motion en eindigt snel
+	A push of speed on every beat; set the number of beats in Effect Controls	Een stoot snelheid op elke beat; het aantal beats kies je in Effectbesturing
+	Choppy, smeared movement, as in music videos	Schokkerige, uitgeveegde beweging, zoals in videoclips
+	Bright lights draw long lines	Felle lichten trekken lange lijnen
+	A soft, flowing trail behind everything that moves	Een zacht, vloeiend spoor achter alles wat beweegt
+	A short disturbance now and then	Af en toe een korte storing
+	Many heavy disturbances	Veel zware storingen
+	Disturbed picture all the way; put it on a short clip	De hele tijd een gestoord beeld; zet het op een korte clip
+	Cutout Stack	Uitgeknipte stukken
+	Pieces	Stukken
+	White Edge	Witte rand
+	Film Grain	Filmkorrel
 	1-bit Dither	Pixels
 	3D Letters	3D-letters
 	70s Outlines	Jaren 70
@@ -4824,7 +4871,6 @@ audio.volume	Level	Niveau
 	Water Drop	Waterdruppel
 	Waves	Golven
 	Wear	Slijtage
-	White Edge	Witte rand
 	Worn Poster	Versleten
 	Wrinkles	Kreukels
 	Y2K Chrome	Chroom blauw
